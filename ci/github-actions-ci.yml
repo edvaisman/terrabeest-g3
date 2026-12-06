@@ -17,10 +17,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js from .nvmrc
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
 
       - name: Setup Python 3.12
         uses: actions/setup-python@v5
@@ -36,5 +36,8 @@ jobs:
       - name: 3. Run fast Core Strict Benchmark & physical validity smoke gate
         run: node test_pr_smoke.js
 
-      - name: 4. Validate schematic SVG XML well-formedness
+      - name: 4. Verify frozen baseline sentinel replay (pinned runtime)
+        run: node tools/verify_frozen_replay.js
+
+      - name: 5. Validate schematic SVG XML well-formedness
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('terrabeest_g3_schematic.svg'); print('PASS: SVG XML valid')"

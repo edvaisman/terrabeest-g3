@@ -36,7 +36,7 @@ Any PR violating these invariants MUST NOT be merged:
 3. **Frozen Blind Holdout Rule (`HOLD_01..06`):**
    - The 6 Holdout scenarios in `g3_scenarios.json` are **strictly frozen** blind generalization tests.
    - **Never** tune parameters solely to game a holdout, weaken holdout thresholds, or alter holdout terrain/gait definitions without an explicit approved `[RFC]` Issue documenting why.
-   - Genuine physical design improvements (e.g., adding a physically modeled sealed wet-friction capstan liner for `HOLD_03_WetMudDesc22`) MUST be derived from first principles, documented in `g3_analysis.py`, and re-evaluated honestly across ALL 14 scenarios without regressing any Core benchmark.
+   - Run a causal attribution experiment first (e.g., `experiments/wet_descent_attribution.js` from PR #8, which falsified the capstan-only hypothesis for `HOLD_03_WetMudDesc22`) before changing solver physics. Genuine physical design improvements MUST be derived from first principles, documented in `g3_analysis.py`, and re-evaluated honestly across ALL 14 scenarios without regressing any Core benchmark.
 4. **Honest Force, Energy & Biomechanical Accounting:**
    - Always report **true external ground reaction support** (`extGndSupportPct = Sum F_gnd,z / ((m_pay + m_dry) g)`), never substituting internal strut forces.
    - Always distinguish external vertical hip force from **internal L5/S1 spinal compression** (`F_L5S1 = F_upper + max(0, F_hip,z) + tau_lumbar / 0.06 m`) and **tibiofemoral knee load**.
@@ -44,6 +44,9 @@ Any PR violating these invariants MUST NOT be merged:
    - Clearly separate **Simulated**, **Analytical / ODE**, and **Unexecuted Benchtop Hardware** claims in all documentation.
 5. **Exact Dry Mass & `I/L²` Inertia Conservation:**
    - Any hardware mass or inertia change MUST update both `g3_analysis.py` (BOM + `distal_inertia_derivation`) and `g3_physics.js` presets so `mass_conservation_err_g === 0.0` and total dry mass remains transparently accounted (`< 5.0 kg` target).
+6. **Pinned Runtime Determinism (Node.js 22 / V8 12.4):**
+   - `.nvmrc` pins Node.js `22.22.0` (Linux x64, V8 `12.4.254.21`), which reproduces all 84 frozen benchmark rows, convergence, sensitivity, 5 Hz traces, and waterfall identically (also verified exact on Node `22.23.5` via `--diagnostic-runtime`).
+   - Node.js `24.x` alters V8 `Math.pow` numerics (`41/84` frozen rows changed in PR #8 / #10); always run baseline comparisons on Node 22 and record exact `node -v` + `process.versions.v8` in experiment reports.
 
 ---
 
@@ -58,6 +61,8 @@ Any PR violating these invariants MUST NOT be merged:
 | `g3_waterfall.js` | Reproducible 6-step cumulative level-walking energy-reduction waterfall (`106.5 W → 40.8 W`). |
 | `test_pr_smoke.js` | Fast (`< 20 s`) PR CI gate verifying Core physical validity, zero collisions, momentum/energy balance, and `G3_RegenDist` Tier-1/Tier-2 pass on representative Core benchmarks. |
 | `test_browser_cli_consistency.js` | Extracts `#g3PhysicsEngine` and `#g3ScenariosData` from `terrabeest_g3_sim.html`, runs in Node `vm` sandbox, and asserts `< 1e-9` discrepancy vs. CLI. |
+| `tools/verify_frozen_replay.js` & `.nvmrc` | Pinned Node `22.22.0` frozen benchmark replay gate (3-row fast sentinel check + `--full` isolated 84-row replay + `--diagnostic-runtime` drift probe). |
+| `experiments/wet_descent_attribution.js` & `.md` | Controlled causal attribution study for `HOLD_03_WetMudDesc22` (PR #8). |
 | `build_g3_package.py` | Deterministic end-to-end builder: runs Python analysis, Node runners, HTML embed sync, consistency test, Markdown table regeneration (`g3_tables.md`), `MANIFEST_SHA256.txt`, and ZIP/TAR.GZ archives. |
 | `terrabeest_g3_sim.html` | Standalone interactive 3D browser simulator (verbatim embedded engine + scenarios). |
 | `terrabeest_g3_schematic.svg` | 4-panel technical schematic & quantitative energy/L5-S1 visualization. |
@@ -73,6 +78,7 @@ Any PR violating these invariants MUST NOT be merged:
 python3 g3_analysis.py > /dev/null
 node test_browser_cli_consistency.js
 node test_pr_smoke.js
+node tools/verify_frozen_replay.js          # For non-physics PRs (or --diagnostic-runtime on Node 22.x)
 ```
 
 ### Full Canonical Rebuild (Required for any PR modifying `g3_physics.js`, `g3_scenarios.json`, or `g3_analysis.py` before merge)
