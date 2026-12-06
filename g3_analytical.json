@@ -60,8 +60,8 @@
       },
       {
         "id": "P4_DistTrim",
-        "name": "Mechanically Trimmable Distributed Hybrid (Gen 3)",
-        "m_frame_kg": 3.58,
+        "name": "Mechanically Trimmable Distributed Hybrid (Gen 3.1)",
+        "m_frame_kg": 3.42,
         "x_aft_m": 0.03,
         "z_above_hip_m": 0.135,
         "width_m": 0.53,
@@ -71,10 +71,10 @@
         "access": "Hip pods + 1-turn climb screw",
         "M_grav_flat_Nm": 8.4,
         "M_grav_climb_Nm": 0.0,
-        "F_chest_static_flat_N": 20.0,
-        "L5S1_static_flat_N": 522.0,
+        "F_chest_static_flat_N": 19.9,
+        "L5S1_static_flat_N": 521.0,
         "L5S1_static_climb_N": 424.0,
-        "L5S1_reduction_vs_conv_pct": 57.4
+        "L5S1_reduction_vs_conv_pct": 57.5
       },
       {
         "id": "P5_FrontHeavy",
@@ -135,6 +135,8 @@
   "cam_yoke_capstan": {
     "cfrp_buckling_N": 3121.0,
     "cfrp_buckling_SF": 9.18,
+    "tapered_pole_buckling_N": 703.0,
+    "tapered_pole_buckling_SF": 3.91,
     "ti_yoke_consistent": {
       "jog_mm": 92.0,
       "M_yoke_peak_Nm": 31.28,
@@ -142,8 +144,8 @@
       "ti_von_mises_MPa": 48.4,
       "ti_yield_SF": 18.2,
       "ti_fatigue_SF": 9.3,
-      "lower_cfrp_17x1.4_stress_MPa": 131.3,
-      "lower_cfrp_SF": 4.72
+      "lower_cfrp_17x1.3_stress_MPa": 139.0,
+      "lower_cfrp_SF": 4.46
     },
     "cam_efficiency": 0.88,
     "cam_table": [
@@ -236,33 +238,33 @@
     ]
   },
   "gen3_bom": {
-    "total_dry_mass_kg": 4.48,
-    "central_chassis_kg": 3.58,
-    "distal_boot_pair_kg": 0.39,
-    "distal_pole_pair_kg": 0.51,
-    "margin_below_5kg_kg": 0.52,
-    "proto_cost_USD": 1545,
-    "est_volume_mfg_USD": 587,
+    "total_dry_mass_kg": 4.18,
+    "central_chassis_kg": 3.42,
+    "distal_boot_pair_kg": 0.35,
+    "distal_pole_pair_kg": 0.41,
+    "margin_below_5kg_kg": 0.82,
+    "proto_cost_USD": 1624,
+    "est_volume_mfg_USD": 617,
     "distal_inertia_derivation": {
-      "boot_physical_each_kg": 0.195,
-      "boot_IL2_exact_kg": 0.1117,
-      "boot_sim_conservative_kg": 0.115,
-      "pole_physical_each_kg": 0.255,
-      "pole_IL2_exact_kg": 0.0825,
-      "pole_sim_conservative_kg": 0.105,
-      "proximal_shifted_to_chassis_kg": 0.46,
-      "sim_central_mass_kg": 4.04,
-      "sim_total_dry_mass_kg": 4.48,
-      "bom_total_dry_mass_kg": 4.48,
+      "boot_physical_each_kg": 0.175,
+      "boot_IL2_exact_kg": 0.1017,
+      "boot_sim_conservative_kg": 0.105,
+      "pole_physical_each_kg": 0.205,
+      "pole_IL2_exact_kg": 0.0725,
+      "pole_sim_conservative_kg": 0.085,
+      "proximal_shifted_to_chassis_kg": 0.38,
+      "sim_central_mass_kg": 3.8,
+      "sim_total_dry_mass_kg": 4.18,
+      "bom_total_dry_mass_kg": 4.18,
       "mass_conservation_err_g": 0.0
     },
     "items": [
       {
         "subsystem": "Central Chassis & Pods",
-        "part": "7075-T6 CNC contoured spine + integrated pelvic-saddle cargo cradle rails (16+9 kg split)",
+        "part": "Topology-optimized pocketed 7075-T6 CNC spine + pelvic-saddle cargo cradle rails (16+9 kg split)",
         "qty": 1,
-        "mass_kg": 0.89,
-        "proto_USD": 175
+        "mass_kg": 0.8,
+        "proto_USD": 195
       },
       {
         "subsystem": "Regenerative Diff (R1)",
@@ -273,10 +275,10 @@
       },
       {
         "subsystem": "Capstan-Sprag Hub (x4)",
-        "part": "Finned 7075-T6 60-deg V-groove drums + INA HF2016 sprags + 4 mm Ti backup pawls",
+        "part": "Hollow-bored finned 7075-T6 60-deg V-groove drums + INA HF2016 sprags + 4 mm Ti backup pawls",
         "qty": 4,
-        "mass_kg": 0.54,
-        "proto_USD": 210
+        "mass_kg": 0.52,
+        "proto_USD": 220
       },
       {
         "subsystem": "Capstan-Sprag Hub (x4)",
@@ -308,17 +310,17 @@
       },
       {
         "subsystem": "Upper Gimbals",
-        "part": "Ergonomic forward sternum pole gimbals (x2) & hip-aligned universal boot gimbals (x2)",
+        "part": "Ergonomic forward sternum pole gimbals (x2) & 0.250 m hip-clearance universal boot gimbals (x2)",
         "qty": 4,
         "mass_kg": 0.33,
         "proto_USD": 120
       },
       {
         "subsystem": "Ergonomic Harness",
-        "part": "Zero-shoulder-load padded hip belt + progressive chest strap + single-pull QR buckle",
+        "part": "Zero-shoulder-load ultralight Dyneema hip belt + progressive chest strap + single-pull QR buckle",
         "qty": 1,
-        "mass_kg": 0.49,
-        "proto_USD": 85
+        "mass_kg": 0.44,
+        "proto_USD": 95
       },
       {
         "subsystem": "Stays & Tendons",
@@ -329,24 +331,24 @@
       },
       {
         "subsystem": "Boot Struts (Distal)",
-        "part": "3-stage T800S CFRP tubes (22/19.5/17x1.4 mm reinforced lower cuff) + internal sheaves",
+        "part": "Tapered 3-stage T800S CFRP tubes (22/19.5/17x1.3 mm reinforced lower cuff) + internal sheaves",
         "qty": 2,
-        "mass_kg": 0.25,
-        "proto_USD": 138
+        "mass_kg": 0.22,
+        "proto_USD": 152
       },
       {
         "subsystem": "Boot Struts (Distal)",
-        "part": "Forged Ti-6Al-4V 92 mm under-heel L-yokes (42 g ea) + carbide pads + DIN 150 N breakaway",
+        "part": "Skeletonized forged Ti-6Al-4V 92 mm under-heel L-yokes (37 g ea) + carbide pads + DIN 150 N breakaway",
         "qty": 2,
-        "mass_kg": 0.14,
-        "proto_USD": 110
+        "mass_kg": 0.13,
+        "proto_USD": 120
       },
       {
         "subsystem": "Trekking Poles (Distal)",
-        "part": "3-stage T800S CFRP trekking poles + free-pivoting cork grips w/ 10 mm pilot triggers",
+        "part": "Tapered 3-stage T800S CFRP poles (16/14/12x1.0 mm) + 0.36 m molded EVA/cork grips w/ pilot triggers",
         "qty": 2,
-        "mass_kg": 0.51,
-        "proto_USD": 170
+        "mass_kg": 0.41,
+        "proto_USD": 185
       }
     ]
   }

@@ -26,7 +26,8 @@ function main() {
     ['3. + Self-Gated Notch 1 + Low-Loss Cartridges',    'G2_Audit', scLvl, { cam_self_gate_level: true, c_series: 18, sheave_hysteresis: 0.025, ground_c: 45 }],
     ['4. + Smart Variable-Compliance + Free Grip',       'G3_P2_Float', scLvl, {}],
     ['5. + Distributed Pelvic-Saddle Hybrid (R0)',       'G3_P3_Dist', scLvl, {}],
-    ['6. + R1 Cross-Coupled Rocker Regen (Gen 3)',       'G3_RegenDist', scLvl, {}],
+    ['6. + R1 Cross-Coupled Rocker Regen (Gen 3.0)',     'G3_RegenDist', scLvl, { frame_central_mass: 4.04, distal_boot_mass: 0.115, distal_pole_mass: 0.105, boot_pivot_y: 0.240, pole_grip_dist: 0.33 }],
+    ['7. + Tapered CFRP & 0.36m Grip (Gen 3.1 4.18kg)',  'G3_RegenDist', scLvl, {}],
   ];
 
   const wf = [];
