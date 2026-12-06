@@ -63,10 +63,13 @@ Any PR violating these invariants MUST NOT be merged:
 | `test_browser_cli_consistency.js` | Extracts `#g3PhysicsEngine` and `#g3ScenariosData` from `terrabeest_g3_sim.html`, runs in Node `vm` sandbox, and asserts `< 1e-9` discrepancy vs. CLI (`0.00e+0`). |
 | `tools/verify_frozen_replay.js` & `.nvmrc` | Pinned Node `22.22.0` frozen benchmark replay gate (3-row fast sentinel check + `--full` isolated 84-row replay + `--diagnostic-runtime` drift probe). |
 | `tools/metabolic_estimator.js` & `docs/metabolic_vo2_model.md` | Read-only Track C (RFC-C1) whole-body estimated metabolic power & $\dot{V}\text{O}_2$ post-processor (PR #13). |
-| `docs/wet_contact_bench_plan.md` | Matched-contamination wet tip, capstan, and backup-pawl bench measurement protocol (PR #11). |
+| `docs/wet_contact_bench_plan.md` & `docs/benchtop_hardware_spec.md` | Unexecuted Track D 4-rig benchtop hardware verification plan (Rigs 1, 3, 4 + Codex PR #11 Rig 2 matched-contamination wet-contact protocol). |
+| `cad/*.scad`, `cad/verify_hardware_sizing.py`, `cad/drawings/*.svg` | Parametric Track D OpenSCAD models (Ti L-yoke, hollow-tube R1 rocker, finned V-groove capstan), Volkersen/Goodman/thermal verifier & GD&T SVG drawings. |
 | `experiments/wet_descent_attribution.js` & `.md` | Controlled causal attribution study for `HOLD_03_WetMudDesc22` (PR #8). |
-| `experiments/wet_descent_clearance.js`, `.md` & `_gen31.md` | Per-step strut-vs-human signed clearance audit across `0.500 → 0.03125 ms` (v3.0 PR #11 + Gen 3.1 re-audit). |
+| `experiments/wet_descent_clearance.js`, `.md` & `_gen31.md` | Per-step strut-vs-human signed clearance audit across `0.500 → 0.03125 ms` (v3.0 PR #11 + Gen 3.1 PR #16). |
 | `experiments/light_load_swing_attribution.js` & `.md` | Controlled Track B swing-work attribution study for `HOLD_05_Light12kgBrisk` (PR #12). |
+| `experiments/mc_robustness.js` & `.md` | Track C (RFC-C3) deterministic 100-seed trail uncertainty & 50-seed unannounced slip-patch robustness harness (PR #17). |
+| `experiments/deformable_soil_study.js` & `.md` | Track C (RFC-C2) opt-in Bekker–Wong + Janosi–Hanamoto deformable soil/scree study (PR #18). |
 | `build_g3_package.py` | Deterministic end-to-end builder: runs Python analysis, Node runners, HTML embed sync, consistency test, Markdown table regeneration (`g3_tables.md`), `MANIFEST_SHA256.txt`, and ZIP/TAR.GZ archives. |
 | `terrabeest_g3_sim.html` | Standalone interactive 3D browser simulator (verbatim embedded engine + scenarios). |
 | `terrabeest_g3_schematic.svg` | 4-panel technical schematic & quantitative energy/L5-S1 visualization. |
