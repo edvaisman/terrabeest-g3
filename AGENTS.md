@@ -56,18 +56,22 @@ Any PR violating these invariants MUST NOT be merged:
 | :--- | :--- |
 | `g3_physics.js` | Single-source 3D multibody Newton–Euler + 75 kg coupled dynamic human + consistent 92 mm Ti L-yoke + R1 rocker regen + 3D collision engine (UMD). |
 | `g3_scenarios.json` | Canonical 8 Core Strict Benchmarks (incl. 300 s 5-min endurance), 6 frozen Holdouts, and 3-tier quantitative thresholds (`normal`, `strenuous`, `emergency`). |
-| `g3_analysis.py` | Independent Python first-principles structural stress (Ti L-yoke + Ø17×1.4 mm CFRP), L5/S1 spine model, R0/R1/R2 2-strut ODE, `I/L²` inertia derivation, and 4.48 kg BOM. |
+| `g3_analysis.py` | Independent Python first-principles structural stress (Ti L-yoke `SF=18.2×` + Ø17×1.3 mm CFRP cuff `SF=4.46×` + tapered pole `SF=3.91×`), L5/S1 spine model, R0/R1/R2 2-strut ODE, `I/L²` inertia derivation (`0.0 g` err), and `4.180 kg` Gen 3.1 BOM. |
 | `g3_runner.js` | Full canonical 6-architecture × 14-scenario benchmark, 4-level timestep convergence, and 8-case sensitivity runner (`~2.5 min`). |
-| `g3_waterfall.js` | Reproducible 6-step cumulative level-walking energy-reduction waterfall (`106.5 W → 40.8 W`). |
-| `test_pr_smoke.js` | Fast (`< 20 s`) PR CI gate verifying Core physical validity, zero collisions, momentum/energy balance, and `G3_RegenDist` Tier-1/Tier-2 pass on representative Core benchmarks. |
-| `test_browser_cli_consistency.js` | Extracts `#g3PhysicsEngine` and `#g3ScenariosData` from `terrabeest_g3_sim.html`, runs in Node `vm` sandbox, and asserts `< 1e-9` discrepancy vs. CLI. |
+| `g3_waterfall.js` | Reproducible 7-step cumulative level-walking energy-reduction waterfall (`106.5 W → 41.6 W [Gen 3.0] → 38.3 W [Gen 3.1]`). |
+| `test_pr_smoke.js` | Fast (`< 15 s`) PR CI gate verifying analytical BOM/mass/capstan-cap parity, HTML UI DOM IDs, Core physical validity, zero collisions, momentum/energy balance, and `G3_RegenDist` pass on 7 representative Core benchmarks. |
+| `test_browser_cli_consistency.js` | Extracts `#g3PhysicsEngine` and `#g3ScenariosData` from `terrabeest_g3_sim.html`, runs in Node `vm` sandbox, and asserts `< 1e-9` discrepancy vs. CLI (`0.00e+0`). |
 | `tools/verify_frozen_replay.js` & `.nvmrc` | Pinned Node `22.22.0` frozen benchmark replay gate (3-row fast sentinel check + `--full` isolated 84-row replay + `--diagnostic-runtime` drift probe). |
+| `tools/metabolic_estimator.js` & `docs/metabolic_vo2_model.md` | Read-only Track C (RFC-C1) whole-body estimated metabolic power & $\dot{V}\text{O}_2$ post-processor (PR #13). |
+| `docs/wet_contact_bench_plan.md` | Matched-contamination wet tip, capstan, and backup-pawl bench measurement protocol (PR #11). |
 | `experiments/wet_descent_attribution.js` & `.md` | Controlled causal attribution study for `HOLD_03_WetMudDesc22` (PR #8). |
+| `experiments/wet_descent_clearance.js`, `.md` & `_gen31.md` | Per-step strut-vs-human signed clearance audit across `0.500 → 0.03125 ms` (v3.0 PR #11 + Gen 3.1 re-audit). |
+| `experiments/light_load_swing_attribution.js` & `.md` | Controlled Track B swing-work attribution study for `HOLD_05_Light12kgBrisk` (PR #12). |
 | `build_g3_package.py` | Deterministic end-to-end builder: runs Python analysis, Node runners, HTML embed sync, consistency test, Markdown table regeneration (`g3_tables.md`), `MANIFEST_SHA256.txt`, and ZIP/TAR.GZ archives. |
 | `terrabeest_g3_sim.html` | Standalone interactive 3D browser simulator (verbatim embedded engine + scenarios). |
 | `terrabeest_g3_schematic.svg` | 4-panel technical schematic & quantitative energy/L5-S1 visualization. |
-| `terrabeest_g3_dossier.md` | Complete 10-section Generation 3 Engineering Dossier & 8-question candid verdict. |
-| `g3_analytical.json`, `g3_results_summary.json`, `g3_results_raw.json`, `g3_waterfall.json`, `g3_tables.md`, `MANIFEST_SHA256.txt` | Frozen canonical outputs and SHA-256 verification manifest. |
+| `terrabeest_g3_dossier.md` | Complete 10-section Generation 3 Engineering Dossier & 8-question candid verdict (v3.0.0 release dossier). |
+| `g3_analytical.json`, `g3_results_summary.json`, `g3_results_raw.json`, `g3_waterfall.json`, `g3_tables.md`, `MANIFEST_SHA256.txt` | Frozen canonical Gen 3.1 outputs and SHA-256 verification manifest (`16/16 OK`). |
 
 ---
 

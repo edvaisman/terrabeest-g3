@@ -194,7 +194,12 @@ function measure(condition, dt, referencePhase) {
     energyPeakPct: energyPeak, valveSteps, humanCollisionSteps, pairs: evidence, envelopes, phaseMatch };
 }
 
-assert.equal(process.versions.node, '22.22.0', 'Use the verified Node 22.22.0 runtime for this audit.');
+const diagnosticRuntime = process.argv.includes('--diagnostic-runtime');
+if (!diagnosticRuntime) {
+  assert.equal(process.versions.node, '22.22.0', 'Use the verified Node 22.22.0 runtime for this audit (or pass --diagnostic-runtime).');
+} else if (process.versions.node !== '22.22.0') {
+  console.error(`[DIAGNOSTIC] Running clearance audit on Node ${process.versions.node}, V8 ${process.versions.v8}, ${process.platform}/${process.arch} (pinned: 22.22.0)`);
+}
 assert(scenario.terrain.type === 'slope' && scenario.terrain.crossDeg === 0 && scenario.hiker.type === 'straight',
   'This audit assumes the frozen planar, straight-gait holdout.');
 const frozen = require('../g3_results_summary.json').matrix[architecture].find(row => row.scenario === scenario.id);
