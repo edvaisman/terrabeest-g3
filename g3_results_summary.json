@@ -1,15 +1,15 @@
 {
   "version": "3.0.0",
-  "generatedAt": "2026-12-05T18:51:50.321Z",
-  "runtimeSec": 152.2,
+  "generatedAt": "2026-12-06T13:24:41.338Z",
+  "runtimeSec": 170.7,
   "summaryByArch": {
     "G2_Audit": {
       "dryMassKg": 4.41,
-      "corePass": 1,
+      "corePass": 2,
       "coreTot": 8,
-      "holdPass": 2,
+      "holdPass": 3,
       "holdTot": 6,
-      "totalPass": 3,
+      "totalPass": 5,
       "totalScenarios": 14,
       "level60_extGndPct": 99.9,
       "level60_invWposW": 63.8,
@@ -19,7 +19,7 @@
       "meanInvWposAll": 58.5,
       "meanL5All": 982,
       "totalCollisions": 17600,
-      "maxEerrPct": 6.96,
+      "maxEerrPct": 2.42,
       "maxForceBalPct": 0
     },
     "G3_P1_Rear": {
@@ -38,7 +38,7 @@
       "meanInvWposAll": 62.7,
       "meanL5All": 975,
       "totalCollisions": 3072,
-      "maxEerrPct": 5.17,
+      "maxEerrPct": 3.63,
       "maxForceBalPct": 0
     },
     "G3_P2_Float": {
@@ -57,7 +57,7 @@
       "meanInvWposAll": 63.9,
       "meanL5All": 984,
       "totalCollisions": 5563,
-      "maxEerrPct": 5.15,
+      "maxEerrPct": 3.59,
       "maxForceBalPct": 0
     },
     "G3_P3_Dist": {
@@ -76,7 +76,7 @@
       "meanInvWposAll": 54.7,
       "meanL5All": 691,
       "totalCollisions": 9,
-      "maxEerrPct": 4.97,
+      "maxEerrPct": 3.47,
       "maxForceBalPct": 0
     },
     "G3_RegenDist": {
@@ -95,16 +95,16 @@
       "meanInvWposAll": 50.5,
       "meanL5All": 694,
       "totalCollisions": 0,
-      "maxEerrPct": 4.95,
+      "maxEerrPct": 3.46,
       "maxForceBalPct": 0
     },
     "G3_P5_Pneu": {
       "dryMassKg": 4.6,
-      "corePass": 3,
+      "corePass": 8,
       "coreTot": 8,
-      "holdPass": 3,
+      "holdPass": 4,
       "holdTot": 6,
-      "totalPass": 6,
+      "totalPass": 12,
       "totalScenarios": 14,
       "level60_extGndPct": 98.5,
       "level60_invWposW": 41.6,
@@ -114,7 +114,7 @@
       "meanInvWposAll": 50.9,
       "meanL5All": 691,
       "totalCollisions": 0,
-      "maxEerrPct": 4.96,
+      "maxEerrPct": 3.46,
       "maxForceBalPct": 0
     }
   },
@@ -128,8 +128,7 @@
         "dryMassKg": 4.41,
         "passed": false,
         "fails": [
-          "HIGH_W+(63.8W>48W)",
-          "E_ERR(2.95%)"
+          "HIGH_W+(63.8W>48W)"
         ],
         "routeDistM": 61.91,
         "routeCompleted": true,
@@ -175,10 +174,10 @@
         },
         "energySinksW": {
           "clutchSlip": 22.41,
-          "impact": 7.27,
-          "mechDamp": 14.67,
+          "impact": 5.9,
+          "mechDamp": 13.16,
           "groundFric": 0,
-          "sheaveHyst": 0.2,
+          "sheaveHyst": 0.11,
           "camFric": 0.01,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -193,7 +192,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.95,
+        "maxEerrPct": 0.77,
         "maxForceBalPct": 0
       },
       {
@@ -205,8 +204,7 @@
         "passed": false,
         "fails": [
           "HIGH_W+(63.7W>48W)",
-          "THERMAL(74C)",
-          "E_ERR(3.03%)"
+          "THERMAL(74C)"
         ],
         "routeDistM": 309.58,
         "routeCompleted": true,
@@ -252,10 +250,10 @@
         },
         "energySinksW": {
           "clutchSlip": 22.62,
-          "impact": 7.25,
-          "mechDamp": 14.73,
+          "impact": 5.88,
+          "mechDamp": 13.22,
           "groundFric": 0,
-          "sheaveHyst": 0.2,
+          "sheaveHyst": 0.11,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -270,7 +268,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.03,
+        "maxEerrPct": 0.8,
         "maxForceBalPct": 0
       },
       {
@@ -281,8 +279,7 @@
         "dryMassKg": 4.41,
         "passed": false,
         "fails": [
-          "HIGH_W+(55.4W>48W)",
-          "E_ERR(2.62%)"
+          "HIGH_W+(55.4W>48W)"
         ],
         "routeDistM": 15.94,
         "routeCompleted": true,
@@ -328,10 +325,10 @@
         },
         "energySinksW": {
           "clutchSlip": 18.09,
-          "impact": 5.46,
-          "mechDamp": 12.41,
+          "impact": 4.4,
+          "mechDamp": 11.17,
           "groundFric": 0.09,
-          "sheaveHyst": 0.18,
+          "sheaveHyst": 0.09,
           "camFric": 0.03,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -346,7 +343,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.62,
+        "maxEerrPct": 0.7,
         "maxForceBalPct": 0
       },
       {
@@ -407,10 +404,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.3,
-          "impact": 5.6,
-          "mechDamp": 8.31,
+          "impact": 4.23,
+          "mechDamp": 6.93,
           "groundFric": 3.77,
-          "sheaveHyst": 0.69,
+          "sheaveHyst": 0.49,
           "camFric": 1.68,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -425,7 +422,7 @@
         "collObs": 0,
         "collHuman": 8252,
         "collArmPod": 0,
-        "maxEerrPct": 2.96,
+        "maxEerrPct": 0.97,
         "maxForceBalPct": 0
       },
       {
@@ -434,10 +431,8 @@
         "split": "core",
         "tier": "strenuous",
         "dryMassKg": 4.41,
-        "passed": false,
-        "fails": [
-          "E_ERR(5.07%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 14.27,
         "routeCompleted": true,
         "meanExtGndPct": 97.8,
@@ -482,10 +477,10 @@
         },
         "energySinksW": {
           "clutchSlip": 33.38,
-          "impact": 13.92,
-          "mechDamp": 46.7,
+          "impact": 11.96,
+          "mechDamp": 42.9,
           "groundFric": 5.81,
-          "sheaveHyst": 0.17,
+          "sheaveHyst": 0.09,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -500,7 +495,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 5.07,
+        "maxEerrPct": 2.42,
         "maxForceBalPct": 0
       },
       {
@@ -555,10 +550,10 @@
         },
         "energySinksW": {
           "clutchSlip": 15.56,
-          "impact": 4.21,
-          "mechDamp": 8.03,
+          "impact": 3.35,
+          "mechDamp": 7.16,
           "groundFric": 0.54,
-          "sheaveHyst": 0.17,
+          "sheaveHyst": 0.08,
           "camFric": 0.04,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -573,7 +568,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.42,
+        "maxEerrPct": 0.6,
         "maxForceBalPct": 0
       },
       {
@@ -586,8 +581,7 @@
         "fails": [
           "COLLAPSE",
           "OBS_COLL(126)",
-          "HUMAN_COLL(1390)",
-          "E_ERR(6.23%)"
+          "HUMAN_COLL(1390)"
         ],
         "routeDistM": 2.2,
         "routeCompleted": true,
@@ -633,10 +627,10 @@
         },
         "energySinksW": {
           "clutchSlip": 6.96,
-          "impact": 7.84,
-          "mechDamp": 19.53,
+          "impact": 6.22,
+          "mechDamp": 15.71,
           "groundFric": 1.51,
-          "sheaveHyst": 0.22,
+          "sheaveHyst": 0.12,
           "camFric": 0.19,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -651,7 +645,7 @@
         "collObs": 126,
         "collHuman": 1390,
         "collArmPod": 0,
-        "maxEerrPct": 6.23,
+        "maxEerrPct": 1.04,
         "maxForceBalPct": 0
       },
       {
@@ -662,8 +656,7 @@
         "dryMassKg": 4.41,
         "passed": false,
         "fails": [
-          "COLLAPSE",
-          "E_ERR(6.71%)"
+          "COLLAPSE"
         ],
         "routeDistM": 2.65,
         "routeCompleted": true,
@@ -709,10 +702,10 @@
         },
         "energySinksW": {
           "clutchSlip": 8.78,
-          "impact": 9.79,
-          "mechDamp": 32.1,
+          "impact": 7.73,
+          "mechDamp": 27.62,
           "groundFric": 0.18,
-          "sheaveHyst": 0.32,
+          "sheaveHyst": 0.22,
           "camFric": 0.64,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -727,7 +720,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 6.71,
+        "maxEerrPct": 2.19,
         "maxForceBalPct": 0
       },
       {
@@ -738,8 +731,7 @@
         "dryMassKg": 4.41,
         "passed": false,
         "fails": [
-          "HIGH_W+(48.5W>48W)",
-          "E_ERR(3.05%)"
+          "HIGH_W+(48.5W>48W)"
         ],
         "routeDistM": 26.69,
         "routeCompleted": true,
@@ -785,10 +777,10 @@
         },
         "energySinksW": {
           "clutchSlip": 18.24,
-          "impact": 6.45,
-          "mechDamp": 10.98,
+          "impact": 5.15,
+          "mechDamp": 9.85,
           "groundFric": 0.01,
-          "sheaveHyst": 0.18,
+          "sheaveHyst": 0.09,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -803,7 +795,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.05,
+        "maxEerrPct": 0.73,
         "maxForceBalPct": 0
       },
       {
@@ -864,10 +856,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.58,
-          "impact": 5.13,
-          "mechDamp": 8.62,
+          "impact": 3.77,
+          "mechDamp": 7.31,
           "groundFric": 4.35,
-          "sheaveHyst": 0.69,
+          "sheaveHyst": 0.45,
           "camFric": 1.51,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -882,7 +874,7 @@
         "collObs": 0,
         "collHuman": 7832,
         "collArmPod": 0,
-        "maxEerrPct": 3.1,
+        "maxEerrPct": 1.14,
         "maxForceBalPct": 0
       },
       {
@@ -891,10 +883,8 @@
         "split": "holdout",
         "tier": "strenuous",
         "dryMassKg": 4.41,
-        "passed": false,
-        "fails": [
-          "E_ERR(6.96%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 12.36,
         "routeCompleted": true,
         "meanExtGndPct": 92.4,
@@ -939,10 +929,10 @@
         },
         "energySinksW": {
           "clutchSlip": 11.29,
-          "impact": 11.32,
-          "mechDamp": 51.48,
+          "impact": 9.94,
+          "mechDamp": 41.17,
           "groundFric": 12.89,
-          "sheaveHyst": 0.4,
+          "sheaveHyst": 0.32,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -957,7 +947,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 6.96,
+        "maxEerrPct": 2.26,
         "maxForceBalPct": 0
       },
       {
@@ -1012,10 +1002,10 @@
         },
         "energySinksW": {
           "clutchSlip": 6.73,
-          "impact": 5.61,
-          "mechDamp": 12.51,
+          "impact": 4.54,
+          "mechDamp": 11.04,
           "groundFric": 0.01,
-          "sheaveHyst": 0.4,
+          "sheaveHyst": 0.21,
           "camFric": 0.08,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1030,7 +1020,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.51,
+        "maxEerrPct": 0.18,
         "maxForceBalPct": 0
       },
       {
@@ -1041,8 +1031,7 @@
         "dryMassKg": 4.41,
         "passed": false,
         "fails": [
-          "HIGH_W+(63.7W>48W)",
-          "E_ERR(3.34%)"
+          "HIGH_W+(63.7W>48W)"
         ],
         "routeDistM": 19.39,
         "routeCompleted": true,
@@ -1088,10 +1077,10 @@
         },
         "energySinksW": {
           "clutchSlip": 10.93,
-          "impact": 8.15,
-          "mechDamp": 17.5,
+          "impact": 6.66,
+          "mechDamp": 15.49,
           "groundFric": 0,
-          "sheaveHyst": 0.11,
+          "sheaveHyst": 0.08,
           "camFric": 0.03,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1106,7 +1095,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.34,
+        "maxEerrPct": 0.94,
         "maxForceBalPct": 0
       },
       {
@@ -1161,10 +1150,10 @@
         },
         "energySinksW": {
           "clutchSlip": 11.94,
-          "impact": 36.42,
-          "mechDamp": 115.35,
+          "impact": 34.1,
+          "mechDamp": 113.7,
           "groundFric": 57.04,
-          "sheaveHyst": 4.9,
+          "sheaveHyst": 1.21,
           "camFric": 0.19,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1179,7 +1168,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.77,
+        "maxEerrPct": 0.68,
         "maxForceBalPct": 0
       }
     ],
@@ -1239,10 +1228,10 @@
         },
         "energySinksW": {
           "clutchSlip": 11.92,
-          "impact": 5.35,
-          "mechDamp": 4.99,
+          "impact": 4.84,
+          "mechDamp": 4.36,
           "groundFric": 0.31,
-          "sheaveHyst": 0.33,
+          "sheaveHyst": 0.3,
           "camFric": 0.01,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1257,7 +1246,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.41,
+        "maxEerrPct": 0.6,
         "maxForceBalPct": 0
       },
       {
@@ -1316,10 +1305,10 @@
         },
         "energySinksW": {
           "clutchSlip": 12.19,
-          "impact": 5.37,
-          "mechDamp": 5.04,
+          "impact": 4.86,
+          "mechDamp": 4.41,
           "groundFric": 0.31,
-          "sheaveHyst": 0.33,
+          "sheaveHyst": 0.3,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1334,7 +1323,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.45,
+        "maxEerrPct": 0.62,
         "maxForceBalPct": 0
       },
       {
@@ -1392,10 +1381,10 @@
         },
         "energySinksW": {
           "clutchSlip": 9.11,
-          "impact": 4.07,
-          "mechDamp": 3.97,
+          "impact": 3.69,
+          "mechDamp": 3.52,
           "groundFric": 0.3,
-          "sheaveHyst": 0.3,
+          "sheaveHyst": 0.26,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1410,7 +1399,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.16,
+        "maxEerrPct": 0.51,
         "maxForceBalPct": 0
       },
       {
@@ -1465,10 +1454,10 @@
         },
         "energySinksW": {
           "clutchSlip": 3.05,
-          "impact": 2.38,
-          "mechDamp": 4.01,
+          "impact": 2.27,
+          "mechDamp": 3.41,
           "groundFric": 0.12,
-          "sheaveHyst": 0.86,
+          "sheaveHyst": 0.82,
           "camFric": 2.54,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1483,7 +1472,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.13,
+        "maxEerrPct": 0.46,
         "maxForceBalPct": 0
       },
       {
@@ -1540,8 +1529,8 @@
         },
         "energySinksW": {
           "clutchSlip": 43.84,
-          "impact": 10.38,
-          "mechDamp": 24.53,
+          "impact": 9.2,
+          "mechDamp": 21.98,
           "groundFric": 8.75,
           "sheaveHyst": 0.58,
           "camFric": 0,
@@ -1558,7 +1547,7 @@
         "collObs": 0,
         "collHuman": 2516,
         "collArmPod": 0,
-        "maxEerrPct": 3.12,
+        "maxEerrPct": 1.79,
         "maxForceBalPct": 0
       },
       {
@@ -1613,10 +1602,10 @@
         },
         "energySinksW": {
           "clutchSlip": 5.38,
-          "impact": 2,
-          "mechDamp": 2.79,
+          "impact": 1.81,
+          "mechDamp": 2.41,
           "groundFric": 0.46,
-          "sheaveHyst": 0.25,
+          "sheaveHyst": 0.22,
           "camFric": 0.01,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1631,7 +1620,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 0.92,
+        "maxEerrPct": 0.32,
         "maxForceBalPct": 0
       },
       {
@@ -1688,10 +1677,10 @@
         },
         "energySinksW": {
           "clutchSlip": 11.53,
-          "impact": 4.74,
-          "mechDamp": 7.99,
+          "impact": 4.14,
+          "mechDamp": 7.06,
           "groundFric": 0.19,
-          "sheaveHyst": 0.2,
+          "sheaveHyst": 0.15,
           "camFric": 0.08,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1706,7 +1695,7 @@
         "collObs": 301,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.62,
+        "maxEerrPct": 1.28,
         "maxForceBalPct": 0
       },
       {
@@ -1718,8 +1707,7 @@
         "passed": false,
         "fails": [
           "COLLAPSE",
-          "HUMAN_COLL(140)",
-          "E_ERR(4.08%)"
+          "HUMAN_COLL(140)"
         ],
         "routeDistM": 2.64,
         "routeCompleted": true,
@@ -1765,10 +1753,10 @@
         },
         "energySinksW": {
           "clutchSlip": 12.69,
-          "impact": 7.45,
-          "mechDamp": 13.36,
+          "impact": 6.77,
+          "mechDamp": 12.34,
           "groundFric": 1.88,
-          "sheaveHyst": 0.51,
+          "sheaveHyst": 0.48,
           "camFric": 0.74,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1783,7 +1771,7 @@
         "collObs": 0,
         "collHuman": 140,
         "collArmPod": 0,
-        "maxEerrPct": 4.08,
+        "maxEerrPct": 2.97,
         "maxForceBalPct": 0
       },
       {
@@ -1841,10 +1829,10 @@
         },
         "energySinksW": {
           "clutchSlip": 10.42,
-          "impact": 4.1,
-          "mechDamp": 3.81,
+          "impact": 3.66,
+          "mechDamp": 3.36,
           "groundFric": 0.18,
-          "sheaveHyst": 0.25,
+          "sheaveHyst": 0.21,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1859,7 +1847,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.29,
+        "maxEerrPct": 0.45,
         "maxForceBalPct": 0
       },
       {
@@ -1914,10 +1902,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.32,
-          "impact": 2.79,
-          "mechDamp": 3.15,
+          "impact": 2.64,
+          "mechDamp": 2.69,
           "groundFric": 0.53,
-          "sheaveHyst": 0.75,
+          "sheaveHyst": 0.71,
           "camFric": 1.97,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -1932,7 +1920,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.02,
+        "maxEerrPct": 0.38,
         "maxForceBalPct": 0
       },
       {
@@ -1944,7 +1932,7 @@
         "passed": false,
         "fails": [
           "LOW_EXT_GND(51.0%<78%)",
-          "E_ERR(5.17%)"
+          "E_ERR(3.63%)"
         ],
         "routeDistM": 12.3,
         "routeCompleted": true,
@@ -1990,8 +1978,8 @@
         },
         "energySinksW": {
           "clutchSlip": 41.95,
-          "impact": 8.02,
-          "mechDamp": 30.72,
+          "impact": 6.97,
+          "mechDamp": 28.06,
           "groundFric": 11.19,
           "sheaveHyst": 0.09,
           "camFric": 0,
@@ -2008,7 +1996,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 5.17,
+        "maxEerrPct": 3.63,
         "maxForceBalPct": 0
       },
       {
@@ -2065,10 +2053,10 @@
         },
         "energySinksW": {
           "clutchSlip": 5.51,
-          "impact": 4.41,
-          "mechDamp": 4.23,
+          "impact": 3.98,
+          "mechDamp": 3.65,
           "groundFric": 0.11,
-          "sheaveHyst": 0.55,
+          "sheaveHyst": 0.47,
           "camFric": 0.37,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2083,7 +2071,7 @@
         "collObs": 0,
         "collHuman": 115,
         "collArmPod": 0,
-        "maxEerrPct": 0.92,
+        "maxEerrPct": 0.26,
         "maxForceBalPct": 0
       },
       {
@@ -2141,10 +2129,10 @@
         },
         "energySinksW": {
           "clutchSlip": 7.83,
-          "impact": 5.32,
-          "mechDamp": 6.71,
+          "impact": 4.74,
+          "mechDamp": 5.93,
           "groundFric": 0.48,
-          "sheaveHyst": 0.17,
+          "sheaveHyst": 0.15,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2159,7 +2147,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.89,
+        "maxEerrPct": 1.01,
         "maxForceBalPct": 0
       },
       {
@@ -2214,10 +2202,10 @@
         },
         "energySinksW": {
           "clutchSlip": 5.26,
-          "impact": 54.09,
-          "mechDamp": 19.57,
+          "impact": 53.22,
+          "mechDamp": 19.19,
           "groundFric": 82.01,
-          "sheaveHyst": 4.47,
+          "sheaveHyst": 2.32,
           "camFric": 0.1,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2232,7 +2220,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.52,
+        "maxEerrPct": 0.69,
         "maxForceBalPct": 0
       }
     ],
@@ -2292,10 +2280,10 @@
         },
         "energySinksW": {
           "clutchSlip": 11.9,
-          "impact": 4.18,
-          "mechDamp": 8.91,
+          "impact": 3.7,
+          "mechDamp": 8.32,
           "groundFric": 0.31,
-          "sheaveHyst": 0.24,
+          "sheaveHyst": 0.2,
           "camFric": 0.01,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2310,7 +2298,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.22,
+        "maxEerrPct": 0.47,
         "maxForceBalPct": 0
       },
       {
@@ -2369,10 +2357,10 @@
         },
         "energySinksW": {
           "clutchSlip": 12.19,
-          "impact": 4.15,
-          "mechDamp": 8.93,
+          "impact": 3.67,
+          "mechDamp": 8.35,
           "groundFric": 0.31,
-          "sheaveHyst": 0.24,
+          "sheaveHyst": 0.19,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2387,7 +2375,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.27,
+        "maxEerrPct": 0.48,
         "maxForceBalPct": 0
       },
       {
@@ -2445,10 +2433,10 @@
         },
         "energySinksW": {
           "clutchSlip": 8.36,
-          "impact": 3.49,
-          "mechDamp": 7.24,
+          "impact": 3.12,
+          "mechDamp": 6.78,
           "groundFric": 0.31,
-          "sheaveHyst": 0.24,
+          "sheaveHyst": 0.19,
           "camFric": 0.01,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2463,7 +2451,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.14,
+        "maxEerrPct": 0.46,
         "maxForceBalPct": 0
       },
       {
@@ -2518,10 +2506,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.01,
-          "impact": 1.26,
-          "mechDamp": 6.23,
+          "impact": 1.15,
+          "mechDamp": 5.72,
           "groundFric": 0.09,
-          "sheaveHyst": 0.85,
+          "sheaveHyst": 0.82,
           "camFric": 3.32,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2536,7 +2524,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 0.98,
+        "maxEerrPct": 0.55,
         "maxForceBalPct": 0
       },
       {
@@ -2593,8 +2581,8 @@
         },
         "energySinksW": {
           "clutchSlip": 34.08,
-          "impact": 16.99,
-          "mechDamp": 25.4,
+          "impact": 15.07,
+          "mechDamp": 22.92,
           "groundFric": 8.84,
           "sheaveHyst": 0.85,
           "camFric": 0,
@@ -2611,7 +2599,7 @@
         "collObs": 0,
         "collHuman": 5260,
         "collArmPod": 0,
-        "maxEerrPct": 3.11,
+        "maxEerrPct": 1.64,
         "maxForceBalPct": 0
       },
       {
@@ -2666,10 +2654,10 @@
         },
         "energySinksW": {
           "clutchSlip": 5.45,
-          "impact": 1.77,
-          "mechDamp": 4.74,
+          "impact": 1.57,
+          "mechDamp": 4.35,
           "groundFric": 0.48,
-          "sheaveHyst": 0.19,
+          "sheaveHyst": 0.16,
           "camFric": 0.01,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2684,7 +2672,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1,
+        "maxEerrPct": 0.35,
         "maxForceBalPct": 0
       },
       {
@@ -2741,10 +2729,10 @@
         },
         "energySinksW": {
           "clutchSlip": 12.05,
-          "impact": 4.71,
-          "mechDamp": 9.67,
+          "impact": 4.11,
+          "mechDamp": 8.74,
           "groundFric": 0.15,
-          "sheaveHyst": 0.19,
+          "sheaveHyst": 0.13,
           "camFric": 0.08,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2759,7 +2747,7 @@
         "collObs": 303,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.59,
+        "maxEerrPct": 1.19,
         "maxForceBalPct": 0
       },
       {
@@ -2816,10 +2804,10 @@
         },
         "energySinksW": {
           "clutchSlip": 15.19,
-          "impact": 5.39,
-          "mechDamp": 17.04,
+          "impact": 4.72,
+          "mechDamp": 15.99,
           "groundFric": 1.29,
-          "sheaveHyst": 0.3,
+          "sheaveHyst": 0.26,
           "camFric": 0.62,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2834,7 +2822,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.21,
+        "maxEerrPct": 2.14,
         "maxForceBalPct": 0
       },
       {
@@ -2892,10 +2880,10 @@
         },
         "energySinksW": {
           "clutchSlip": 10.59,
-          "impact": 3.55,
-          "mechDamp": 6.57,
+          "impact": 3.13,
+          "mechDamp": 6.1,
           "groundFric": 0.17,
-          "sheaveHyst": 0.2,
+          "sheaveHyst": 0.16,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2910,7 +2898,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.25,
+        "maxEerrPct": 0.44,
         "maxForceBalPct": 0
       },
       {
@@ -2965,10 +2953,10 @@
         },
         "energySinksW": {
           "clutchSlip": 1.89,
-          "impact": 1.81,
-          "mechDamp": 5.57,
+          "impact": 1.65,
+          "mechDamp": 5.12,
           "groundFric": 2.63,
-          "sheaveHyst": 0.7,
+          "sheaveHyst": 0.67,
           "camFric": 2.68,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -2983,7 +2971,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 0.81,
+        "maxEerrPct": 0.34,
         "maxForceBalPct": 0
       },
       {
@@ -2995,7 +2983,7 @@
         "passed": false,
         "fails": [
           "LOW_EXT_GND(48.2%<78%)",
-          "E_ERR(5.15%)"
+          "E_ERR(3.59%)"
         ],
         "routeDistM": 12.3,
         "routeCompleted": true,
@@ -3041,8 +3029,8 @@
         },
         "energySinksW": {
           "clutchSlip": 40.59,
-          "impact": 8.29,
-          "mechDamp": 30.49,
+          "impact": 7.22,
+          "mechDamp": 27.82,
           "groundFric": 11.03,
           "sheaveHyst": 0.09,
           "camFric": 0,
@@ -3059,7 +3047,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 5.15,
+        "maxEerrPct": 3.59,
         "maxForceBalPct": 0
       },
       {
@@ -3114,10 +3102,10 @@
         },
         "energySinksW": {
           "clutchSlip": 4.08,
-          "impact": 3.31,
-          "mechDamp": 9.7,
+          "impact": 2.92,
+          "mechDamp": 9.08,
           "groundFric": 0.12,
-          "sheaveHyst": 0.47,
+          "sheaveHyst": 0.35,
           "camFric": 0.73,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3132,7 +3120,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.29,
+        "maxEerrPct": 0.37,
         "maxForceBalPct": 0
       },
       {
@@ -3190,10 +3178,10 @@
         },
         "energySinksW": {
           "clutchSlip": 7.16,
-          "impact": 5.09,
-          "mechDamp": 9.52,
+          "impact": 4.52,
+          "mechDamp": 8.75,
           "groundFric": 0.49,
-          "sheaveHyst": 0.15,
+          "sheaveHyst": 0.14,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3208,7 +3196,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.84,
+        "maxEerrPct": 0.97,
         "maxForceBalPct": 0
       },
       {
@@ -3263,10 +3251,10 @@
         },
         "energySinksW": {
           "clutchSlip": 5.77,
-          "impact": 24.18,
-          "mechDamp": 144.92,
+          "impact": 23.46,
+          "mechDamp": 144.52,
           "groundFric": 37.95,
-          "sheaveHyst": 2.81,
+          "sheaveHyst": 1.23,
           "camFric": 0.13,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3281,7 +3269,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.18,
+        "maxEerrPct": 0.64,
         "maxForceBalPct": 0
       }
     ],
@@ -3341,10 +3329,10 @@
         },
         "energySinksW": {
           "clutchSlip": 12.07,
-          "impact": 10.9,
-          "mechDamp": 4.55,
+          "impact": 10.16,
+          "mechDamp": 4.04,
           "groundFric": 0.3,
-          "sheaveHyst": 0.97,
+          "sheaveHyst": 0.94,
           "camFric": 0.01,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3359,7 +3347,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.66,
+        "maxEerrPct": 0.57,
         "maxForceBalPct": 0
       },
       {
@@ -3417,10 +3405,10 @@
         },
         "energySinksW": {
           "clutchSlip": 12.43,
-          "impact": 11.03,
-          "mechDamp": 4.6,
+          "impact": 10.29,
+          "mechDamp": 4.08,
           "groundFric": 0.3,
-          "sheaveHyst": 0.97,
+          "sheaveHyst": 0.94,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3435,7 +3423,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.73,
+        "maxEerrPct": 0.6,
         "maxForceBalPct": 0
       },
       {
@@ -3492,10 +3480,10 @@
         },
         "energySinksW": {
           "clutchSlip": 8.59,
-          "impact": 6.19,
-          "mechDamp": 3.55,
+          "impact": 5.74,
+          "mechDamp": 3.18,
           "groundFric": 0.3,
-          "sheaveHyst": 0.52,
+          "sheaveHyst": 0.49,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3510,7 +3498,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.44,
+        "maxEerrPct": 0.61,
         "maxForceBalPct": 0
       },
       {
@@ -3565,10 +3553,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.13,
-          "impact": 1.7,
-          "mechDamp": 3.59,
+          "impact": 1.56,
+          "mechDamp": 3.06,
           "groundFric": 0.14,
-          "sheaveHyst": 0.86,
+          "sheaveHyst": 0.83,
           "camFric": 3.18,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3583,7 +3571,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 0.93,
+        "maxEerrPct": 0.46,
         "maxForceBalPct": 0
       },
       {
@@ -3638,10 +3626,10 @@
         },
         "energySinksW": {
           "clutchSlip": 41.4,
-          "impact": 12.8,
-          "mechDamp": 18.87,
+          "impact": 11.47,
+          "mechDamp": 17.11,
           "groundFric": 13.68,
-          "sheaveHyst": 0.89,
+          "sheaveHyst": 0.87,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3656,7 +3644,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.9,
+        "maxEerrPct": 1.7,
         "maxForceBalPct": 0
       },
       {
@@ -3711,10 +3699,10 @@
         },
         "energySinksW": {
           "clutchSlip": 5.46,
-          "impact": 3.6,
-          "mechDamp": 2.86,
+          "impact": 3.36,
+          "mechDamp": 2.53,
           "groundFric": 0.7,
-          "sheaveHyst": 0.46,
+          "sheaveHyst": 0.45,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3729,7 +3717,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.23,
+        "maxEerrPct": 0.51,
         "maxForceBalPct": 0
       },
       {
@@ -3786,10 +3774,10 @@
         },
         "energySinksW": {
           "clutchSlip": 11.92,
-          "impact": 4.34,
-          "mechDamp": 7.6,
+          "impact": 3.78,
+          "mechDamp": 6.74,
           "groundFric": 0.26,
-          "sheaveHyst": 0.19,
+          "sheaveHyst": 0.15,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3804,7 +3792,7 @@
         "collObs": 9,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.7,
+        "maxEerrPct": 1.28,
         "maxForceBalPct": 0
       },
       {
@@ -3859,10 +3847,10 @@
         },
         "energySinksW": {
           "clutchSlip": 16.16,
-          "impact": 7.54,
-          "mechDamp": 11.58,
+          "impact": 6.74,
+          "mechDamp": 10.58,
           "groundFric": 0.9,
-          "sheaveHyst": 0.39,
+          "sheaveHyst": 0.36,
           "camFric": 0.75,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3877,7 +3865,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.33,
+        "maxEerrPct": 2.1,
         "maxForceBalPct": 0
       },
       {
@@ -3932,10 +3920,10 @@
         },
         "energySinksW": {
           "clutchSlip": 6.54,
-          "impact": 7.59,
-          "mechDamp": 3.61,
+          "impact": 6.99,
+          "mechDamp": 3.19,
           "groundFric": 0.17,
-          "sheaveHyst": 0.59,
+          "sheaveHyst": 0.57,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -3950,7 +3938,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.85,
+        "maxEerrPct": 0.62,
         "maxForceBalPct": 0
       },
       {
@@ -4005,10 +3993,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.18,
-          "impact": 2.5,
-          "mechDamp": 3.07,
+          "impact": 2.31,
+          "mechDamp": 2.62,
           "groundFric": 1.12,
-          "sheaveHyst": 0.72,
+          "sheaveHyst": 0.69,
           "camFric": 2.21,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -4023,7 +4011,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 0.87,
+        "maxEerrPct": 0.35,
         "maxForceBalPct": 0
       },
       {
@@ -4034,8 +4022,7 @@
         "dryMassKg": 4.34,
         "passed": false,
         "fails": [
-          "LOW_EXT_GND(42.4%<78%)",
-          "E_ERR(4.97%)"
+          "LOW_EXT_GND(42.4%<78%)"
         ],
         "routeDistM": 12.29,
         "routeCompleted": true,
@@ -4081,8 +4068,8 @@
         },
         "energySinksW": {
           "clutchSlip": 36.46,
-          "impact": 7.24,
-          "mechDamp": 27.97,
+          "impact": 6.31,
+          "mechDamp": 25.46,
           "groundFric": 10.19,
           "sheaveHyst": 0.08,
           "camFric": 0,
@@ -4099,7 +4086,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 4.97,
+        "maxEerrPct": 3.47,
         "maxForceBalPct": 0
       },
       {
@@ -4154,10 +4141,10 @@
         },
         "energySinksW": {
           "clutchSlip": 3.45,
-          "impact": 4.84,
-          "mechDamp": 3.42,
+          "impact": 4.48,
+          "mechDamp": 2.93,
           "groundFric": 0.12,
-          "sheaveHyst": 0.75,
+          "sheaveHyst": 0.71,
           "camFric": 0.18,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -4172,7 +4159,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.04,
+        "maxEerrPct": 0.2,
         "maxForceBalPct": 0
       },
       {
@@ -4229,10 +4216,10 @@
         },
         "energySinksW": {
           "clutchSlip": 5.59,
-          "impact": 9.74,
-          "mechDamp": 4.6,
+          "impact": 8.89,
+          "mechDamp": 4.06,
           "groundFric": 0.48,
-          "sheaveHyst": 0.44,
+          "sheaveHyst": 0.43,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -4247,7 +4234,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.65,
+        "maxEerrPct": 0.59,
         "maxForceBalPct": 0
       },
       {
@@ -4302,10 +4289,10 @@
         },
         "energySinksW": {
           "clutchSlip": 4.75,
-          "impact": 51.92,
-          "mechDamp": 21.16,
+          "impact": 51.34,
+          "mechDamp": 20.69,
           "groundFric": 58.38,
-          "sheaveHyst": 4.98,
+          "sheaveHyst": 2.35,
           "camFric": 0.1,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -4320,7 +4307,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.92,
+        "maxEerrPct": 0.97,
         "maxForceBalPct": 0
       }
     ],
@@ -4377,10 +4364,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.88,
-          "impact": 6.91,
-          "mechDamp": 4.45,
+          "impact": 6.4,
+          "mechDamp": 3.83,
           "groundFric": 0.37,
-          "sheaveHyst": 0.44,
+          "sheaveHyst": 0.36,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 27.35,
@@ -4395,7 +4382,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.26,
+        "maxEerrPct": 0.89,
         "maxForceBalPct": 0
       },
       {
@@ -4450,10 +4437,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.99,
-          "impact": 7.04,
-          "mechDamp": 4.49,
+          "impact": 6.53,
+          "mechDamp": 3.89,
           "groundFric": 0.38,
-          "sheaveHyst": 0.44,
+          "sheaveHyst": 0.36,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 27.56,
@@ -4468,7 +4455,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.35,
+        "maxEerrPct": 0.96,
         "maxForceBalPct": 0
       },
       {
@@ -4523,10 +4510,10 @@
         },
         "energySinksW": {
           "clutchSlip": 3.52,
-          "impact": 5.14,
-          "mechDamp": 4.1,
+          "impact": 4.75,
+          "mechDamp": 3.71,
           "groundFric": 0.33,
-          "sheaveHyst": 0.38,
+          "sheaveHyst": 0.3,
           "camFric": 0.03,
           "pneuSeal": 0,
           "regenTransferred": 21.29,
@@ -4541,7 +4528,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.98,
+        "maxEerrPct": 1.06,
         "maxForceBalPct": 0
       },
       {
@@ -4596,10 +4583,10 @@
         },
         "energySinksW": {
           "clutchSlip": 1.08,
-          "impact": 4.29,
-          "mechDamp": 2.95,
+          "impact": 4.09,
+          "mechDamp": 2.79,
           "groundFric": 0.13,
-          "sheaveHyst": 0.97,
+          "sheaveHyst": 0.93,
           "camFric": 3.83,
           "pneuSeal": 0,
           "regenTransferred": 23.39,
@@ -4614,7 +4601,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.37,
+        "maxEerrPct": 1.08,
         "maxForceBalPct": 0
       },
       {
@@ -4669,10 +4656,10 @@
         },
         "energySinksW": {
           "clutchSlip": 44.57,
-          "impact": 12.69,
-          "mechDamp": 19.75,
+          "impact": 11.3,
+          "mechDamp": 17.93,
           "groundFric": 14,
-          "sheaveHyst": 0.91,
+          "sheaveHyst": 0.89,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -4687,7 +4674,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.94,
+        "maxEerrPct": 1.66,
         "maxForceBalPct": 0
       },
       {
@@ -4742,10 +4729,10 @@
         },
         "energySinksW": {
           "clutchSlip": 4.41,
-          "impact": 3.91,
-          "mechDamp": 3.16,
+          "impact": 3.63,
+          "mechDamp": 2.87,
           "groundFric": 0.75,
-          "sheaveHyst": 0.42,
+          "sheaveHyst": 0.34,
           "camFric": 0.04,
           "pneuSeal": 0,
           "regenTransferred": 20.6,
@@ -4760,7 +4747,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.49,
+        "maxEerrPct": 0.71,
         "maxForceBalPct": 0
       },
       {
@@ -4815,10 +4802,10 @@
         },
         "energySinksW": {
           "clutchSlip": 6.66,
-          "impact": 8.18,
-          "mechDamp": 7.59,
+          "impact": 7.55,
+          "mechDamp": 7.08,
           "groundFric": 0.44,
-          "sheaveHyst": 0.33,
+          "sheaveHyst": 0.23,
           "camFric": 0.05,
           "pneuSeal": 0,
           "regenTransferred": 13.74,
@@ -4833,7 +4820,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.89,
+        "maxEerrPct": 1.43,
         "maxForceBalPct": 0
       },
       {
@@ -4888,10 +4875,10 @@
         },
         "energySinksW": {
           "clutchSlip": 10.56,
-          "impact": 11.36,
-          "mechDamp": 9.61,
+          "impact": 10.56,
+          "mechDamp": 9.09,
           "groundFric": 1.09,
-          "sheaveHyst": 0.77,
+          "sheaveHyst": 0.67,
           "camFric": 0.74,
           "pneuSeal": 0,
           "regenTransferred": 23.1,
@@ -4906,7 +4893,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.78,
+        "maxEerrPct": 1.83,
         "maxForceBalPct": 0
       },
       {
@@ -4961,10 +4948,10 @@
         },
         "energySinksW": {
           "clutchSlip": 3.53,
-          "impact": 5.69,
-          "mechDamp": 3.53,
+          "impact": 5.25,
+          "mechDamp": 3.21,
           "groundFric": 0.17,
-          "sheaveHyst": 0.42,
+          "sheaveHyst": 0.34,
           "camFric": 0.02,
           "pneuSeal": 0,
           "regenTransferred": 24.73,
@@ -4979,7 +4966,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.88,
+        "maxEerrPct": 0.83,
         "maxForceBalPct": 0
       },
       {
@@ -5034,10 +5021,10 @@
         },
         "energySinksW": {
           "clutchSlip": 1.12,
-          "impact": 3.19,
-          "mechDamp": 2.37,
+          "impact": 3.05,
+          "mechDamp": 2.32,
           "groundFric": 1.74,
-          "sheaveHyst": 0.89,
+          "sheaveHyst": 0.86,
           "camFric": 3.43,
           "pneuSeal": 0,
           "regenTransferred": 22.67,
@@ -5052,7 +5039,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.01,
+        "maxEerrPct": 0.84,
         "maxForceBalPct": 0
       },
       {
@@ -5063,8 +5050,7 @@
         "dryMassKg": 4.48,
         "passed": false,
         "fails": [
-          "LOW_EXT_GND(42.5%<78%)",
-          "E_ERR(4.95%)"
+          "LOW_EXT_GND(42.5%<78%)"
         ],
         "routeDistM": 12.29,
         "routeCompleted": true,
@@ -5110,8 +5096,8 @@
         },
         "energySinksW": {
           "clutchSlip": 36.51,
-          "impact": 7.22,
-          "mechDamp": 27.92,
+          "impact": 6.29,
+          "mechDamp": 25.42,
           "groundFric": 10.19,
           "sheaveHyst": 0.08,
           "camFric": 0,
@@ -5128,7 +5114,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 4.95,
+        "maxEerrPct": 3.46,
         "maxForceBalPct": 0
       },
       {
@@ -5183,10 +5169,10 @@
         },
         "energySinksW": {
           "clutchSlip": 0.95,
-          "impact": 5.03,
-          "mechDamp": 2.99,
+          "impact": 4.66,
+          "mechDamp": 2.84,
           "groundFric": 0.09,
-          "sheaveHyst": 0.71,
+          "sheaveHyst": 0.6,
           "camFric": 1.13,
           "pneuSeal": 0,
           "regenTransferred": 33.1,
@@ -5201,7 +5187,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 0.89,
+        "maxEerrPct": 0.32,
         "maxForceBalPct": 0
       },
       {
@@ -5258,10 +5244,10 @@
         },
         "energySinksW": {
           "clutchSlip": 3.31,
-          "impact": 7.37,
-          "mechDamp": 5.55,
+          "impact": 6.76,
+          "mechDamp": 4.64,
           "groundFric": 0.56,
-          "sheaveHyst": 0.27,
+          "sheaveHyst": 0.23,
           "camFric": 0.03,
           "pneuSeal": 0,
           "regenTransferred": 17.97,
@@ -5276,7 +5262,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.49,
+        "maxEerrPct": 1.17,
         "maxForceBalPct": 0
       },
       {
@@ -5331,10 +5317,10 @@
         },
         "energySinksW": {
           "clutchSlip": 0.94,
-          "impact": 41.63,
-          "mechDamp": 19.39,
+          "impact": 40.78,
+          "mechDamp": 18.71,
           "groundFric": 80.14,
-          "sheaveHyst": 5.96,
+          "sheaveHyst": 1.97,
           "camFric": 0.24,
           "pneuSeal": 0,
           "regenTransferred": 76.59,
@@ -5349,7 +5335,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.5,
+        "maxEerrPct": 0.72,
         "maxForceBalPct": 0
       }
     ],
@@ -5360,10 +5346,8 @@
         "split": "core",
         "tier": "normal",
         "dryMassKg": 4.6,
-        "passed": false,
-        "fails": [
-          "E_ERR(3.44%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 62.68,
         "routeCompleted": true,
         "meanExtGndPct": 98.5,
@@ -5408,10 +5392,10 @@
         },
         "energySinksW": {
           "clutchSlip": 1.84,
-          "impact": 4.89,
-          "mechDamp": 4.52,
+          "impact": 4.41,
+          "mechDamp": 3.62,
           "groundFric": 0.35,
-          "sheaveHyst": 0.57,
+          "sheaveHyst": 0.32,
           "camFric": 0.02,
           "pneuSeal": 5.25,
           "regenTransferred": 21.5,
@@ -5426,7 +5410,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.44,
+        "maxEerrPct": 1.66,
         "maxForceBalPct": 0
       },
       {
@@ -5435,10 +5419,8 @@
         "split": "core",
         "tier": "normal",
         "dryMassKg": 4.6,
-        "passed": false,
-        "fails": [
-          "E_ERR(3.57%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 313.41,
         "routeCompleted": true,
         "meanExtGndPct": 98.7,
@@ -5483,10 +5465,10 @@
         },
         "energySinksW": {
           "clutchSlip": 1.93,
-          "impact": 4.89,
-          "mechDamp": 4.53,
+          "impact": 4.4,
+          "mechDamp": 3.64,
           "groundFric": 0.37,
-          "sheaveHyst": 0.57,
+          "sheaveHyst": 0.32,
           "camFric": 0,
           "pneuSeal": 5.26,
           "regenTransferred": 21.45,
@@ -5501,7 +5483,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.57,
+        "maxEerrPct": 1.74,
         "maxForceBalPct": 0
       },
       {
@@ -5510,10 +5492,8 @@
         "split": "core",
         "tier": "normal",
         "dryMassKg": 4.6,
-        "passed": false,
-        "fails": [
-          "E_ERR(3.12%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 16.08,
         "routeCompleted": true,
         "meanExtGndPct": 98.1,
@@ -5558,10 +5538,10 @@
         },
         "energySinksW": {
           "clutchSlip": 1.49,
-          "impact": 3.61,
-          "mechDamp": 3.46,
+          "impact": 3.25,
+          "mechDamp": 2.77,
           "groundFric": 0.34,
-          "sheaveHyst": 0.56,
+          "sheaveHyst": 0.24,
           "camFric": 0.06,
           "pneuSeal": 4.11,
           "regenTransferred": 16.33,
@@ -5576,7 +5556,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.12,
+        "maxEerrPct": 1.54,
         "maxForceBalPct": 0
       },
       {
@@ -5631,10 +5611,10 @@
         },
         "energySinksW": {
           "clutchSlip": 0.65,
-          "impact": 2.56,
-          "mechDamp": 3.38,
+          "impact": 2.36,
+          "mechDamp": 2.96,
           "groundFric": 0.13,
-          "sheaveHyst": 0.99,
+          "sheaveHyst": 0.88,
           "camFric": 3.82,
           "pneuSeal": 5.18,
           "regenTransferred": 18.16,
@@ -5649,7 +5629,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.95,
+        "maxEerrPct": 1.44,
         "maxForceBalPct": 0
       },
       {
@@ -5704,10 +5684,10 @@
         },
         "energySinksW": {
           "clutchSlip": 38.1,
-          "impact": 14.13,
-          "mechDamp": 19.97,
+          "impact": 12.6,
+          "mechDamp": 18.02,
           "groundFric": 17.26,
-          "sheaveHyst": 1.01,
+          "sheaveHyst": 0.98,
           "camFric": 0,
           "pneuSeal": 0,
           "regenTransferred": 0,
@@ -5722,7 +5702,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.99,
+        "maxEerrPct": 1.58,
         "maxForceBalPct": 0
       },
       {
@@ -5777,10 +5757,10 @@
         },
         "energySinksW": {
           "clutchSlip": 3.5,
-          "impact": 2.59,
-          "mechDamp": 2.93,
+          "impact": 2.33,
+          "mechDamp": 2.53,
           "groundFric": 0.72,
-          "sheaveHyst": 0.54,
+          "sheaveHyst": 0.22,
           "camFric": 0.04,
           "pneuSeal": 4.7,
           "regenTransferred": 15.46,
@@ -5795,7 +5775,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.4,
+        "maxEerrPct": 1.33,
         "maxForceBalPct": 0
       },
       {
@@ -5804,10 +5784,8 @@
         "split": "core",
         "tier": "strenuous",
         "dryMassKg": 4.6,
-        "passed": false,
-        "fails": [
-          "E_ERR(3.89%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 2.21,
         "routeCompleted": true,
         "meanExtGndPct": 83.6,
@@ -5852,10 +5830,10 @@
         },
         "energySinksW": {
           "clutchSlip": 6.7,
-          "impact": 5.98,
-          "mechDamp": 7.61,
+          "impact": 5.41,
+          "mechDamp": 6.63,
           "groundFric": 0.23,
-          "sheaveHyst": 0.6,
+          "sheaveHyst": 0.19,
           "camFric": 0.04,
           "pneuSeal": 3.65,
           "regenTransferred": 11.85,
@@ -5870,7 +5848,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.89,
+        "maxEerrPct": 1.95,
         "maxForceBalPct": 0
       },
       {
@@ -5879,10 +5857,8 @@
         "split": "core",
         "tier": "strenuous",
         "dryMassKg": 4.6,
-        "passed": false,
-        "fails": [
-          "E_ERR(3.83%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 2.66,
         "routeCompleted": true,
         "meanExtGndPct": 89.8,
@@ -5927,10 +5903,10 @@
         },
         "energySinksW": {
           "clutchSlip": 10.38,
-          "impact": 9.08,
-          "mechDamp": 9.68,
+          "impact": 8.32,
+          "mechDamp": 8.5,
           "groundFric": 0.75,
-          "sheaveHyst": 0.92,
+          "sheaveHyst": 0.58,
           "camFric": 0.79,
           "pneuSeal": 4.58,
           "regenTransferred": 18.81,
@@ -5945,7 +5921,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.83,
+        "maxEerrPct": 2.14,
         "maxForceBalPct": 0
       },
       {
@@ -5954,10 +5930,8 @@
         "split": "holdout",
         "tier": "normal",
         "dryMassKg": 4.6,
-        "passed": false,
-        "fails": [
-          "E_ERR(3.13%)"
-        ],
+        "passed": true,
+        "fails": [],
         "routeDistM": 27.08,
         "routeCompleted": true,
         "meanExtGndPct": 98.2,
@@ -6002,10 +5976,10 @@
         },
         "energySinksW": {
           "clutchSlip": 2.57,
-          "impact": 3.93,
-          "mechDamp": 3.38,
+          "impact": 3.52,
+          "mechDamp": 2.86,
           "groundFric": 0.17,
-          "sheaveHyst": 0.51,
+          "sheaveHyst": 0.27,
           "camFric": 0.03,
           "pneuSeal": 5.08,
           "regenTransferred": 18.92,
@@ -6020,7 +5994,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.13,
+        "maxEerrPct": 1.7,
         "maxForceBalPct": 0
       },
       {
@@ -6075,10 +6049,10 @@
         },
         "energySinksW": {
           "clutchSlip": 0.9,
-          "impact": 1.82,
-          "mechDamp": 2.79,
+          "impact": 1.68,
+          "mechDamp": 2.55,
           "groundFric": 1.56,
-          "sheaveHyst": 0.93,
+          "sheaveHyst": 0.8,
           "camFric": 3.48,
           "pneuSeal": 4.91,
           "regenTransferred": 17.2,
@@ -6093,7 +6067,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 1.67,
+        "maxEerrPct": 1.29,
         "maxForceBalPct": 0
       },
       {
@@ -6104,8 +6078,7 @@
         "dryMassKg": 4.6,
         "passed": false,
         "fails": [
-          "LOW_EXT_GND(42.3%<78%)",
-          "E_ERR(4.96%)"
+          "LOW_EXT_GND(42.3%<78%)"
         ],
         "routeDistM": 12.29,
         "routeCompleted": true,
@@ -6151,8 +6124,8 @@
         },
         "energySinksW": {
           "clutchSlip": 36.59,
-          "impact": 7.16,
-          "mechDamp": 27.97,
+          "impact": 6.23,
+          "mechDamp": 25.46,
           "groundFric": 10.18,
           "sheaveHyst": 0.08,
           "camFric": 0,
@@ -6169,7 +6142,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 4.96,
+        "maxEerrPct": 3.46,
         "maxForceBalPct": 0
       },
       {
@@ -6224,10 +6197,10 @@
         },
         "energySinksW": {
           "clutchSlip": 0.8,
-          "impact": 3.31,
-          "mechDamp": 3.2,
+          "impact": 3,
+          "mechDamp": 2.77,
           "groundFric": 0.07,
-          "sheaveHyst": 0.73,
+          "sheaveHyst": 0.46,
           "camFric": 1.14,
           "pneuSeal": 5.91,
           "regenTransferred": 26.92,
@@ -6242,7 +6215,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 2.18,
+        "maxEerrPct": 1.09,
         "maxForceBalPct": 0
       },
       {
@@ -6253,8 +6226,7 @@
         "dryMassKg": 4.6,
         "passed": false,
         "fails": [
-          "HIGH_W+(50.7W>48W)",
-          "E_ERR(3.45%)"
+          "HIGH_W+(50.7W>48W)"
         ],
         "routeDistM": 19.44,
         "routeCompleted": true,
@@ -6300,10 +6272,10 @@
         },
         "energySinksW": {
           "clutchSlip": 3.81,
-          "impact": 5.25,
-          "mechDamp": 6.31,
+          "impact": 4.66,
+          "mechDamp": 4.99,
           "groundFric": 0.56,
-          "sheaveHyst": 0.27,
+          "sheaveHyst": 0.16,
           "camFric": 0.03,
           "pneuSeal": 5.7,
           "regenTransferred": 14.27,
@@ -6318,7 +6290,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 3.45,
+        "maxEerrPct": 1.8,
         "maxForceBalPct": 0
       },
       {
@@ -6373,10 +6345,10 @@
         },
         "energySinksW": {
           "clutchSlip": 1.17,
-          "impact": 41.5,
-          "mechDamp": 23.04,
+          "impact": 40.64,
+          "mechDamp": 21.88,
           "groundFric": 61.9,
-          "sheaveHyst": 9.19,
+          "sheaveHyst": 1.76,
           "camFric": 0.24,
           "pneuSeal": 7.81,
           "regenTransferred": 52.24,
@@ -6391,7 +6363,7 @@
         "collObs": 0,
         "collHuman": 0,
         "collArmPod": 0,
-        "maxEerrPct": 4.09,
+        "maxEerrPct": 1.3,
         "maxForceBalPct": 0
       }
     ]
@@ -6402,12 +6374,12 @@
       "level_extGnd": 98.5,
       "level_Wpos": 40.7,
       "level_L5": 575,
-      "level_Eerr": 4.44,
+      "level_Eerr": 0.43,
       "level_Fbal": 0,
       "up10_extGnd": 87.2,
       "up10_Wpos": 77.2,
       "up10_L5": 1204,
-      "up10_Eerr": 3.2,
+      "up10_Eerr": 1.86,
       "up10_Fbal": 0
     },
     {
@@ -6415,12 +6387,12 @@
       "level_extGnd": 98.6,
       "level_Wpos": 40.7,
       "level_L5": 543,
-      "level_Eerr": 1.72,
+      "level_Eerr": 0.75,
       "level_Fbal": 0,
       "up10_extGnd": 85.7,
       "up10_Wpos": 78,
       "up10_L5": 1212,
-      "up10_Eerr": 1.31,
+      "up10_Eerr": 1.03,
       "up10_Fbal": 0
     },
     {
@@ -6428,12 +6400,12 @@
       "level_extGnd": 98.5,
       "level_Wpos": 39.7,
       "level_L5": 587,
-      "level_Eerr": 1,
+      "level_Eerr": 0.5,
       "level_Fbal": 0,
       "up10_extGnd": 85.7,
       "up10_Wpos": 78.8,
       "up10_L5": 1216,
-      "up10_Eerr": 0.64,
+      "up10_Eerr": 0.59,
       "up10_Fbal": 0
     },
     {
@@ -6441,12 +6413,12 @@
       "level_extGnd": 98.7,
       "level_Wpos": 40.1,
       "level_L5": 575,
-      "level_Eerr": 0.62,
+      "level_Eerr": 0.36,
       "level_Fbal": 0,
       "up10_extGnd": 85.2,
       "up10_Wpos": 79,
       "up10_L5": 1221,
-      "up10_Eerr": 0.28,
+      "up10_Eerr": 0.33,
       "up10_Fbal": 0
     }
   ],
@@ -6460,7 +6432,7 @@
       "pkLumbarNm": 32.5,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 1.87
+      "EerrPct": 0.82
     },
     {
       "case": "Payload 15 kg (-40%)",
@@ -6471,7 +6443,7 @@
       "pkLumbarNm": 23.1,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 2.19
+      "EerrPct": 1.27
     },
     {
       "case": "Payload 35 kg (+40%)",
@@ -6482,7 +6454,7 @@
       "pkLumbarNm": 54.6,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 0.96
+      "EerrPct": 0.27
     },
     {
       "case": "Wet Capstan (mu_s=0.115)",
@@ -6493,7 +6465,7 @@
       "pkLumbarNm": 29.5,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 3.29
+      "EerrPct": 1.34
     },
     {
       "case": "High Stiffness (+20%)",
@@ -6504,7 +6476,7 @@
       "pkLumbarNm": 31.3,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 1.8
+      "EerrPct": 1.02
     },
     {
       "case": "Low Stiffness (-20%)",
@@ -6515,7 +6487,7 @@
       "pkLumbarNm": 31.4,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 1.93
+      "EerrPct": 0.92
     },
     {
       "case": "High Sheave Hyst (5%)",
@@ -6526,7 +6498,7 @@
       "pkLumbarNm": 30,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 2.31
+      "EerrPct": 0.69
     },
     {
       "case": "CoM Shift +3 cm Aft (0.06 m)",
@@ -6537,7 +6509,7 @@
       "pkLumbarNm": 43.8,
       "reachViolPct": 0,
       "collTot": 0,
-      "EerrPct": 1.41
+      "EerrPct": 0.48
     }
   ]
 }

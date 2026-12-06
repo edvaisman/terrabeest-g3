@@ -188,29 +188,49 @@
       {
         "regime": "Dry",
         "mu_s": 0.16,
-        "Vgroove_hold_N": 7967.1,
-        "Vgroove_slip_N": 2653.2,
+        "mu_k": 0.135,
+        "Vgroove_hold_N": 1750.0,
+        "Vgroove_slip_N": 1400.0,
+        "Vgroove_ideal_hold_N": 7967.1,
+        "Vgroove_ideal_slip_N": 2653.2,
+        "solver_gain_cap_s": 250.0,
+        "solver_gain_cap_k": 200.0,
         "backup_pawl_N": 1400.0
       },
       {
         "regime": "Rain",
         "mu_s": 0.13,
-        "Vgroove_hold_N": 2129.4,
+        "mu_k": 0.11,
+        "Vgroove_hold_N": 1750.0,
         "Vgroove_slip_N": 883.6,
+        "Vgroove_ideal_hold_N": 2129.4,
+        "Vgroove_ideal_slip_N": 883.6,
+        "solver_gain_cap_s": 250.0,
+        "solver_gain_cap_k": 200.0,
         "backup_pawl_N": 1400.0
       },
       {
         "regime": "Wet Mud",
         "mu_s": 0.105,
+        "mu_k": 0.088,
         "Vgroove_hold_N": 709.1,
         "Vgroove_slip_N": 335.7,
+        "Vgroove_ideal_hold_N": 709.1,
+        "Vgroove_ideal_slip_N": 335.7,
+        "solver_gain_cap_s": 250.0,
+        "solver_gain_cap_k": 200.0,
         "backup_pawl_N": 1400.0
       },
       {
         "regime": "Oil Fault",
         "mu_s": 0.075,
+        "mu_k": 0.062,
         "Vgroove_hold_N": 189.5,
         "Vgroove_slip_N": 107.0,
+        "Vgroove_ideal_hold_N": 189.5,
+        "Vgroove_ideal_slip_N": 107.0,
+        "solver_gain_cap_s": 250.0,
+        "solver_gain_cap_k": 200.0,
         "backup_pawl_N": 1400.0
       }
     ]

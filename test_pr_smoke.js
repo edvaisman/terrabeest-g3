@@ -12,6 +12,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const TB = require(path.join(__dirname, 'g3_physics.js'));
 const { evaluateRun } = require(path.join(__dirname, 'g3_runner.js'));
 const specDoc = JSON.parse(fs.readFileSync(path.join(__dirname, 'g3_scenarios.json'), 'utf8'));
 const scById = Object.fromEntries(specDoc.scenarios.map(s => [s.id, s]));
@@ -27,7 +28,17 @@ function checkAnalytical() {
   if (errG !== 0) {
     throw new Error(`Distal inertia mass conservation error != 0 g: ${errG}`);
   }
-  console.log(`  [ANALYTICAL] BOM=${bom.total_dry_mass_kg} kg (<5.0 kg) | I/L^2 mass err=${errG} g | Ti yoke SF=${ana.cam_yoke_capstan.ti_yoke_consistent.ti_yield_SF}x | PASS`);
+  // Verify exact capstan rated hold/slip parity between g3_analysis.py and g3_physics.js
+  const pDry = TB.presetArch('G3_RegenDist', {});
+  const wFlat = TB.createWorldFromSpec({ type: 'flat' });
+  const simDry = new TB.TerraBeestG3Sim(pDry, wFlat, TB.createGaitPlanner({ type: 'straight' }, wFlat));
+  const dryCap = ana.cam_yoke_capstan.capstan_envelope.find(r => r.regime === 'Dry');
+  const jsHold = +(pDry.tail_spring_force * simDry.capstanGainS).toFixed(1);
+  const jsSlip = +(pDry.tail_spring_force * simDry.capstanGainK).toFixed(1);
+  if (!dryCap || dryCap.Vgroove_hold_N !== jsHold || dryCap.Vgroove_slip_N !== jsSlip) {
+    throw new Error(`Capstan gain cap mismatch: Python=${dryCap && dryCap.Vgroove_hold_N}/${dryCap && dryCap.Vgroove_slip_N} N vs JS=${jsHold}/${jsSlip} N`);
+  }
+  console.log(`  [ANALYTICAL] BOM=${bom.total_dry_mass_kg} kg (<5.0 kg) | I/L^2 mass err=${errG} g | Capstan=${jsHold}/${jsSlip} N | Ti yoke SF=${ana.cam_yoke_capstan.ti_yoke_consistent.ti_yield_SF}x | PASS`);
 }
 
 function checkHtmlUi() {
