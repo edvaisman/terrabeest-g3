@@ -18,8 +18,8 @@ This document specifies the read-only physiological post-processor ([`tools/meta
 4. **Oxygen Uptake Conversion ($\text{RER} \approx 0.85 \implies 20.9\text{ J/mL O}_2$):**
    $$\dot{V}\text{O}_2 = \frac{P_{\text{met}}}{20.9} \cdot \frac{60}{m_b} \quad [\text{mL O}_2/(\text{kg}\cdot\text{min})]$$
 
-## Candid Interpretation (Why Track B & Gen 4 Matter)
+## Candid Interpretation (Gen 3.1 Baseline & Gen 4 Target)
 
-Running `node tools/metabolic_estimator.js` on the released v3.0.0 baseline (`G3_RegenDist`, `40.8 W` level $W^+$) makes the central biomechanical trade-off completely explicit:
-- **Structural & Spinal Offloading:** TerraBeest transfers `99.1%` of the 25 kg pack weight directly to the ground and cuts mean L5/S1 spinal compression by `-52.4%` (`1,226 N → 584 N`).
-- **Whole-Body Metabolic Parity Target:** Because human concentric muscle efficiency is only $\sim 25\%$, every `4 W` of positive swing/interface work costs `~16 W` of metabolic oxygen. On level 25 kg walking (`CORE_01_Level60s`), metabolic parity with a conventional backpack requires driving positive mechanical work $W^+$ down toward **`~16.7 W`** (and `~35.7 W` on heavy 35 kg `HOLD_04_Heavy35kg`). Track B's reduction of $W^+$ (`40.8 → ~35.8 W` level, `49.2 → ~36.8 W` brisk 12 kg) recovers ~20–50 W of estimated metabolic power and charts the exact quantitative target for Generation 4.
+Running `node tools/metabolic_estimator.js` on the live Gen 3.1 baseline (`G3_RegenDist`, `4.180 kg`, `38.8 W` level $W^+$) makes the central biomechanical trade-off completely explicit:
+- **Structural & Spinal Offloading:** TerraBeest Gen 3.1 transfers `98.6%` of the 25 kg pack weight directly to the ground and cuts mean L5/S1 spinal compression by `-53.8%` (`1,226 N → 566 N`).
+- **Whole-Body Metabolic Parity Target:** Because human concentric muscle efficiency is only $\sim 25\%$, every `4 W` of positive swing/interface work costs `~16 W` of metabolic oxygen. On level 25 kg walking (`CORE_01_Level60s`, `457.9 W` vs. `371.3 W` conventional 25 kg pack, `+86.6 W` model-estimated gap), metabolic parity requires driving positive mechanical work $W^+$ down toward **`~17.1 W`** (and `~36.2 W` on heavy 35 kg `HOLD_04_Heavy35kg`, where Gen 3.1 already narrows the gap to `+49.0 W`: `571.1 W` vs. `522.2 W`). Track B's PR #15 reductions (`CORE_01: 40.8 → 38.8 W`, `HOLD_05: 49.2 → 38.6 W`) already recovered `-9.8 W` (level) and `-51.5 W` (brisk 12 kg) of estimated metabolic power and chart the exact quantitative target for Generation 4.
