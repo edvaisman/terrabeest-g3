@@ -1,0 +1,40 @@
+name: TerraBeest v3 Verification CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-physics-and-consistency:
+    name: Analytical, Bit-Exact HTML/CLI & Core Physics Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 1. Run independent Python analytical, structural & ODE verifier
+        run: python3 g3_analysis.py > /dev/null
+
+      - name: 2. Verify bit-for-bit browser HTML vs. CLI physics consistency (< 1e-9)
+        run: node test_browser_cli_consistency.js
+
+      - name: 3. Run fast Core Strict Benchmark & physical validity smoke gate
+        run: node test_pr_smoke.js
+
+      - name: 4. Validate schematic SVG XML well-formedness
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('terrabeest_g3_schematic.svg'); print('PASS: SVG XML valid')"
