@@ -270,11 +270,26 @@ def section_3_cam_yoke_and_capstan():
         })
 
     # Wet/Mud/Oil 60-deg V-groove capstan envelope (3.5 wraps, 7 N tail)
+    # Matches g3_physics.js solver-rated caps (250x static / 200x kinetic => 1,750 N / 1,400 N at 7 N tail)
+    # while also reporting ideal uncapped Euler-Eytelwein V-groove predictions for bench comparison.
+    capstan_gain_cap_s = 250.0
+    capstan_gain_cap_k = 200.0
     env = []
     for lbl, mus, muk in [("Dry", 0.160, 0.135), ("Rain", 0.130, 0.110), ("Wet Mud", 0.105, 0.088), ("Oil Fault", 0.075, 0.062)]:
-        gs = min(1500.0, math.exp((mus / 0.5) * 2 * math.pi * 3.5))
-        gk = min(1200.0, math.exp((muk / 0.5) * 2 * math.pi * 3.5))
-        env.append({"regime": lbl, "mu_s": mus, "Vgroove_hold_N": round(7.0 * gs, 1), "Vgroove_slip_N": round(7.0 * gk, 1), "backup_pawl_N": 1400.0})
+        gs_ideal = math.exp((mus / 0.5) * 2 * math.pi * 3.5)
+        gk_ideal = math.exp((muk / 0.5) * 2 * math.pi * 3.5)
+        gs = min(capstan_gain_cap_s, gs_ideal)
+        gk = min(capstan_gain_cap_k, gk_ideal)
+        env.append({
+            "regime": lbl, "mu_s": mus, "mu_k": muk,
+            "Vgroove_hold_N": round(7.0 * gs, 1),
+            "Vgroove_slip_N": round(7.0 * gk, 1),
+            "Vgroove_ideal_hold_N": round(7.0 * gs_ideal, 1),
+            "Vgroove_ideal_slip_N": round(7.0 * gk_ideal, 1),
+            "solver_gain_cap_s": capstan_gain_cap_s,
+            "solver_gain_cap_k": capstan_gain_cap_k,
+            "backup_pawl_N": 1400.0,
+        })
 
     return {
         "cfrp_buckling_N": round(P_euler, 0),

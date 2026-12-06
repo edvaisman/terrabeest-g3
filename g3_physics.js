@@ -866,11 +866,20 @@
 
         const cx = st.cPos[i][0], cy = st.cPos[i][1], cz = st.cPos[i][2];
         let pen = this.world.baseGroundHeight(cx, cy) - cz;
-        for (const bx of this.world.boxes) { const bp = 0.008 - pointBoxContact(st.cPos[i], bx).dist; if (bp > pen) pen = bp; }
-        for (const lg of this.world.logs) {
-          if (cy >= lg.yMin && cy <= lg.yMax) { const lp = (lg.radius + 0.008) - Math.hypot(cx - lg.x, cz - lg.zCenter); if (lp > pen) pen = lp; }
+        // Base ground uses vertical depth pen with force k*pen along unit normal nh;
+        // work-conjugate elastic potential on a planar slope is 0.5*k*pen^2*nh[2] (1.0 on flat/boxes/logs).
+        let peScale = this.world.normal(cx, cy)[2];
+        for (const bx of this.world.boxes) {
+          const bp = 0.008 - pointBoxContact(st.cPos[i], bx).dist;
+          if (bp > pen) { pen = bp; peScale = 1.0; }
         }
-        if (pen > 0) E += 0.5 * P.ground_k * pen * pen;
+        for (const lg of this.world.logs) {
+          if (cy >= lg.yMin && cy <= lg.yMax) {
+            const lp = (lg.radius + 0.008) - Math.hypot(cx - lg.x, cz - lg.zCenter);
+            if (lp > pen) { pen = lp; peScale = 1.0; }
+          }
+        }
+        if (pen > 0) E += 0.5 * P.ground_k * pen * pen * peScale;
         if (Li < this.Lmin[i]) E += 0.5 * 40000 * (this.Lmin[i] - Li) ** 2;
         else if (Li > this.Lmax[i]) E += 0.5 * 40000 * (Li - this.Lmax[i]) ** 2;
 
@@ -1221,6 +1230,7 @@
 
       const regenOn = this.activeRegen;
       const strutF = [0, 0, 0, 0], strutState = ['FREE','FREE','FREE','FREE'], trackPost = [false,false,false,false];
+      const fLockDampArr = [0, 0, 0, 0], fLockHystArr = [0, 0, 0, 0], fSlipNcArr = [0, 0, 0, 0], fImpDampArr = [0, 0, 0, 0];
       const qRegenOld = st.qRegen.slice(), qRegenDotOld = st.qRegenDot.slice();
       const FregenDrive = [0, 0]; // Net elastic force driving rocker pair 0 (boots) and pair 1 (poles)
       let elasticNow = 0;
@@ -1329,8 +1339,8 @@
           if (Ftrial <= Tmax) {
             strutF[i] = Ftrial;
             strutState[i] = jammed ? 'JAM' : (st.pawlEngaged[i] ? 'PAWL' : 'LOCKED');
-            EmechDamp += Fdmp * Math.max(0, deltaDot) * dt;
-            Ehyst += Math.abs(Fhyst * deltaDot) * dt;
+            fLockDampArr[i] = Fdmp;
+            fLockHystArr[i] = Fhyst;
             st.wasSlipping[i] = false;
             if (regenOn) FregenDrive[pr] += (-qSign) * Ftrial; // F_L drives +q, F_R drives -q!
           } else {
@@ -1350,8 +1360,8 @@
             }
             if (P.use_backup_pawl && lockedCommanded && (st.pawlSlipRef[i] - st.Llock[i]) >= 0.004) st.pawlEngaged[i] = true;
             const fnc = Math.max(0, Fact - this.cartridgeForce(Math.max(0, st.Llock[i] - Li + qOff)));
-            const dEd = fnc * Math.max(0, -Ldot) * dt;
-            EmechDamp += dEd; P_slip_i += dEd / dt;
+            fSlipNcArr[i] = fnc;
+            P_slip_i += fnc * Math.max(0, -Ldot);
             strutState[i] = jammed ? 'JAM' : 'SLIP';
             if (regenOn) FregenDrive[pr] += (-qSign) * Fact;
           }
@@ -1518,7 +1528,7 @@
         if (pen > 0) {
           nHats[i] = nh;
           const vn = dot3(st.cVel[i], nh), fnEl = P.ground_k * pen, fn = Math.max(0, fnEl - P.ground_c * vn);
-          Eimpact += (-(fn - fnEl) * vn) * dt;
+          fImpDampArr[i] = fn - fnEl;
           gFn[i] = fn; muV[i] = this.world.mu(cx, cy, st.t, i);
           gForce[i] = scale3(nh, fn);
           Ftips[i][0] += gForce[i][0]; Ftips[i][1] += gForce[i][1]; Ftips[i][2] += gForce[i][2];
@@ -1544,7 +1554,7 @@
       // =====================================================================
       // 6. INTEGRATE MACHINE + DYNAMIC 75 kg HUMAN BODY (COUPLED NEWTON 2ND LAW!)
       // =====================================================================
-      const vOld = st.v.slice(), wOld = st.w.slice(), cvOld = st.cVel.map(v => v.slice());
+      const pOld = st.p.slice(), vOld = st.v.slice(), wOld = st.w.slice(), cvOld = st.cVel.map(v => v.slice());
       const wb = rotTVec(R, st.w), Tb = rotTVec(R, Tch);
       const wxIw = cross3(wb, [this.Ibody[0]*wb[0], this.Ibody[1]*wb[1], this.Ibody[2]*wb[2]]);
       const alphaW = rotVec(R, [this.IbodyInv[0]*(Tb[0]-wxIw[0]), this.IbodyInv[1]*(Tb[1]-wxIw[1]), this.IbodyInv[2]*(Tb[2]-wxIw[2])]);
@@ -1564,6 +1574,7 @@
       const qn = Math.sqrt(st.q[0]**2 + st.q[1]**2 + st.q[2]**2 + st.q[3]**2);
       st.q[0]/=qn; st.q[1]/=qn; st.q[2]/=qn; st.q[3]/=qn;
 
+      const vmAll = scale3(add3(vOld, st.v), 0.5), wmAll = scale3(add3(wOld, st.w), 0.5);
       let Efric = 0;
       for (let i = 0; i < 4; i++) {
         const keBefore = 0.5 * this.tipMass[i] * dot3(st.cVel[i], st.cVel[i]);
@@ -1572,9 +1583,22 @@
         st.cPos[i][0] += st.cVel[i][0]*dt; st.cPos[i][1] += st.cVel[i][1]*dt; st.cPos[i][2] += st.cVel[i][2]*dt;
         const keAfter = 0.5 * this.tipMass[i] * dot3(st.cVel[i], st.cVel[i]);
         if (keAfter > keBefore) st.E_limb_ke_pos += (keAfter - keBefore);
+        const cvMid = scale3(add3(cvOld[i], st.cVel[i]), 0.5);
         if (gFt[i] > 0) {
-          const vm = scale3(add3(cvOld[i], st.cVel[i]), 0.5);
-          Efric += Math.max(0, -dot3(Ffric[i], vm) * dt);
+          Efric += Math.max(0, -dot3(Ffric[i], cvMid) * dt);
+        }
+        if (nHats[i] && fImpDampArr[i] !== 0) {
+          Eimpact += (-fImpDampArr[i] * dot3(cvMid, nHats[i])) * dt;
+        }
+        if (fLockDampArr[i] !== 0 || fLockHystArr[i] !== 0 || fSlipNcArr[i] !== 0) {
+          const avMid = add3(vmAll, cross3(wmAll, sub3(aPos[i], pOld)));
+          const ldotMid = dot3(sub3(avMid, cvMid), uVec[i]);
+          const pr = i < 2 ? 0 : 1, qSign = (i % 2 === 0) ? -1 : 1;
+          const qDotMid = regenOn ? qSign * 0.5 * (qRegenDotOld[pr] + st.qRegenDot[pr]) : 0.0;
+          const deltaDotMid = -ldotMid + qDotMid;
+          if (fLockDampArr[i] !== 0) EmechDamp += fLockDampArr[i] * deltaDotMid * dt;
+          if (fLockHystArr[i] !== 0) Ehyst += fLockHystArr[i] * deltaDotMid * dt;
+          if (fSlipNcArr[i] !== 0) EmechDamp += fSlipNcArr[i] * deltaDotMid * dt;
         }
       }
 
