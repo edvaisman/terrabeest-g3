@@ -715,6 +715,34 @@
       this.Lmin = [P.boot_L_min, P.boot_L_min, P.pole_L_min, P.pole_L_min];
       this.Lmax = [P.boot_L_max, P.boot_L_max, P.pole_L_max, P.pole_L_max];
       this.tipMass = [P.distal_boot_mass, P.distal_boot_mass, P.distal_pole_mass, P.distal_pole_mass];
+
+      // Opt-in Track C (RFC-C2) Bekker-Wong + Janosi-Hanamoto deformable soil contact.
+      // Strictly inactive unless world.spec.soilModel === 'bekker' (preserves bit-exact rigid replay).
+      const soilCfg = (this.world && this.world.spec && this.world.spec.soilModel === 'bekker')
+        ? (this.world.spec.soil || {})
+        : null;
+      this.useBekker = Boolean(soilCfg);
+      if (this.useBekker) {
+        const bBoot = soilCfg.bootTipRadiusM !== undefined ? soilCfg.bootTipRadiusM : 0.014;
+        const bPole = soilCfg.poleTipRadiusM !== undefined ? soilCfg.poleTipRadiusM : 0.008;
+        this.soil = {
+          kc: soilCfg.kc !== undefined ? soilCfg.kc : 5300.0,
+          kphi: soilCfg.kphi !== undefined ? soilCfg.kphi : 1515000.0,
+          n: soilCfg.n !== undefined ? soilCfg.n : 0.70,
+          kUnload: soilCfg.kUnload !== undefined ? soilCfg.kUnload : P.ground_k,
+          cSoil: soilCfg.cSoil !== undefined ? soilCfg.cSoil : P.ground_c,
+          coh: soilCfg.coh !== undefined ? soilCfg.coh : 1700.0,
+          tanPhi: Math.tan(((soilCfg.phiDeg !== undefined ? soilCfg.phiDeg : 29.0) * Math.PI) / 180.0),
+          Ks: soilCfg.Ks !== undefined ? soilCfg.Ks : 0.025,
+          j0Frac: soilCfg.j0Frac !== undefined ? soilCfg.j0Frac : 0.50,
+          lugAreaBoot: soilCfg.lugAreaBoot !== undefined ? soilCfg.lugAreaBoot : 0.0,
+          lugAreaPole: soilCfg.lugAreaPole !== undefined ? soilCfg.lugAreaPole : 0.0,
+          b: [bBoot, bBoot, bPole, bPole],
+          area: [Math.PI * bBoot * bBoot, Math.PI * bBoot * bBoot, Math.PI * bPole * bPole, Math.PI * bPole * bPole],
+        };
+      } else {
+        this.soil = null;
+      }
     }
 
     reset() {
@@ -772,6 +800,7 @@
         W_torso_pos: 0, W_torso_neg: 0, W_torso_rot_pos: 0, W_torso_rot_neg: 0,
         W_total: 0, U_takeup: 0,
         E_slip: 0, E_impact: 0, E_mech_damp: 0, E_gnd_fric: 0, E_hyst: 0, E_cam_fric: 0, E_pneu_seal: 0,
+        E_soil_plastic: 0, soilZp: [0, 0, 0, 0], soilSlipJ: [0, 0, 0, 0], soilMaxZp: [0, 0, 0, 0],
         E_elastic_peak: 0, E_regen_transferred: 0, E_limb_ke_pos: 0,
         // Force-Momentum Balance Impulse Integrators (exact Newton's 2nd law audit!)
         impExtGndZ: 0, impHumanZ: 0, impGravityZ: 0,
@@ -873,18 +902,23 @@
         let pen = this.world.baseGroundHeight(cx, cy) - cz;
         // Base ground uses vertical depth pen with force k*pen along unit normal nh;
         // work-conjugate elastic potential on a planar slope is 0.5*k*pen^2*nh[2] (1.0 on flat/boxes/logs).
-        let peScale = this.world.normal(cx, cy)[2];
+        let peScale = this.world.normal(cx, cy)[2], onBaseGround = true;
         for (const bx of this.world.boxes) {
           const bp = 0.008 - pointBoxContact(st.cPos[i], bx).dist;
-          if (bp > pen) { pen = bp; peScale = 1.0; }
+          if (bp > pen) { pen = bp; peScale = 1.0; onBaseGround = false; }
         }
         for (const lg of this.world.logs) {
           if (cy >= lg.yMin && cy <= lg.yMax) {
             const lp = (lg.radius + 0.008) - Math.hypot(cx - lg.x, cz - lg.zCenter);
-            if (lp > pen) { pen = lp; peScale = 1.0; }
+            if (lp > pen) { pen = lp; peScale = 1.0; onBaseGround = false; }
           }
         }
-        if (pen > 0) E += 0.5 * P.ground_k * pen * pen * peScale;
+        if (this.useBekker && onBaseGround) {
+          const ze = pen - st.soilZp[i];
+          if (ze > 0) E += 0.5 * this.soil.kUnload * ze * ze * peScale;
+        } else if (pen > 0) {
+          E += 0.5 * P.ground_k * pen * pen * peScale;
+        }
         if (Li < this.Lmin[i]) E += 0.5 * 40000 * (this.Lmin[i] - Li) ** 2;
         else if (Li > this.Lmax[i]) E += 0.5 * 40000 * (Li - this.Lmax[i]) ** 2;
 
@@ -1513,24 +1547,52 @@
       }
 
       // =====================================================================
-      // 5. 3D EXTERNAL GROUND CONTACT + IMPULSE-CLAMPED COULOMB FRICTION
+      // 5. 3D EXTERNAL GROUND CONTACT + IMPULSE-CLAMPED COULOMB / BEKKER-WONG
       // =====================================================================
       let Eimpact = 0;
       const gFn = [0,0,0,0], gFt = [0,0,0,0], slipF = [false,false,false,false];
-      const nHats = [null,null,null,null], muV = [0,0,0,0];
+      const nHats = [null,null,null,null], muV = [0,0,0,0], onBaseGnd = [true,true,true,true];
       const Ffric = [[0,0,0],[0,0,0],[0,0,0],[0,0,0]], gForce = [[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
 
       for (let i = 0; i < 4; i++) {
         const cx = st.cPos[i][0], cy = st.cPos[i][1], cz = st.cPos[i][2];
         let pen = this.world.baseGroundHeight(cx, cy) - cz, nh = this.world.normal(cx, cy);
-        for (const bx of this.world.boxes) { const bc = pointBoxContact(st.cPos[i], bx), bp = 0.008 - bc.dist; if (bp > pen) { pen = bp; nh = bc.normal; } }
+        for (const bx of this.world.boxes) { const bc = pointBoxContact(st.cPos[i], bx), bp = 0.008 - bc.dist; if (bp > pen) { pen = bp; nh = bc.normal; onBaseGnd[i] = false; } }
         for (const lg of this.world.logs) {
           if (cy >= lg.yMin && cy <= lg.yMax) {
             const dx = cx - lg.x, dz = cz - lg.zCenter, d = Math.hypot(dx, dz), lp = (lg.radius + 0.008) - d;
-            if (lp > pen) { pen = lp; nh = d > 1e-5 ? [dx/d, 0, dz/d] : [0, 0, 1]; }
+            if (lp > pen) { pen = lp; nh = d > 1e-5 ? [dx/d, 0, dz/d] : [0, 0, 1]; onBaseGnd[i] = false; }
           }
         }
-        if (pen > 0) {
+        if (this.useBekker && onBaseGnd[i]) {
+          if (pen <= 0) {
+            st.soilZp[i] = 0;
+            st.soilSlipJ[i] = 0;
+          } else {
+            const S = this.soil;
+            const zOldE = Math.max(0, pen - st.soilZp[i]);
+            const fTrial = S.kUnload * zOldE;
+            const zPerp = Math.max(1e-9, pen * nh[2]);
+            const fBekker = S.area[i] * (S.kc / S.b[i] + S.kphi) * Math.pow(zPerp, S.n);
+            if (fTrial > fBekker) {
+              const zpNew = Math.max(st.soilZp[i], pen - fBekker / S.kUnload);
+              const zNewE = Math.max(0, pen - zpNew);
+              // Exact discrete elastic-to-plastic energy transfer at constant pen: U(zp_old) - U(zp_new) >= 0
+              st.E_soil_plastic += 0.5 * S.kUnload * (zOldE * zOldE - zNewE * zNewE) * nh[2];
+              st.soilZp[i] = zpNew;
+              if (zpNew > st.soilMaxZp[i]) st.soilMaxZp[i] = zpNew;
+            }
+            const ze = pen - st.soilZp[i];
+            if (ze > 0) {
+              nHats[i] = nh;
+              const vn = dot3(st.cVel[i], nh), fnEl = S.kUnload * ze, fn = Math.max(0, fnEl - S.cSoil * vn);
+              fImpDampArr[i] = fn - fnEl;
+              gFn[i] = fn; muV[i] = this.world.mu(cx, cy, st.t, i);
+              gForce[i] = scale3(nh, fn);
+              Ftips[i][0] += gForce[i][0]; Ftips[i][1] += gForce[i][1]; Ftips[i][2] += gForce[i][2];
+            }
+          }
+        } else if (pen > 0) {
           nHats[i] = nh;
           const vn = dot3(st.cVel[i], nh), fnEl = P.ground_k * pen, fn = Math.max(0, fnEl - P.ground_c * vn);
           fImpDampArr[i] = fn - fnEl;
@@ -1545,7 +1607,18 @@
           const vf = add3(st.cVel[i], scale3(Ftips[i], im * dt));
           const vt = sub3(vf, scale3(nh, dot3(vf, nh))), vtm = norm3(vt);
           if (vtm > 1e-10) {
-            const fStop = this.tipMass[i] * vtm / dt, ftMax = muV[i] * gFn[i];
+            const fStop = this.tipMass[i] * vtm / dt;
+            let ftMax = muV[i] * gFn[i];
+            if (this.useBekker && onBaseGnd[i]) {
+              const S = this.soil;
+              const vCurT = sub3(st.cVel[i], scale3(nh, dot3(st.cVel[i], nh)));
+              st.soilSlipJ[i] += norm3(vCurT) * dt;
+              const jEff = S.j0Frac * S.Ks + st.soilSlipJ[i];
+              const mob = 1.0 - Math.exp(-jEff / Math.max(1e-4, S.Ks));
+              const lugA = i < 2 ? S.lugAreaBoot : S.lugAreaPole;
+              const fMohr = (S.area[i] + lugA) * S.coh + gFn[i] * S.tanPhi * (1.0 + (lugA > 0 ? 1.5 * Math.min(1.0, st.soilZp[i] / 0.020) : 0.0));
+              ftMax = fMohr * mob;
+            }
             const ftMag = fStop <= ftMax ? fStop : ftMax;
             if (fStop > ftMax && vtm > 0.04 && gFn[i] > 15) slipF[i] = true;
             const Ft = scale3(vt, -ftMag / vtm);
@@ -1737,7 +1810,7 @@
 
       // Exact Energy Conservation Residual
       const Emech = this.mechanicalEnergy();
-      const E_diss = st.E_slip + st.E_impact + st.E_mech_damp + st.E_gnd_fric + st.E_hyst + st.E_cam_fric + st.E_pneu_seal;
+      const E_diss = st.E_slip + st.E_impact + st.E_mech_damp + st.E_gnd_fric + st.E_hyst + st.E_cam_fric + st.E_pneu_seal + (this.useBekker ? st.E_soil_plastic : 0);
       const EerrJ = (Emech - st.E_init) - (st.W_total - E_diss);
       const WposTot = st.W_torso_pos + st.W_torso_rot_pos + st.W_pos.bootL + st.W_pos.bootR + st.W_pos.handL + st.W_pos.handR;
       const WnegTot = st.W_torso_neg + st.W_torso_rot_neg + st.W_neg.bootL + st.W_neg.bootR + st.W_neg.handL + st.W_neg.handR;
