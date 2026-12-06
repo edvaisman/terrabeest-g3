@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420">
+  <style>text{font-family:monospace,sans-serif;fill:#0f172a}.title{font-size:15px;font-weight:bold}.sub{font-size:11px;fill:#334155}.dim{font-size:10px;fill:#0369a1;font-weight:bold}.note{font-size:10px;fill:#1e293b}.part{fill:#e2e8f0;stroke:#0f172a;stroke-width:2}.ti{fill:#cbd5e1;stroke:#0f172a;stroke-width:2}.al{fill:#dbeafe;stroke:#1e3a8a;stroke-width:2}.cut{fill:#ffffff;stroke:#0f172a;stroke-width:1.4;stroke-dasharray:4,2}.dimline{stroke:#0369a1;stroke-width:1.2}.cl{stroke:#dc2626;stroke-width:1;stroke-dasharray:8,3,2,3}</style>
+  <rect x="4" y="4" width="812" height="412" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="20" y="30" class="title">TERRABEEST GEN 3.1 — FINNED 7075-T6 60° V-GROOVE CAPSTAN-SPRAG HUB (SECTION)</text>
+  <text x="20" y="48" class="sub">Drum: 7075-T6 Type III Hard Anodized (50 um) | Sprag: INA HF2016 | CAD 4-Hub Mass: 518.5 g (BOM: 520 g)</text>
+
+  <!-- Axial Cross-Section of Capstan Drum & Hollow Axle -->
+  <rect class="al" x="150" y="95" width="16" height="170"/>
+  <rect class="al" x="182" y="102" width="12" height="156"/>
+  <rect class="al" x="306" y="102" width="12" height="156"/>
+  <rect class="al" x="334" y="95" width="16" height="170"/>
+  <!-- Drum Body with 60-deg V-Groove Cutouts top & bottom -->
+  <polygon class="al" points="166,112 204,112 250,136 296,112 334,112 334,248 296,248 250,224 204,248 166,248"/>
+  <!-- INA HF2016 Press Bore Ø26 H7 -->
+  <rect class="cut" x="150" y="146" width="200" height="68"/>
+  <!-- Hollow Ti-6Al-4V Sprag Inner Raceway Axle -->
+  <rect class="ti" x="120" y="156" width="260" height="48"/>
+  <rect class="cut" x="120" y="168" width="260" height="24"/>
+  <line x1="100" y1="180" x2="405" y2="180" class="cl"/>
+
+  <!-- Dimension Annotations -->
+  <text x="202" y="90" class="dim">60° V-GROOVE (3.5 WRAPS Ø1.8 TECHNORA)</text>
+  <text x="195" y="143" class="dim">PITCH Ø32.0</text>
+  <line x1="150" y1="282" x2="350" y2="282" class="dimline"/>
+  <text x="195" y="298" class="dim">DRUM WIDTH = 22.0 mm</text>
+  <text x="364" y="140" class="dim">FIN OD Ø44 | RATCHET Ø41</text>
+  <text x="364" y="160" class="dim">INA HF2016 BORE Ø26.00 H7</text>
+  <text x="364" y="185" class="dim">AXLE Ø20.00 h6 / ID Ø13.0</text>
+  <text x="364" y="210" class="dim">4 mm TI BACKUP PAWL (4 mm ARREST)</text>
+
+  <!-- Verification Block -->
+  <rect x="430" y="228" width="365" height="162" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="444" y="250" class="note" font-weight="bold">HUB TORQUE, ARREST &amp; THERMAL AUDIT</text>
+  <text x="444" y="272" class="note">Walk Peak Torque (340 N): 5.44 N*m (HF2016 SF=5.24x)</text>
+  <text x="444" y="292" class="note">Slip Cap Torque (1,400 N): 22.4 N*m (HF2016 SF=1.27x)</text>
+  <text x="444" y="312" class="note">4 mm Pawl Ratchet Tooth Shear SF (1,400 N): 2.49x</text>
+  <text x="444" y="332" class="note">5-min -20° Descent Peak Drum Temp: 34.8°C (&lt; 110°C)</text>
+  <text x="444" y="352" class="note">Mass: 129.6 g/hub (518.5 g x4 vs 520 g BOM)</text>
+  <text x="444" y="372" class="note">V-Groove Finish: Ra 0.8 um Hardcoat (Test per Rig 2)</text>
+</svg>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420">
+  <style>text{font-family:monospace,sans-serif;fill:#0f172a}.title{font-size:15px;font-weight:bold}.sub{font-size:11px;fill:#334155}.dim{font-size:10px;fill:#0369a1;font-weight:bold}.note{font-size:10px;fill:#1e293b}.part{fill:#e2e8f0;stroke:#0f172a;stroke-width:2}.ti{fill:#cbd5e1;stroke:#0f172a;stroke-width:2}.al{fill:#dbeafe;stroke:#1e3a8a;stroke-width:2}.cut{fill:#ffffff;stroke:#0f172a;stroke-width:1.4;stroke-dasharray:4,2}.dimline{stroke:#0369a1;stroke-width:1.2}.cl{stroke:#dc2626;stroke-width:1;stroke-dasharray:8,3,2,3}</style>
+  <rect x="4" y="4" width="812" height="412" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+  <text x="20" y="30" class="title">TERRABEEST GEN 3.1 — 92 mm TI-6AL-4V UNDER-HEEL L-YOKE (FRONT ELEVATION)</text>
+  <text x="20" y="48" class="sub">Material: Ti-6Al-4V Grade 5 (STA) | Tolerance: ISO 2768-mK | Finish: Ra 0.8 um root fillet | CAD Mass: 33.6 g (BOM: 37.0 g)</text>
+
+  <!-- Strut Cuff Socket (left, x=110) -->
+  <polygon class="ti" points="80,270 140,270 135,118 85,118"/>
+  <rect class="cut" x="88" y="118" width="44" height="140"/>
+  <!-- Fail-safe pin bore -->
+  <circle cx="110" cy="190" r="8" class="cut"/>
+  <!-- Horizontal Skeletonized I-Beam Arm (92 mm scaled x3.6 = 331 px -> x=110..441) -->
+  <rect class="ti" x="138" y="216" width="303" height="54"/>
+  <rect x="148" y="224" width="283" height="38" fill="#f1f5f9" stroke="#334155" stroke-width="1"/>
+  <!-- Lightening pockets -->
+  <rect x="180" y="230" width="60" height="26" rx="13" class="cut"/>
+  <rect x="285" y="230" width="60" height="26" rx="13" class="cut"/>
+  <!-- Under-heel boss (right, x=441) -->
+  <rect class="ti" x="405" y="240" width="72" height="30"/>
+  <rect class="cut" x="417" y="258" width="48" height="12"/>
+  <rect class="cut" x="432" y="240" width="18" height="16"/>
+
+  <!-- Centerlines -->
+  <line x1="110" y1="95" x2="110" y2="305" class="cl"/>
+  <line x1="441" y1="215" x2="441" y2="305" class="cl"/>
+
+  <!-- Dimensions -->
+  <line x1="110" y1="295" x2="441" y2="295" class="dimline"/>
+  <text x="235" y="312" class="dim">JOG = 92.0 +/- 0.10 mm</text>
+  <line x1="58" y1="118" x2="58" y2="270" class="dimline"/>
+  <text x="14" y="198" class="dim">L=38</text>
+  <text x="150" y="138" class="dim">BORE Ø17.20 H8 (45° SCARF MOUTH)</text>
+  <text x="150" y="194" class="dim">Ø4.0 H7/m6 TI FAIL-SAFE PIN</text>
+  <text x="488" y="254" class="dim">CARBIDE SEAT Ø16 x 3.5</text>
+  <text x="488" y="272" class="dim">DIN 150 N BREAKAWAY DETENT</text>
+  <text x="210" y="206" class="dim">I-BEAM H=18 x W=10 (R6 ROOT)</text>
+
+  <!-- Verification Block -->
+  <rect x="520" y="68" width="280" height="150" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="532" y="88" class="note" font-weight="bold">STRUCTURAL &amp; ADHESIVE AUDIT (340 N PEAK)</text>
+  <text x="532" y="108" class="note">M_yoke = 31.28 N*m | Von Mises (Kt=1.32) = 138.1 MPa</text>
+  <text x="532" y="126" class="note">Yield SF (340/538 N): 6.37x / 4.1x</text>
+  <text x="532" y="144" class="note">Goodman 10^6-cyc Fatigue SF: 4.11x</text>
+  <text x="532" y="162" class="note">EA 9460 Bond Peel: 8.03 MPa (SF=1.49x)</text>
+  <text x="532" y="180" class="note">EA 9460 Bond Shear (Volk K=7.57): SF=1.22x</text>
+  <text x="532" y="198" class="note">Pin Backup (0% bond): Shear 37.5x / Brg 10.7x</text>
+</svg>
