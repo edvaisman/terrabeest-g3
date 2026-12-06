@@ -66,4 +66,7 @@ Add `--diagnostic-runtime` to inspect differences on a different Node version. N
 
 ## Engineering follow-up
 
-The wet descent replay found that the valve stays closed in the frozen failure and that a capstan friction change alone fails to restore support. The experiment, results, and implications for Track A are in the [wet descent attribution report](experiments/wet_descent_attribution.md). The shipped dossier and verification tables record the original G3 release.
+- **Track A (`HOLD_03_WetMudDesc22`):** The [wet descent attribution report](experiments/wet_descent_attribution.md) found that the valve stays closed in the frozen failure and that a capstan friction change alone fails to restore support; the [wet descent clearance audit](experiments/wet_descent_clearance.md) and [wet-contact bench plan](docs/wet_contact_bench_plan.md) bound the boot-tube/thigh clearance trade-off and specify matched-contamination hardware tests.
+- **Track B (`HOLD_05_Light12kgBrisk`):** The [light-load swing-work attribution report](experiments/light_load_swing_attribution.md) isolates the `+8.4 W` brisk light-load excess to pole-swing lateral tracking and sternum-gimbal lever reaction `(1 − f_g) / f_g ≈ 2.87×`, verified across a 5-rung timestep ladder (`1.0 → 0.0625 ms`).
+
+The shipped dossier and verification tables record the original G3 release.
