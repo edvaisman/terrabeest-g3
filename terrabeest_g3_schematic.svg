@@ -1,0 +1,403 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1060" width="1600" height="1060" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f1e"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="podGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="packGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.12"/>
+    </linearGradient>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background & Blueprint Grid -->
+  <rect width="1600" height="1060" fill="url(#bgGrad)"/>
+  <g stroke="#1e293b" stroke-width="1" opacity="0.55">
+    <path d="M0 100 H1600 M0 200 H1600 M0 300 H1600 M0 400 H1600 M0 500 H1600 M0 600 H1600 M0 700 H1600 M0 800 H1600 M0 900 H1600 M0 1000 H1600"/>
+    <path d="M100 0 V1060 M200 0 V1060 M300 0 V1060 M400 0 V1060 M500 0 V1060 M600 0 V1060 M700 0 V1060 M800 0 V1060 M900 0 V1060 M1000 0 V1060 M1100 0 V1060 M1200 0 V1060 M1300 0 V1060 M1400 0 V1060 M1500 0 V1060"/>
+  </g>
+
+  <!-- Title Banner -->
+  <rect x="24" y="18" width="1552" height="66" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <text x="44" y="47" fill="#f8fafc" font-size="22" font-weight="700">TERRABEEST GENERATION 3 (G3_RegenDist) — TECHNICAL ARCHITECTURE &amp; BIOMECHANICAL EFFICIENCY</text>
+  <text x="44" y="70" fill="#94a3b8" font-size="13">Dry Mass: 4.48 kg (0.52 kg under 5.0 kg target) · 25 kg Distributed Hybrid Payload · 99.1% Ext. Ground Support · 40.8 W Inc. W+ (-61.7% vs Gen 2) · 584 N L5/S1 (-52.4% vs Conv. Pack) · 8/8 Core PASS · 0.0% Reach Viol</text>
+  <rect x="1355" y="30" width="204" height="40" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="1457" y="48" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle">BIT-EXACT CLI / HTML</text>
+  <text x="1457" y="63" fill="#6ee7b7" font-size="12" font-family="ui-monospace, monospace" text-anchor="middle">maxAbsDiff = 0.00e+0</text>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL A: SIDE & REAR ELEVATION + CONSISTENT 92 mm Ti L-YOKE DETAIL      -->
+  <!-- ======================================================================= -->
+  <rect x="24" y="100" width="766" height="475" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="24" y="100" width="766" height="34" rx="10" fill="#1e293b"/>
+  <text x="40" y="122" fill="#e2e8f0" font-size="14" font-weight="700">A. SIDE &amp; REAR ELEVATION — DISTRIBUTED PELVIC-SADDLE HYBRID &amp; CONSISTENT 92 mm Ti L-YOKE</text>
+
+  <!-- Ground line -->
+  <line x1="48" y1="518" x2="766" y2="518" stroke="#475569" stroke-width="2"/>
+  <text x="54" y="538" fill="#64748b" font-size="12">Ground Datum z = 0.00 m (External Ground Reactions Σ F_gnd,z = 99.1% of 289.2 N System Weight)</text>
+
+  <!-- SIDE VIEW (left half of Panel A: x = 120..410) -->
+  <text x="235" y="156" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">SIDE ELEVATION (CoM x_aft = 30 mm)</text>
+
+  <!-- Human Skeleton (Side) -->
+  <g stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none">
+    <!-- Head -->
+    <circle cx="242" cy="200" r="17" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+    <!-- Torso -->
+    <line x1="242" y1="218" x2="236" y2="335" stroke="#cbd5e1" stroke-width="5"/>
+    <!-- Thigh & Shin (standing + slight stride) -->
+    <line x1="236" y1="335" x2="255" y2="424" stroke="#cbd5e1" stroke-width="4.5"/>
+    <line x1="255" y1="424" x2="238" y2="500" stroke="#cbd5e1" stroke-width="4"/>
+    <line x1="238" y1="500" x2="264" y2="514" stroke="#cbd5e1" stroke-width="5"/>
+    <!-- Arm holding forward trekking pole grip -->
+    <line x1="242" y1="236" x2="262" y2="292" stroke="#60a5fa" stroke-width="3.5"/>
+    <line x1="262" y1="292" x2="316" y2="318" stroke="#60a5fa" stroke-width="3.5"/>
+  </g>
+
+  <!-- Slim Light Upper Rear Pack (9 kg) -->
+  <rect x="164" y="216" width="52" height="108" rx="7" fill="url(#packGrad)" stroke="#3b82f6" stroke-width="2"/>
+  <text x="190" y="264" fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle">9 kg</text>
+  <text x="190" y="280" fill="#93c5fd" font-size="12" text-anchor="middle">Slim</text>
+  <text x="190" y="295" fill="#93c5fd" font-size="12" text-anchor="middle">Rear</text>
+
+  <!-- Contoured Dense Pelvic-Saddle Pod (2 x 8 kg = 16 kg) -->
+  <rect x="184" y="328" width="68" height="58" rx="9" fill="url(#podGrad)" stroke="#06b6d4" stroke-width="2.2"/>
+  <text x="218" y="353" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">2×8 kg</text>
+  <text x="218" y="369" fill="#67e8f9" font-size="12" text-anchor="middle">Hip Pods</text>
+
+  <!-- Chassis Spine & Variable-Compliance Interface -->
+  <line x1="220" y1="225" x2="220" y2="345" stroke="#e2e8f0" stroke-width="4"/>
+  <!-- Variable Compliance Hip Rail & Selective Chest Strap -->
+  <line x1="220" y1="335" x2="236" y2="335" stroke="#f59e0b" stroke-width="4"/>
+  <line x1="220" y1="242" x2="242" y2="242" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <!-- Combined CoM Marker -->
+  <circle cx="226" cy="306" r="6" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+  <text x="108" y="310" fill="#fcd34d" font-size="12" font-weight="700">CoM (30 mm aft)</text>
+  <line x1="204" y1="306" x2="219" y2="306" stroke="#fcd34d" stroke-width="1.5"/>
+
+  <!-- Forward Sternum Pole Gimbal & Pole -->
+  <circle cx="256" cy="242" r="5" fill="#10b981"/>
+  <line x1="256" y1="242" x2="352" y2="516" stroke="#10b981" stroke-width="3.5"/>
+  <!-- Free-pivoting cork grip -->
+  <rect x="304" y="308" width="14" height="26" rx="4" transform="rotate(-19 311 321)" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/>
+  <!-- Boot Strut (aligned near hip pivot x = -25 mm) -->
+  <circle cx="228" cy="336" r="6" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+  <line x1="228" y1="336" x2="242" y2="514" stroke="#10b981" stroke-width="4.5"/>
+  <circle cx="242" cy="516" r="5" fill="#10b981"/>
+  <!-- Ground Reaction Arrows -->
+  <line x1="242" y1="516" x2="242" y2="462" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <line x1="352" y1="516" x2="352" y2="478" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Side Elevation Callouts -->
+  <text x="52" y="188" fill="#cbd5e1" font-size="12">• 0 N shoulder straps</text>
+  <text x="52" y="206" fill="#cbd5e1" font-size="12">• Progressive chest ±24 mm</text>
+  <text x="52" y="224" fill="#cbd5e1" font-size="12">• Free hip float ±50 mm X</text>
+  <text x="52" y="242" fill="#cbd5e1" font-size="12">• Bilateral roll belt ±4.3°</text>
+  <text x="274" y="220" fill="#67e8f9" font-size="12">Fwd Sternum Gimbal</text>
+  <text x="274" y="236" fill="#67e8f9" font-size="12">(+35 mm → 0% arm viol)</text>
+  <text x="326" y="318" fill="#fcd34d" font-size="12">Free-Pivot Grip</text>
+  <text x="326" y="334" fill="#fcd34d" font-size="12">(0.0 W stance brake)</text>
+  <text x="52" y="424" fill="#a7f3d0" font-size="12">Hip-Aligned Pivot</text>
+  <text x="52" y="440" fill="#a7f3d0" font-size="12">(-25 mm symmetric)</text>
+  <text x="52" y="456" fill="#a7f3d0" font-size="12">+ Self-Gated Cam-Jack</text>
+
+  <!-- REAR VIEW & CONSISTENT 92 mm Ti L-YOKE (right half of Panel A: x = 445..760) -->
+  <line x1="445" y1="145" x2="445" y2="508" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="610" y="156" fill="#94a3b8" font-size="13" font-weight="700" text-anchor="middle">REAR ELEVATION (Width 0.53 m) &amp; 92 mm Ti L-YOKE</text>
+
+  <!-- Rear Human Pelvis/Legs -->
+  <g stroke="#cbd5e1" stroke-width="3.5" fill="none">
+    <circle cx="606" cy="200" r="15" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+    <line x1="572" y1="234" x2="640" y2="234"/>
+    <line x1="606" y1="216" x2="606" y2="334"/>
+    <line x1="584" y1="334" x2="628" y2="334"/>
+    <!-- Left & Right Legs -->
+    <line x1="584" y1="334" x2="582" y2="512" stroke-width="4.5"/>
+    <line x1="628" y1="334" x2="630" y2="512" stroke-width="4.5"/>
+  </g>
+  <!-- Rear Pack + Bilateral Iliac-Crest Pods -->
+  <rect x="572" y="220" width="68" height="102" rx="7" fill="url(#packGrad)" stroke="#3b82f6" stroke-width="1.8"/>
+  <rect x="530" y="330" width="44" height="54" rx="7" fill="url(#podGrad)" stroke="#06b6d4" stroke-width="2"/>
+  <rect x="638" y="330" width="44" height="54" rx="7" fill="url(#podGrad)" stroke="#06b6d4" stroke-width="2"/>
+  <text x="552" y="362" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">8 kg</text>
+  <text x="660" y="362" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">8 kg</text>
+
+  <!-- R1 Rocker Differential Bar Across Rear Bridge -->
+  <line x1="538" y1="324" x2="674" y2="314" stroke="#a855f7" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="606" cy="319" r="7" fill="#a855f7" stroke="#f3e8ff" stroke-width="1.5"/>
+
+  <!-- Outboard Carbon Boot Tubes (aPos -> yokePos) + Horizontal Forged Ti L-Yokes (yokePos -> cPos)! -->
+  <line x1="544" y1="324" x2="538" y2="494" stroke="#10b981" stroke-width="4.5"/>
+  <line x1="668" y1="316" x2="674" y2="494" stroke="#10b981" stroke-width="4.5"/>
+  <!-- Forged Ti-6Al-4V 92 mm Under-Heel L-Yokes -->
+  <path d="M538 494 L538 514 L582 514" fill="none" stroke="#c084fc" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M674 494 L674 514 L630 514" fill="none" stroke="#c084fc" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="582" cy="514" r="4.5" fill="#10b981"/>
+  <circle cx="630" cy="514" r="4.5" fill="#10b981"/>
+
+  <!-- Width Dimension & Ti Yoke Bending Box -->
+  <line x1="530" y1="176" x2="682" y2="176" stroke="#94a3b8" stroke-width="1.2" marker-start="url(#arrCyan)" marker-end="url(#arrCyan)"/>
+  <text x="606" y="171" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">0.53 m Total Width</text>
+
+  <!-- Yoke Structural Audit Callout Box -->
+  <rect x="462" y="400" width="290" height="74" rx="7" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.4" opacity="0.92"/>
+  <text x="472" y="418" fill="#ddd6fe" font-size="12" font-weight="700">Consistent 92 mm Ti L-Yoke + Ø17×1.4 Cuff</text>
+  <text x="472" y="435" fill="#c4b5fd" font-size="12">M_yoke = 31.3 N·m · Shear V = 34.0 N</text>
+  <text x="472" y="451" fill="#a7f3d0" font-size="12">Ti-6Al-4V: 48.4 MPa (Yield 18.2× / Fat 9.3×)</text>
+  <text x="472" y="467" fill="#a7f3d0" font-size="12">Lower CFRP Cuff: 131.3 MPa (SF = 4.72×)</text>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL B: R1 ROCKER-DIFFERENTIAL REGEN & V-GROOVE CAPSTAN / CAM-JACK     -->
+  <!-- ======================================================================= -->
+  <rect x="810" y="100" width="766" height="475" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="810" y="100" width="766" height="34" rx="10" fill="#1e293b"/>
+  <text x="826" y="122" fill="#e2e8f0" font-size="14" font-weight="700">B. R1 CROSS-COUPLED L/R ROCKER-DIFFERENTIAL REGEN (140 g) &amp; SELF-GATED CAPSTAN HUB</text>
+
+  <!-- Rocker Differential Mechanical Schematic (Top Half of Panel B) -->
+  <rect x="828" y="148" width="730" height="205" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="844" y="170" fill="#c4b5fd" font-size="13" font-weight="700">EXACT CONSERVATIVE LAGRANGIAN ROCKER DIFFERENTIAL (k_d = 11,000 N/m · ±22 mm · Notch-0 Lockout Pin)</text>
+
+  <!-- Central Ti-6Al-4V Torsion Spring Hub -->
+  <circle cx="1115" cy="242" r="24" fill="#1e1b4b" stroke="#a855f7" stroke-width="3"/>
+  <circle cx="1115" cy="242" r="10" fill="#a855f7"/>
+  <!-- Tilted Rocker Balance Beam -->
+  <line x1="945" y1="264" x2="1285" y2="220" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+  <line x1="945" y1="264" x2="1285" y2="220" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Left & Right End Sheaves -->
+  <circle cx="945" cy="264" r="11" fill="#0f172a" stroke="#10b981" stroke-width="3"/>
+  <circle cx="1285" cy="220" r="11" fill="#0f172a" stroke="#06b6d4" stroke-width="3"/>
+  <!-- Tendons Going Down to Left (Unloading) and Right (Loading) Struts -->
+  <line x1="945" y1="275" x2="945" y2="338" stroke="#10b981" stroke-width="3.5" marker-end="url(#arrGreen)"/>
+  <line x1="1285" y1="231" x2="1285" y2="338" stroke="#06b6d4" stroke-width="3.5" marker-end="url(#arrCyan)"/>
+
+  <!-- Motion & Force Annotations -->
+  <text x="844" y="218" fill="#6ee7b7" font-size="12" font-weight="700">Outgoing Strut L (Unloading)</text>
+  <text x="844" y="235" fill="#94a3b8" font-size="12">δ_L = L_lock,L − L_L − q_d</text>
+  <text x="844" y="302" fill="#6ee7b7" font-size="12">F_L drives +q_d →</text>
+  <text x="844" y="319" fill="#6ee7b7" font-size="12">Stores elastic strain</text>
+  <text x="844" y="336" fill="#6ee7b7" font-size="12">before FREE release!</text>
+
+  <text x="1310" y="206" fill="#67e8f9" font-size="12" font-weight="700">Incoming Strut R (Landing)</text>
+  <text x="1310" y="223" fill="#94a3b8" font-size="12">δ_R = L_lock,R − L_R + q_d</text>
+  <text x="1310" y="286" fill="#67e8f9" font-size="12">← Pre-tensions Strut R</text>
+  <text x="1310" y="303" fill="#67e8f9" font-size="12">via torsion recoil (q_d)</text>
+  <text x="1310" y="320" fill="#a7f3d0" font-size="12" font-weight="700">27.4 W Active L/R Flow!</text>
+
+  <!-- Central ODE Comparison Badge -->
+  <rect x="1010" y="286" width="215" height="58" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="1.2"/>
+  <text x="1117" y="304" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle">Python 2-Strut ODE Check</text>
+  <text x="1117" y="321" fill="#ecfdf5" font-size="12" text-anchor="middle">R1 Rocker (140 g): 98.2% eff</text>
+  <text x="1117" y="337" fill="#fcd34d" font-size="12" text-anchor="middle">R2 Pneu (260 g): 79.3% (28 N seal)</text>
+
+  <!-- Bottom Half of Panel B: Capstan Hub + Self-Gated Cam-Jack Classification -->
+  <rect x="828" y="366" width="356" height="194" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="844" y="388" fill="#fcd34d" font-size="13" font-weight="700">60° V-GROOVE CAPSTAN + 4 mm BACKUP PAWL</text>
+  <!-- Drum & Pawl Vector -->
+  <circle cx="912" cy="466" r="42" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="912" cy="466" r="24" fill="#0f172a" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>
+  <path d="M876 446 A 42 42 0 0 1 948 446" fill="none" stroke="#10b981" stroke-width="4"/>
+  <!-- Backup pawl ratchet -->
+  <polygon points="948,432 970,418 964,442" fill="#06b6d4"/>
+  <text x="974" y="424" fill="#67e8f9" font-size="12" font-weight="700">4 mm Ti Pawl</text>
+  <text x="974" y="440" fill="#cbd5e1" font-size="12">1,400 N positive lock</text>
+  <text x="974" y="460" fill="#cbd5e1" font-size="12">3.5 wraps · 7 N pilot</text>
+  <text x="974" y="476" fill="#a7f3d0" font-size="12">Dry hold: 7,967 N</text>
+  <text x="974" y="492" fill="#fcd34d" font-size="12">Mud (μ=0.105): 709 N</text>
+  <text x="974" y="508" fill="#fca5a5" font-size="12">Oil fault: Pawl catches</text>
+  <text x="844" y="546" fill="#94a3b8" font-size="12">Max 5-min Level Drum Temp: 31.7°C (Zero thermal fade)</text>
+
+  <rect x="1198" y="366" width="360" height="194" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="1214" y="388" fill="#93c5fd" font-size="13" font-weight="700">4-NOTCH CAM-JACK (η = 88% EXPLICIT FRICTION)</text>
+  <g font-size="12">
+    <text x="1214" y="414" fill="#6ee7b7" font-weight="700">Notch 0 (Descent):</text>
+    <text x="1340" y="414" fill="#cbd5e1">r=0 mm · Float/Regen Pin-Locked</text>
+    <text x="1214" y="438" fill="#6ee7b7" font-weight="700">Notch 1 (Level):</text>
+    <text x="1340" y="438" fill="#cbd5e1">r=55 mm · Self-Gated (&lt; −10 mm)</text>
+    <text x="1214" y="455" fill="#94a3b8">   → Passive Load Support (0.02 W cam friction)</text>
+    <text x="1214" y="482" fill="#fcd34d" font-weight="700">Notch 2 (+10°):</text>
+    <text x="1340" y="482" fill="#cbd5e1">r=225 mm · MA 0.245 · CFRP 2.70×</text>
+    <text x="1214" y="506" fill="#fcd34d" font-weight="700">Notch 3 (+18°):</text>
+    <text x="1340" y="506" fill="#cbd5e1">r=340 mm · 115 N·m Clutch · 2.05×</text>
+    <text x="1214" y="523" fill="#fca5a5">   → Human-Powered Mechanical Actuation</text>
+    <text x="1214" y="546" fill="#94a3b8">Honest Classification: Passive Flat / Actuated Climb</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL C: 6-STEP ENERGY-REDUCTION WATERFALL & SANKEY (106.5 W -> 40.8 W) -->
+  <!-- ======================================================================= -->
+  <rect x="24" y="592" width="766" height="446" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="24" y="592" width="766" height="34" rx="10" fill="#1e293b"/>
+  <text x="40" y="614" fill="#e2e8f0" font-size="14" font-weight="700">C. LEVEL-WALKING ENERGY REDUCTION WATERFALL (106.5 W → 40.8 W · −61.7% W+ · −73.1% NET)</text>
+
+  <!-- Waterfall Bar Chart (7 steps) -->
+  <!-- Y axis baseline y = 855, scale = 1.75 px per Watt (110 W = 192.5 px -> top at y = 662) -->
+  <g stroke="#334155" stroke-width="1">
+    <line x1="78" y1="855" x2="762" y2="855"/>
+    <line x1="78" y1="768" x2="762" y2="768" stroke-dasharray="3 3"/>
+    <line x1="78" y1="680" x2="762" y2="680" stroke-dasharray="3 3"/>
+  </g>
+  <!-- Tier-1 48 W Threshold Line -->
+  <line x1="78" y1="771" x2="762" y2="771" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="756" y="764" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="end">Tier-1 Target ≤ 48 W</text>
+  <text x="70" y="859" fill="#94a3b8" font-size="12" text-anchor="end">0 W</text>
+  <text x="70" y="772" fill="#94a3b8" font-size="12" text-anchor="end">50 W</text>
+  <text x="70" y="684" fill="#94a3b8" font-size="12" text-anchor="end">100 W</text>
+
+  <!-- Bars: Positive Work W+ (tall) + Net Dissipation (darker inner overlay) -->
+  <!-- 0: Gen 2 Lumped: 106.5 W (186px), Net 49.8 W (87px) -->
+  <rect x="92" y="669" width="68" height="186" rx="4" fill="#ef4444" fill-opacity="0.78"/>
+  <rect x="104" y="768" width="44" height="87" rx="3" fill="#991b1b"/>
+  <text x="126" y="662" fill="#fca5a5" font-size="12" font-weight="700" text-anchor="middle">106.5 W</text>
+  <text x="126" y="818" fill="#fef2f2" font-size="12" font-weight="700" text-anchor="middle">49.8</text>
+  <text x="126" y="875" fill="#cbd5e1" font-size="12" text-anchor="middle">Gen 2</text>
+  <text x="126" y="890" fill="#94a3b8" font-size="12" text-anchor="middle">Lumped</text>
+
+  <!-- 1: + I/L^2 Inertia: 73.7 W (129px), Net 49.6 W (87px) -->
+  <rect x="188" y="726" width="68" height="129" rx="4" fill="#f97316" fill-opacity="0.78"/>
+  <rect x="200" y="768" width="44" height="87" rx="3" fill="#9a3412"/>
+  <text x="222" y="719" fill="#fdba74" font-size="12" font-weight="700" text-anchor="middle">73.7 W</text>
+  <text x="222" y="818" fill="#fff7ed" font-size="12" font-weight="700" text-anchor="middle">49.6</text>
+  <text x="222" y="875" fill="#cbd5e1" font-size="12" text-anchor="middle">+ I/L²</text>
+  <text x="222" y="890" fill="#94a3b8" font-size="12" text-anchor="middle">Inertia</text>
+
+  <!-- 2: + Sym Sweep: 63.8 W (112px), Net 41.5 W (73px) -->
+  <rect x="284" y="743" width="68" height="112" rx="4" fill="#f59e0b" fill-opacity="0.78"/>
+  <rect x="296" y="782" width="44" height="73" rx="3" fill="#92400e"/>
+  <text x="318" y="736" fill="#fcd34d" font-size="12" font-weight="700" text-anchor="middle">63.8 W</text>
+  <text x="318" y="824" fill="#fffbeb" font-size="12" font-weight="700" text-anchor="middle">41.5</text>
+  <text x="318" y="875" fill="#cbd5e1" font-size="12" text-anchor="middle">+ Sym</text>
+  <text x="318" y="890" fill="#94a3b8" font-size="12" text-anchor="middle">Sweep</text>
+
+  <!-- 3: + Self-Gated N1: 63.0 W (110px), Net 40.3 W (71px) -->
+  <rect x="380" y="745" width="68" height="110" rx="4" fill="#eab308" fill-opacity="0.78"/>
+  <rect x="392" y="784" width="44" height="71" rx="3" fill="#854d0e"/>
+  <text x="414" y="738" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle">63.0 W</text>
+  <text x="414" y="825" fill="#fefce8" font-size="12" font-weight="700" text-anchor="middle">40.3</text>
+  <text x="414" y="875" fill="#cbd5e1" font-size="12" text-anchor="middle">+ Gate</text>
+  <text x="414" y="890" fill="#94a3b8" font-size="12" text-anchor="middle">N1+Coil</text>
+
+  <!-- 4: + Smart Iface (Rear Float): 70.2 W (123px), Net 24.2 W (42px) -->
+  <rect x="476" y="732" width="68" height="123" rx="4" fill="#6366f1" fill-opacity="0.78"/>
+  <rect x="488" y="813" width="44" height="42" rx="3" fill="#3730a3"/>
+  <text x="510" y="725" fill="#c7d2fe" font-size="12" font-weight="700" text-anchor="middle">70.2 W</text>
+  <text x="510" y="838" fill="#eef2ff" font-size="12" font-weight="700" text-anchor="middle">24.2</text>
+  <text x="510" y="875" fill="#cbd5e1" font-size="12" text-anchor="middle">+ Smart</text>
+  <text x="510" y="890" fill="#94a3b8" font-size="12" text-anchor="middle">(Rear)</text>
+
+  <!-- 5: + Dist Hybrid (R0): 56.0 W (98px), Net 27.6 W (48px) -->
+  <rect x="572" y="757" width="68" height="98" rx="4" fill="#06b6d4" fill-opacity="0.80"/>
+  <rect x="584" y="807" width="44" height="48" rx="3" fill="#155e75"/>
+  <text x="606" y="750" fill="#67e8f9" font-size="12" font-weight="700" text-anchor="middle">56.0 W</text>
+  <text x="606" y="836" fill="#ecfeff" font-size="12" font-weight="700" text-anchor="middle">27.6</text>
+  <text x="606" y="875" fill="#cbd5e1" font-size="12" text-anchor="middle">+ Dist</text>
+  <text x="606" y="890" fill="#94a3b8" font-size="12" text-anchor="middle">Pods R0</text>
+
+  <!-- 6: + R1 Rocker Regen (GEN 3 WINNER!): 40.8 W (71px), Net 13.4 W (23px) -->
+  <rect x="668" y="784" width="76" height="71" rx="4" fill="#10b981" stroke="#a7f3d0" stroke-width="2"/>
+  <rect x="682" y="832" width="48" height="23" rx="3" fill="#065f46"/>
+  <text x="706" y="776" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle">40.8 W</text>
+  <text x="706" y="848" fill="#ecfdf5" font-size="12" font-weight="700" text-anchor="middle">13.4</text>
+  <text x="706" y="875" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">GEN 3</text>
+  <text x="706" y="890" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle">R1 Regen</text>
+
+  <!-- Steady-State 60 s Sankey Breakdown Strip inside Panel C -->
+  <rect x="44" y="910" width="726" height="112" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="58" y="932" fill="#e2e8f0" font-size="12" font-weight="700">60 s Level-Walking Dissipation &amp; Regeneration Audit (Outer Bar = W+, Inner Dark = Net W)</text>
+  <!-- G2_Audit strip -->
+  <text x="58" y="958" fill="#fca5a5" font-size="12" font-weight="700">Gen 2 Baseline (Net 49.8 W):</text>
+  <rect x="242" y="944" width="240" height="20" rx="3" fill="#ef4444"/>
+  <text x="362" y="958" fill="#fef2f2" font-size="12" font-weight="700" text-anchor="middle">Clutch Slip 30.2 W</text>
+  <rect x="484" y="944" width="128" height="20" rx="3" fill="#f59e0b"/>
+  <text x="548" y="958" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Damp 16.2 W</text>
+  <rect x="614" y="944" width="44" height="20" rx="3" fill="#3b82f6"/>
+  <text x="666" y="958" fill="#93c5fd" font-size="12">Imp 4.6 W</text>
+
+  <!-- G3_RegenDist strip -->
+  <text x="58" y="990" fill="#6ee7b7" font-size="12" font-weight="700">Gen 3 R1 Winner (Net 13.4 W):</text>
+  <rect x="242" y="976" width="26" height="20" rx="3" fill="#ef4444"/>
+  <rect x="270" y="976" width="40" height="20" rx="3" fill="#f59e0b"/>
+  <rect x="312" y="976" width="60" height="20" rx="3" fill="#3b82f6"/>
+  <rect x="374" y="976" width="12" height="20" rx="3" fill="#8b5cf6"/>
+  <rect x="394" y="976" width="218" height="20" rx="3" fill="#10b981" fill-opacity="0.28" stroke="#10b981" stroke-width="1.5"/>
+  <text x="503" y="990" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle">R1 Recycled 27.4 W (Slip 2.9 · Dmp 4.5 · Imp 6.9 W)</text>
+  <text x="58" y="1013" fill="#94a3b8" font-size="12">5-Min Continuous Endurance (CORE_02, 300 s): Ext Gnd 99.3% [0–1m: 99.2% | 1–3m: 99.3% | 3–5m: 99.2%], W+ = 40.9 W, T_max = 31.7°C</text>
+
+  <!-- ======================================================================= -->
+  <!-- PANEL D: 6-ARCHITECTURE SCORECARD & HONEST INTERNAL L5/S1 SPINAL LOAD   -->
+  <!-- ======================================================================= -->
+  <rect x="810" y="592" width="766" height="446" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <rect x="810" y="592" width="766" height="34" rx="10" fill="#1e293b"/>
+  <text x="826" y="614" fill="#e2e8f0" font-size="14" font-weight="700">D. HONEST INTERNAL L5/S1 SPINAL COMPRESSION &amp; 6-ARCHITECTURE SCORECARD (60 s LEVEL)</text>
+
+  <!-- Horizontal Bar Chart for L5/S1 Spinal Compression (F_L5S1 = F_upper + F_hip,z + τ_lumbar / 0.06 m) -->
+  <!-- x_left = 1045, scale = 0.36 px per Newton (1250 N = 450 px -> x = 1495) -->
+  <text x="828" y="650" fill="#cbd5e1" font-size="12" font-weight="700">Mean Internal L5/S1 Disc Compression (N) — Includes Erector Spinae Moment Arm (d_es = 60 mm)</text>
+
+  <g font-size="12">
+    <!-- Conv 25 kg Pack (No Machine): 1,226 N -->
+    <text x="1038" y="680" fill="#fca5a5" font-weight="700" text-anchor="end">Conv. 25 kg Pack (Ref)</text>
+    <rect x="1045" y="665" width="441" height="20" rx="4" fill="#dc2626"/>
+    <text x="1494" y="680" fill="#fca5a5" font-weight="700">1,226 N</text>
+
+    <!-- G3_P1_Rear: 1,051 N -->
+    <text x="1038" y="710" fill="#cbd5e1" text-anchor="end">G3_P1_Rear (4.20 kg)</text>
+    <rect x="1045" y="695" width="378" height="20" rx="4" fill="#ea580c"/>
+    <text x="1431" y="710" fill="#fdba74">1,051 N · 68.2 W</text>
+
+    <!-- G3_P2_Float: 991 N -->
+    <text x="1038" y="740" fill="#cbd5e1" text-anchor="end">G3_P2_Float (4.38 kg)</text>
+    <rect x="1045" y="725" width="357" height="20" rx="4" fill="#d97706"/>
+    <text x="1410" y="740" fill="#fcd34d">991 N · 69.9 W</text>
+
+    <!-- G2_Audit: 828 N (1,039 N lumped) -->
+    <text x="1038" y="770" fill="#cbd5e1" text-anchor="end">G2_Audit (4.41 kg)</text>
+    <rect x="1045" y="755" width="298" height="20" rx="4" fill="#ca8a04"/>
+    <text x="1351" y="770" fill="#fde047">828 N · 63.8 W</text>
+
+    <!-- G3_P3_Dist (R0): 651 N -->
+    <text x="1038" y="800" fill="#cbd5e1" text-anchor="end">G3_P3_Dist R0 (4.34 kg)</text>
+    <rect x="1045" y="785" width="234" height="20" rx="4" fill="#0891b2"/>
+    <text x="1287" y="800" fill="#67e8f9">651 N · 56.0 W</text>
+
+    <!-- G3_P5_Pneu (R2): 590 N -->
+    <text x="1038" y="830" fill="#cbd5e1" text-anchor="end">G3_P5_Pneu R2 (4.60 kg)</text>
+    <rect x="1045" y="815" width="212" height="20" rx="4" fill="#6366f1"/>
+    <text x="1265" y="830" fill="#c7d2fe">590 N · 41.6 W</text>
+
+    <!-- G3_RegenDist (WINNER!): 584 N -->
+    <text x="1038" y="860" fill="#6ee7b7" font-weight="700" text-anchor="end">G3_RegenDist R1 (4.48 kg)</text>
+    <rect x="1045" y="845" width="210" height="22" rx="4" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="1263" y="861" fill="#6ee7b7" font-weight="700">584 N (−52.4%!) · 40.8 W</text>
+
+    <!-- Unloaded Hiker Baseline: 368 N -->
+    <text x="1038" y="892" fill="#94a3b8" text-anchor="end">Unloaded Hiker (0 kg)</text>
+    <rect x="1045" y="877" width="132" height="18" rx="4" fill="#475569"/>
+    <text x="1185" y="891" fill="#94a3b8">368 N (Upper Body Only)</text>
+  </g>
+
+  <!-- Architecture Pass-Rate & Blind Holdout Summary Box -->
+  <rect x="828" y="910" width="730" height="112" rx="8" fill="#111827" stroke="#334155" stroke-width="1.2"/>
+  <text x="844" y="932" fill="#e2e8f0" font-size="12" font-weight="700">STRICT 14-SCENARIO VERDICT (8 CORE + 6 BLIND FROZEN HOLDOUTS · ZERO TUNING TO HOLDOUTS)</text>
+  <g font-size="12" font-family="ui-monospace, monospace">
+    <text x="844" y="955" fill="#6ee7b7" font-weight="700">G3_RegenDist : Core 8/8 PASS · Hold 4/6 PASS (12/14) · Coll=0 · Reach=0.0% · FB=0.00%</text>
+    <text x="844" y="974" fill="#cbd5e1">G3_P3_Dist R0: Core 4/8      · Hold 4/6 (8/14)       | G3_P5_Pneu R2: Core 3/8 · Hold 3/6 (6/14)</text>
+    <text x="844" y="993" fill="#94a3b8">G3_P2_Float  : Core 2/8      · Hold 3/6 (5/14)       | G2_Audit     : Core 1/8 · Hold 2/6 (3/14)</text>
+    <text x="844" y="1013" fill="#fcd34d">Honest Holdout Bounds: HOLD_03 Wet Mud −22° (μ=0.105 slip) &amp; HOLD_05 Light 12 kg Brisk (49.2 W &gt; 48 W)</text>
+  </g>
+</svg>

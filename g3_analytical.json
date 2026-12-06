@@ -1,0 +1,333 @@
+{
+  "packaging_and_spine": {
+    "unloaded_L5S1_N": 367.9,
+    "conv_25kg_pack_L5S1_N": 1226.2,
+    "conv_25kg_pack_M_grav_Nm": 36.8,
+    "packaging_comparison": [
+      {
+        "id": "P1_RearRigid",
+        "name": "Conventional Rear-Mounted Pack",
+        "m_frame_kg": 3.3,
+        "x_aft_m": 0.135,
+        "z_above_hip_m": 0.2,
+        "width_m": 0.48,
+        "Iyy_kgm2": 1.07,
+        "Ixx_kgm2": 1.15,
+        "climb_trim_m": 0.0,
+        "access": "Rear-only",
+        "M_grav_flat_Nm": 37.5,
+        "M_grav_climb_Nm": 37.5,
+        "F_chest_static_flat_N": 89.2,
+        "L5S1_static_flat_N": 1006.0,
+        "L5S1_static_climb_N": 1048.0,
+        "L5S1_reduction_vs_conv_pct": 17.9
+      },
+      {
+        "id": "P2_RearFloat",
+        "name": "Forward-Only Floating Rear Pack (Gen 2)",
+        "m_frame_kg": 3.48,
+        "x_aft_m": 0.115,
+        "z_above_hip_m": 0.2,
+        "width_m": 0.48,
+        "Iyy_kgm2": 1.08,
+        "Ixx_kgm2": 1.16,
+        "climb_trim_m": 0.054,
+        "access": "Rear-only (rail motion)",
+        "M_grav_flat_Nm": 32.1,
+        "M_grav_climb_Nm": 17.0,
+        "F_chest_static_flat_N": 76.5,
+        "L5S1_static_flat_N": 917.0,
+        "L5S1_static_climb_N": 708.0,
+        "L5S1_reduction_vs_conv_pct": 25.2
+      },
+      {
+        "id": "P3_DistFixed",
+        "name": "Fixed Distributed Pelvic-Saddle + Light Rear",
+        "m_frame_kg": 3.44,
+        "x_aft_m": 0.03,
+        "z_above_hip_m": 0.135,
+        "width_m": 0.53,
+        "Iyy_kgm2": 0.99,
+        "Ixx_kgm2": 1.07,
+        "climb_trim_m": 0.0,
+        "access": "Hip pods on-the-fly + rear",
+        "M_grav_flat_Nm": 8.4,
+        "M_grav_climb_Nm": 8.4,
+        "F_chest_static_flat_N": 19.9,
+        "L5S1_static_flat_N": 521.0,
+        "L5S1_static_climb_N": 563.0,
+        "L5S1_reduction_vs_conv_pct": 57.5
+      },
+      {
+        "id": "P4_DistTrim",
+        "name": "Mechanically Trimmable Distributed Hybrid (Gen 3)",
+        "m_frame_kg": 3.58,
+        "x_aft_m": 0.03,
+        "z_above_hip_m": 0.135,
+        "width_m": 0.53,
+        "Iyy_kgm2": 0.99,
+        "Ixx_kgm2": 1.07,
+        "climb_trim_m": 0.045,
+        "access": "Hip pods + 1-turn climb screw",
+        "M_grav_flat_Nm": 8.4,
+        "M_grav_climb_Nm": 0.0,
+        "F_chest_static_flat_N": 20.0,
+        "L5S1_static_flat_N": 522.0,
+        "L5S1_static_climb_N": 424.0,
+        "L5S1_reduction_vs_conv_pct": 57.4
+      },
+      {
+        "id": "P5_FrontHeavy",
+        "name": "Equal 50/50 Front-Chest + Rear Vest (Reference)",
+        "m_frame_kg": 3.65,
+        "x_aft_m": 0.0,
+        "z_above_hip_m": 0.22,
+        "width_m": 0.5,
+        "Iyy_kgm2": 1.02,
+        "Ixx_kgm2": 1.12,
+        "climb_trim_m": 0.0,
+        "access": "Blocks foot view & chest breathing",
+        "M_grav_flat_Nm": 0.0,
+        "M_grav_climb_Nm": 0.0,
+        "F_chest_static_flat_N": 0.0,
+        "L5S1_static_flat_N": 382.0,
+        "L5S1_static_climb_N": 424.0,
+        "L5S1_reduction_vs_conv_pct": 68.9
+      }
+    ]
+  },
+  "regenerative_theory": {
+    "U_cart_boot_240N_J": 0.655,
+    "U_cart_pole_120N_J": 0.108,
+    "P_cartridge_release_ceiling_W": 1.22,
+    "U_pendulum_vault_per_step_J": 6.47,
+    "P_step_transition_ref_W": 14.4,
+    "ode_comparison": [
+      {
+        "mode": "R0_NonRegen",
+        "E_stored_rocker_J": 0.0,
+        "E_transferred_to_incoming_J": 0.0,
+        "E_damp_loss_J": 0.0,
+        "E_seal_loss_J": 0.0,
+        "transfer_efficiency_pct": 0.0,
+        "added_mass_g": 0
+      },
+      {
+        "mode": "R1_Rocker",
+        "E_stored_rocker_J": 2.618,
+        "E_transferred_to_incoming_J": 5.325,
+        "E_damp_loss_J": 0.099,
+        "E_seal_loss_J": 0.0,
+        "transfer_efficiency_pct": 98.2,
+        "added_mass_g": 140
+      },
+      {
+        "mode": "R2_Pneumatic",
+        "E_stored_rocker_J": 2.88,
+        "E_transferred_to_incoming_J": 5.918,
+        "E_damp_loss_J": 0.276,
+        "E_seal_loss_J": 1.27,
+        "transfer_efficiency_pct": 79.3,
+        "added_mass_g": 260
+      }
+    ]
+  },
+  "cam_yoke_capstan": {
+    "cfrp_buckling_N": 3121.0,
+    "cfrp_buckling_SF": 9.18,
+    "ti_yoke_consistent": {
+      "jog_mm": 92.0,
+      "M_yoke_peak_Nm": 31.28,
+      "V_lateral_shear_N": 34.0,
+      "ti_von_mises_MPa": 48.4,
+      "ti_yield_SF": 18.2,
+      "ti_fatigue_SF": 9.3,
+      "lower_cfrp_17x1.4_stress_MPa": 131.3,
+      "lower_cfrp_SF": 4.72
+    },
+    "cam_efficiency": 0.88,
+    "cam_table": [
+      {
+        "mode": "Notch 0: Descent",
+        "r_cam_mm": 0.0,
+        "MA_ratio": 0.0,
+        "tau_gross_peak_Nm": 0.0,
+        "upper_cfrp_stress_MPa": 24.6,
+        "upper_cfrp_SF": 25.25,
+        "classification": "Passive Load Support"
+      },
+      {
+        "mode": "Notch 1: Level Self-Gated (Active < -10 mm)",
+        "r_cam_mm": 55.0,
+        "MA_ratio": 0.06,
+        "tau_gross_peak_Nm": 21.2,
+        "upper_cfrp_stress_MPa": 62.9,
+        "upper_cfrp_SF": 9.86,
+        "classification": "Passive Load Support"
+      },
+      {
+        "mode": "Notch 2: +10 deg Climb (Actuated)",
+        "r_cam_mm": 225.0,
+        "MA_ratio": 0.245,
+        "tau_gross_peak_Nm": 86.9,
+        "upper_cfrp_stress_MPa": 230.0,
+        "upper_cfrp_SF": 2.7,
+        "classification": "Human-Powered Mechanical Actuation"
+      },
+      {
+        "mode": "Notch 3: +18 deg Alpine (Clutch-Capped)",
+        "r_cam_mm": 340.0,
+        "MA_ratio": 0.37,
+        "tau_gross_peak_Nm": 115.0,
+        "upper_cfrp_stress_MPa": 302.3,
+        "upper_cfrp_SF": 2.05,
+        "classification": "Human-Powered Mechanical Actuation"
+      }
+    ],
+    "capstan_envelope": [
+      {
+        "regime": "Dry",
+        "mu_s": 0.16,
+        "Vgroove_hold_N": 7967.1,
+        "Vgroove_slip_N": 2653.2,
+        "backup_pawl_N": 1400.0
+      },
+      {
+        "regime": "Rain",
+        "mu_s": 0.13,
+        "Vgroove_hold_N": 2129.4,
+        "Vgroove_slip_N": 883.6,
+        "backup_pawl_N": 1400.0
+      },
+      {
+        "regime": "Wet Mud",
+        "mu_s": 0.105,
+        "Vgroove_hold_N": 709.1,
+        "Vgroove_slip_N": 335.7,
+        "backup_pawl_N": 1400.0
+      },
+      {
+        "regime": "Oil Fault",
+        "mu_s": 0.075,
+        "Vgroove_hold_N": 189.5,
+        "Vgroove_slip_N": 107.0,
+        "backup_pawl_N": 1400.0
+      }
+    ]
+  },
+  "gen3_bom": {
+    "total_dry_mass_kg": 4.48,
+    "central_chassis_kg": 3.58,
+    "distal_boot_pair_kg": 0.39,
+    "distal_pole_pair_kg": 0.51,
+    "margin_below_5kg_kg": 0.52,
+    "proto_cost_USD": 1545,
+    "est_volume_mfg_USD": 587,
+    "distal_inertia_derivation": {
+      "boot_physical_each_kg": 0.195,
+      "boot_IL2_exact_kg": 0.1117,
+      "boot_sim_conservative_kg": 0.115,
+      "pole_physical_each_kg": 0.255,
+      "pole_IL2_exact_kg": 0.0825,
+      "pole_sim_conservative_kg": 0.105,
+      "proximal_shifted_to_chassis_kg": 0.46,
+      "sim_central_mass_kg": 4.04,
+      "sim_total_dry_mass_kg": 4.48,
+      "bom_total_dry_mass_kg": 4.48,
+      "mass_conservation_err_g": 0.0
+    },
+    "items": [
+      {
+        "subsystem": "Central Chassis & Pods",
+        "part": "7075-T6 CNC contoured spine + integrated pelvic-saddle cargo cradle rails (16+9 kg split)",
+        "qty": 1,
+        "mass_kg": 0.89,
+        "proto_USD": 175
+      },
+      {
+        "subsystem": "Regenerative Diff (R1)",
+        "part": "Dual L/R 7075-T6 rocker balance beams + \u00d810 mm Ti-6Al-4V central torsion accumulators",
+        "qty": 2,
+        "mass_kg": 0.14,
+        "proto_USD": 95
+      },
+      {
+        "subsystem": "Capstan-Sprag Hub (x4)",
+        "part": "Finned 7075-T6 60-deg V-groove drums + INA HF2016 sprags + 4 mm Ti backup pawls",
+        "qty": 4,
+        "mass_kg": 0.54,
+        "proto_USD": 210
+      },
+      {
+        "subsystem": "Capstan-Sprag Hub (x4)",
+        "part": "Silicone rotary vane dampers (0.011 N*m*s/rad) + centrifugal overspeed governor rings",
+        "qty": 4,
+        "mass_kg": 0.155,
+        "proto_USD": 75
+      },
+      {
+        "subsystem": "Capstan-Sprag Hub (x4)",
+        "part": "Preloaded (165 N) urethane series-elastic cartridges + ceramic hybrid micro-sheaves",
+        "qty": 4,
+        "mass_kg": 0.235,
+        "proto_USD": 68
+      },
+      {
+        "subsystem": "Hip-Swing Cam-Jack",
+        "part": "Dual hip cam sectors, 115 N*m slip clutches, Notch-1 self-gate linkage & 4-notch selector",
+        "qty": 2,
+        "mass_kg": 0.23,
+        "proto_USD": 125
+      },
+      {
+        "subsystem": "Smart Interface & Pilots",
+        "part": "Variable-compliance Delrin lateral/yaw glide track, progressive PU snubbers, descent valve & Bowden",
+        "qty": 1,
+        "mass_kg": 0.36,
+        "proto_USD": 110
+      },
+      {
+        "subsystem": "Upper Gimbals",
+        "part": "Ergonomic forward sternum pole gimbals (x2) & hip-aligned universal boot gimbals (x2)",
+        "qty": 4,
+        "mass_kg": 0.33,
+        "proto_USD": 120
+      },
+      {
+        "subsystem": "Ergonomic Harness",
+        "part": "Zero-shoulder-load padded hip belt + progressive chest strap + single-pull QR buckle",
+        "qty": 1,
+        "mass_kg": 0.49,
+        "proto_USD": 85
+      },
+      {
+        "subsystem": "Stays & Tendons",
+        "part": "Dyneema park stays, Ti-6Al-4V hardware & 1.8 mm braided Technora tendons",
+        "qty": 1,
+        "mass_kg": 0.21,
+        "proto_USD": 64
+      },
+      {
+        "subsystem": "Boot Struts (Distal)",
+        "part": "3-stage T800S CFRP tubes (22/19.5/17x1.4 mm reinforced lower cuff) + internal sheaves",
+        "qty": 2,
+        "mass_kg": 0.25,
+        "proto_USD": 138
+      },
+      {
+        "subsystem": "Boot Struts (Distal)",
+        "part": "Forged Ti-6Al-4V 92 mm under-heel L-yokes (42 g ea) + carbide pads + DIN 150 N breakaway",
+        "qty": 2,
+        "mass_kg": 0.14,
+        "proto_USD": 110
+      },
+      {
+        "subsystem": "Trekking Poles (Distal)",
+        "part": "3-stage T800S CFRP trekking poles + free-pivoting cork grips w/ 10 mm pilot triggers",
+        "qty": 2,
+        "mass_kg": 0.51,
+        "proto_USD": 170
+      }
+    ]
+  }
+}
