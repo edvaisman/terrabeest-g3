@@ -14,9 +14,11 @@ sha256sum -c MANIFEST_SHA256.txt
 # 2. Verify bit-for-bit consistency between browser HTML simulator and CLI engine (asserts < 1e-9, verified 0.00e+0)
 node test_browser_cli_consistency.js
 
-# 3. Full deterministic one-command reproduction (Python analysis + 6-arch x 14-scenario + 5-min endurance + waterfall + tables + archives)
+# 3. Full one-command reproduction (Python analysis + 6-arch x 14-scenario + 5-min endurance + waterfall + tables + archives)
 python3 build_g3_package.py
 ```
+
+Node.js `22.22.0` reproduced the frozen benchmark values on Linux x64. The builder records run timing in its generated outputs.
 
 Or open `terrabeest_g3_sim.html` directly in any desktop browser (Chrome, Firefox, Safari, Edge) — zero server or build step required.
 
@@ -43,7 +45,25 @@ Or open `terrabeest_g3_sim.html` directly in any desktop browser (Chrome, Firefo
 | `terrabeest_g3_v3_complete.zip` | **Archive** | Pre-built standalone cross-platform ZIP archive of all 17 package files |
 | `terrabeest_g3_package.tar.gz` | **Archive** | Pre-built standalone TAR.GZ archive of all 17 package files |
 
+## Verify a frozen benchmark replay
+
+Use Node.js `22.22.0`, pinned in `.nvmrc`. It reproduced the frozen numerical results on Linux x64.
+
+```bash
+nvm use
+node tools/verify_frozen_replay.js
+node tools/verify_frozen_replay.js --full
+```
+
+The default check compares three full-duration benchmark rows, including their verdicts and failure reasons. Full replay runs the benchmark and waterfall in a temporary directory, then compares all 84 rows, convergence, sensitivity, 5 Hz traces, and waterfall values. It ignores the root `generatedAt` and `runtimeSec` fields in the benchmark summary and `generatedAt` in the raw traces. Use `sha256sum -c MANIFEST_SHA256.txt` to check the shipped files themselves.
+
+Add `--diagnostic-runtime` to inspect differences on a different Node version. Node `24.22.3` changed 41 frozen rows and flipped the pneumatic downhill verdict despite passing browser/CLI parity within that runtime. Use the pinned runtime for baseline comparisons and the repository's benchmark validation protocol for physics changes.
+
 ## Headline Verification Metrics (`G3_RegenDist`, `4.48 kg` Dry)
 - **Physical Validity:** `0.0%` reach violation · `0.0/0.0 cm` hand/boot gaps · `forceWhileDetached = 0` · `0/0/0` collisions · `0.00%` vertical momentum balance residual · `O(dt)` energy convergence (`4.44% → 0.62%`).
 - **Level Efficiency & Spinal Offloading (60 s / 5-Min):** `99.1–99.3%` external ground support (zero 5-minute drift, `T_max = 31.7°C`) · `40.8 W` incremental positive work (`−61.7%` vs. Gen 2) · `13.4 W` net dissipation (`−73.1%`) · `584 N` mean internal L5/S1 compression (`−52.4%` vs. conventional 25 kg pack).
 - **Strict Benchmarks:** **8/8 Core PASS** · **4/6 Blind Frozen Holdouts PASS** (`12/14` total; candid failure diagnostics on `HOLD_03_WetMudDesc22` and `HOLD_05_Light12kgBrisk`).
+
+## Engineering follow-up
+
+The wet descent replay found that the valve stays closed in the frozen failure and that a capstan friction change alone fails to restore support. The experiment, results, and implications for Track A are in the [wet descent attribution report](experiments/wet_descent_attribution.md). The shipped dossier and verification tables record the original G3 release.
