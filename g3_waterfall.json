@@ -126,7 +126,7 @@
     "Eerr": 0.53
   },
   {
-    "label": "6. + R1 Cross-Coupled Rocker Regen (Gen 3)",
+    "label": "6. + R1 Cross-Coupled Rocker Regen (Gen 3.0)",
     "ext": 98.8,
     "Wpos": 41.6,
     "Wneg": 27.3,
@@ -145,5 +145,26 @@
     "cam": 0.05,
     "regen": 27.72,
     "Eerr": 0.82
+  },
+  {
+    "label": "7. + Tapered CFRP & 0.36m Grip (Gen 3.1 4.18kg)",
+    "ext": 98.5,
+    "Wpos": 38.3,
+    "Wneg": 24.8,
+    "Net": 13.5,
+    "L5": 568,
+    "lum": 40,
+    "T": 14.8,
+    "R": 1.3,
+    "B": 13.4,
+    "H": 8.8,
+    "slip": 2.84,
+    "damp": 3.82,
+    "imp": 6.01,
+    "fric": 0.08,
+    "hyst": 0.37,
+    "cam": 0.05,
+    "regen": 27.38,
+    "Eerr": 0.84
   }
 ]

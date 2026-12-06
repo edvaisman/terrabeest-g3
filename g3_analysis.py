@@ -50,8 +50,8 @@ def section_1_packaging_and_spine():
         },
         {
             "id": "P4_DistTrim",
-            "name": "Mechanically Trimmable Distributed Hybrid (Gen 3)",
-            "m_frame_kg": 3.58, "x_aft_m": 0.030, "z_above_hip_m": 0.135,
+            "name": "Mechanically Trimmable Distributed Hybrid (Gen 3.1)",
+            "m_frame_kg": 3.42, "x_aft_m": 0.030, "z_above_hip_m": 0.135,
             "width_m": 0.53, "Iyy_kgm2": 0.99, "Ixx_kgm2": 1.07,
             "climb_trim_m": 0.045, "access": "Hip pods + 1-turn climb screw",
         },
@@ -240,12 +240,20 @@ def section_3_cam_yoke_and_capstan():
     tau_ti = 1.5 * F_peak / (0.012 * 0.018)
     vm_ti = math.sqrt(sig_ti**2 + 3 * tau_ti**2)
 
-    # Lower inner CFRP tube (upgraded to Ø17 x 1.4 mm at lower cuff to carry M_yoke with SF > 4.5x!)
-    Do_lo, Di_lo = 0.017, 0.0142
+    # Lower inner CFRP tube (tapered Ø17 x 1.3 mm at reinforced lower cuff -> SF = 4.48x under M_yoke + F_peak!)
+    Do_lo, Di_lo = 0.017, 0.0144
     A_lo = math.pi / 4 * (Do_lo**2 - Di_lo**2)
     I_lo = math.pi / 64 * (Do_lo**4 - Di_lo**4)
     sig_cfrp_lower = (M_yoke_peak * (Do_lo / 2) / I_lo) + (F_peak / A_lo)
     sf_cfrp_lower = sig_allow / sig_cfrp_lower
+
+    # Tapered 3-stage T800S CFRP trekking pole buckling check (Ø16/14/12 x 1.0 mm, L=1.25 m, F_pole_peak=180 N)
+    I_p1 = math.pi / 64 * (0.016**4 - 0.014**4)
+    I_p2 = math.pi / 64 * (0.014**4 - 0.012**4)
+    I_p3 = math.pi / 64 * (0.012**4 - 0.010**4)
+    I_pole_eff = 0.40 * I_p1 + 0.35 * I_p2 + 0.25 * I_p3
+    P_euler_pole = (math.pi**2 * E_cfrp * I_pole_eff) / (1.25**2)
+    sf_pole_buckling = P_euler_pole / 180.0
 
     # Cam-Jack with explicit 88% transmission efficiency across 4 notches
     eta_cam = 0.88
@@ -294,10 +302,12 @@ def section_3_cam_yoke_and_capstan():
     return {
         "cfrp_buckling_N": round(P_euler, 0),
         "cfrp_buckling_SF": round(P_euler / F_peak, 2),
+        "tapered_pole_buckling_N": round(P_euler_pole, 0),
+        "tapered_pole_buckling_SF": round(sf_pole_buckling, 2),
         "ti_yoke_consistent": {
             "jog_mm": 92.0, "M_yoke_peak_Nm": round(M_yoke_peak, 2), "V_lateral_shear_N": round(V_yoke_shear, 1),
             "ti_von_mises_MPa": round(vm_ti / 1e6, 1), "ti_yield_SF": round(880e6 / vm_ti, 1), "ti_fatigue_SF": round(450e6 / vm_ti, 1),
-            "lower_cfrp_17x1.4_stress_MPa": round(sig_cfrp_lower / 1e6, 1), "lower_cfrp_SF": round(sf_cfrp_lower, 2),
+            "lower_cfrp_17x1.3_stress_MPa": round(sig_cfrp_lower / 1e6, 1), "lower_cfrp_SF": round(sf_cfrp_lower, 2),
         },
         "cam_efficiency": eta_cam,
         "cam_table": cam_table,
@@ -306,21 +316,21 @@ def section_3_cam_yoke_and_capstan():
 
 
 def section_4_gen3_bom():
-    """Gen 3 Selected (G3_RegenDist) Dry Mass & Cost BOM (< 5.0 kg target!)."""
+    """Gen 3.1 Track B Selected (G3_RegenDist) Dry Mass & Cost BOM (4.180 kg < 4.20 kg target!)."""
     items = [
-        ("Central Chassis & Pods", "7075-T6 CNC contoured spine + integrated pelvic-saddle cargo cradle rails (16+9 kg split)", 1, 0.890, 175),
+        ("Central Chassis & Pods", "Topology-optimized pocketed 7075-T6 CNC spine + pelvic-saddle cargo cradle rails (16+9 kg split)", 1, 0.800, 195),
         ("Regenerative Diff (R1)", "Dual L/R 7075-T6 rocker balance beams + Ø10 mm Ti-6Al-4V central torsion accumulators", 2, 0.140, 95),
-        ("Capstan-Sprag Hub (x4)", "Finned 7075-T6 60-deg V-groove drums + INA HF2016 sprags + 4 mm Ti backup pawls", 4, 0.540, 210),
+        ("Capstan-Sprag Hub (x4)", "Hollow-bored finned 7075-T6 60-deg V-groove drums + INA HF2016 sprags + 4 mm Ti backup pawls", 4, 0.520, 220),
         ("Capstan-Sprag Hub (x4)", "Silicone rotary vane dampers (0.011 N*m*s/rad) + centrifugal overspeed governor rings", 4, 0.155, 75),
         ("Capstan-Sprag Hub (x4)", "Preloaded (165 N) urethane series-elastic cartridges + ceramic hybrid micro-sheaves", 4, 0.235, 68),
         ("Hip-Swing Cam-Jack", "Dual hip cam sectors, 115 N*m slip clutches, Notch-1 self-gate linkage & 4-notch selector", 2, 0.230, 125),
         ("Smart Interface & Pilots", "Variable-compliance Delrin lateral/yaw glide track, progressive PU snubbers, descent valve & Bowden", 1, 0.360, 110),
-        ("Upper Gimbals", "Ergonomic forward sternum pole gimbals (x2) & hip-aligned universal boot gimbals (x2)", 4, 0.330, 120),
-        ("Ergonomic Harness", "Zero-shoulder-load padded hip belt + progressive chest strap + single-pull QR buckle", 1, 0.490, 85),
+        ("Upper Gimbals", "Ergonomic forward sternum pole gimbals (x2) & 0.250 m hip-clearance universal boot gimbals (x2)", 4, 0.330, 120),
+        ("Ergonomic Harness", "Zero-shoulder-load ultralight Dyneema hip belt + progressive chest strap + single-pull QR buckle", 1, 0.440, 95),
         ("Stays & Tendons", "Dyneema park stays, Ti-6Al-4V hardware & 1.8 mm braided Technora tendons", 1, 0.210, 64),
-        ("Boot Struts (Distal)", "3-stage T800S CFRP tubes (22/19.5/17x1.4 mm reinforced lower cuff) + internal sheaves", 2, 0.250, 138),
-        ("Boot Struts (Distal)", "Forged Ti-6Al-4V 92 mm under-heel L-yokes (42 g ea) + carbide pads + DIN 150 N breakaway", 2, 0.140, 110),
-        ("Trekking Poles (Distal)", "3-stage T800S CFRP trekking poles + free-pivoting cork grips w/ 10 mm pilot triggers", 2, 0.510, 170),
+        ("Boot Struts (Distal)", "Tapered 3-stage T800S CFRP tubes (22/19.5/17x1.3 mm reinforced lower cuff) + internal sheaves", 2, 0.220, 152),
+        ("Boot Struts (Distal)", "Skeletonized forged Ti-6Al-4V 92 mm under-heel L-yokes (37 g ea) + carbide pads + DIN 150 N breakaway", 2, 0.130, 120),
+        ("Trekking Poles (Distal)", "Tapered 3-stage T800S CFRP poles (16/14/12x1.0 mm) + 0.36 m molded EVA/cork grips w/ pilot triggers", 2, 0.410, 185),
     ]
     tot_m = sum(x[3] for x in items)
     central_m = sum(x[3] for x in items if "Distal" not in x[0])
@@ -329,23 +339,23 @@ def section_4_gen3_bom():
     proto_usd = sum(x[4] for x in items)
 
     # First-principles distributed-tube I/L^2 effective distal tip inertia derivation (exact mass conservation!)
-    # Boot strut (195 g each): 125 g uniform CFRP tube (I/L^2 = m/3 = 41.7 g) + 70 g distal Ti yoke/pad (r=1.0*L -> 70.0 g) = 111.7 g -> 115 g conservative!
-    # Trekking pole (255 g each): 155 g uniform CFRP tube (m/3 = 51.7 g) + 75 g cork grip at r=0.28*L (75*0.28^2 = 5.9 g) + 25 g tip/carbide (25 g) = 82.6 g -> 105 g conservative!
-    # Remaining proximal tube/grip mass (2*(0.195-0.115) + 2*(0.255-0.105) = 0.460 kg) rides with central chassis (3.580 + 0.460 = 4.040 kg)!
-    boot_eff_calc = round(0.125 / 3.0 + 0.070, 4)
-    pole_eff_calc = round(0.155 / 3.0 + 0.075 * (0.28**2) + 0.025, 4)
+    # Boot strut (175 g each): 110 g tapered CFRP tube (conservative uniform I/L^2 = m/3 = 36.7 g) + 65 g distal Ti yoke/pad (65.0 g) = 101.7 g -> 105 g conservative!
+    # Trekking pole (205 g each): 130 g tapered CFRP tube (conservative uniform m/3 = 43.3 g) + 50 g EVA/cork grip at r=0.29*L (4.2 g) + 25 g tip (25 g) = 72.5 g -> 85 g conservative!
+    # Remaining proximal tube/grip mass (2*(0.175-0.105) + 2*(0.205-0.085) = 0.380 kg) rides with central chassis (3.420 + 0.380 = 3.800 kg)!
+    boot_eff_calc = round(0.110 / 3.0 + 0.065, 4)
+    pole_eff_calc = round(0.130 / 3.0 + 0.050 * (0.29**2) + 0.025, 4)
     distal_inertia = {
-        "boot_physical_each_kg": 0.195,
+        "boot_physical_each_kg": 0.175,
         "boot_IL2_exact_kg": boot_eff_calc,
-        "boot_sim_conservative_kg": 0.115,
-        "pole_physical_each_kg": 0.255,
+        "boot_sim_conservative_kg": 0.105,
+        "pole_physical_each_kg": 0.205,
         "pole_IL2_exact_kg": pole_eff_calc,
-        "pole_sim_conservative_kg": 0.105,
-        "proximal_shifted_to_chassis_kg": 0.460,
-        "sim_central_mass_kg": 4.040,
-        "sim_total_dry_mass_kg": round(4.040 + 2 * 0.115 + 2 * 0.105, 3),
+        "pole_sim_conservative_kg": 0.085,
+        "proximal_shifted_to_chassis_kg": 0.380,
+        "sim_central_mass_kg": 3.800,
+        "sim_total_dry_mass_kg": round(3.800 + 2 * 0.105 + 2 * 0.085, 3),
         "bom_total_dry_mass_kg": round(tot_m, 3),
-        "mass_conservation_err_g": round(1000.0 * abs((4.040 + 2 * 0.115 + 2 * 0.105) - tot_m), 3),
+        "mass_conservation_err_g": round(1000.0 * abs((3.800 + 2 * 0.105 + 2 * 0.085) - tot_m), 3),
     }
 
     return {

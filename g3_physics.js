@@ -206,12 +206,12 @@
     return Object.assign({
       arch: 'G3_RegenDist',
       payload_mass: 25.0,
-      // Exact BOM dry mass conservation (4.480 kg) using physically accurate distributed-tube I/L^2 inertia:
-      // Upper tubes + collars + cork grips (0.460 kg) ride with chassis (3.58 + 0.46 = 4.040 kg);
-      // effective distal tip inertia mass = 0.115 kg/boot (2x) + 0.105 kg/pole (2x) = 0.440 kg -> 4.480 kg exact!
-      frame_central_mass: 4.04,
-      distal_boot_mass: 0.115,
-      distal_pole_mass: 0.105,
+      // Exact BOM dry mass conservation (4.180 kg, Gen 3.1 Track B) using distributed-tube I/L^2 inertia:
+      // Central chassis (3.420 kg) + proximal boot/pole tube & grip mass (0.380 kg) = 3.800 kg;
+      // effective distal tip inertia = 0.105 kg/boot (2x, exact 0.1017) + 0.085 kg/pole (2x, exact 0.0725) = 0.380 kg -> 4.180 kg exact!
+      frame_central_mass: 3.80,
+      distal_boot_mass: 0.105,
+      distal_pole_mass: 0.085,
 
       // Payload packaging geometry (Section 6)
       // Distributed Hybrid: 16 kg dense pelvic saddle pods (x=+0.01) + 9 kg light rear pack (x=-0.10) => net aft = 0.030 m!
@@ -224,14 +224,14 @@
 
       // Strut gimbal & forged Ti under-heel L-yoke geometry (consistent structurally & geometrically!)
       boot_pivot_x: -0.025,        // Aligned near anatomical hip joint -> symmetric inverted-pendulum sweep!
-      boot_pivot_y: 0.240,
+      boot_pivot_y: 0.250,         // +10 mm outboard hip gimbal clearance (0.50 m span < 0.53 m pods) -> 0/0/0 downhill thigh collisions across dt=0.5..0.125 ms!
       boot_pivot_z: 0.02,
       boot_yoke_lat: 0.092,        // Outboard carbon tube jog -> 92 mm clear of calf/shin, carbide pad under heel
       boot_stirrup_aft: -0.010,
       pole_pivot_x: 0.035,         // Forward-ergonomic sternum gimbal -> 0% arm reach violation & zero pole-drag bias!
       pole_pivot_y: 0.295,
       pole_pivot_z: 0.34,
-      pole_grip_dist: 0.33,        // Natural forearm height directly in front of elbow
+      pole_grip_dist: 0.36,        // Track B ergonomic +3 cm lower grip -> cuts gimbal reaction lever (1-fg)/fg from 2.87x to 2.55x!
       chest_z_above_hip: 0.42,
 
       boot_L_min: 0.42, boot_L_max: 1.38,
@@ -345,39 +345,44 @@
         use_float_cradle: true, float_lock_on_descent: true,
       };
     } else if (archName === 'G3_P1_Rear') {
-      // Gen 3 smart interface + symmetric stance + self-gated cam, conventional rear pack (4.20 kg dry, no regen)
+      // Gen 3.0 smart interface + symmetric stance + self-gated cam, conventional rear pack (4.20 kg dry, no regen)
       base = {
-        arch: 'G3_P1_Rear', frame_central_mass: 3.76, has_saddle_pods: false,
-        pack_com_aft_offset: 0.135, pack_com_above_hip: 0.20,
+        arch: 'G3_P1_Rear', frame_central_mass: 3.76, distal_boot_mass: 0.115, distal_pole_mass: 0.105,
+        boot_pivot_y: 0.240, pole_grip_dist: 0.33,
+        has_saddle_pods: false, pack_com_aft_offset: 0.135, pack_com_above_hip: 0.20,
         use_regen_diff: false, use_pneu_regen: false, use_float_cradle: false,
       };
     } else if (archName === 'G3_P2_Float') {
-      // Gen 3 smart interface + forward-only floating rear pack (4.38 kg dry, no regen)
+      // Gen 3.0 smart interface + forward-only floating rear pack (4.38 kg dry, no regen)
       base = {
-        arch: 'G3_P2_Float', frame_central_mass: 3.94, has_saddle_pods: false,
-        pack_com_aft_offset: 0.115, pack_com_above_hip: 0.20,
+        arch: 'G3_P2_Float', frame_central_mass: 3.94, distal_boot_mass: 0.115, distal_pole_mass: 0.105,
+        boot_pivot_y: 0.240, pole_grip_dist: 0.33,
+        has_saddle_pods: false, pack_com_aft_offset: 0.115, pack_com_above_hip: 0.20,
         use_regen_diff: false, use_pneu_regen: false, use_float_cradle: true, float_lock_on_descent: true,
       };
     } else if (archName === 'G3_P3_Dist') {
-      // Gen 3 distributed pelvic-saddle + light rear hybrid, NON-regenerative R0 (4.34 kg dry)
+      // Gen 3.0 distributed pelvic-saddle + light rear hybrid, NON-regenerative R0 (4.34 kg dry)
       base = {
-        arch: 'G3_P3_Dist', frame_central_mass: 3.90, has_saddle_pods: true,
-        pack_com_aft_offset: 0.030, pack_com_above_hip: 0.135,
+        arch: 'G3_P3_Dist', frame_central_mass: 3.90, distal_boot_mass: 0.115, distal_pole_mass: 0.105,
+        boot_pivot_y: 0.240, pole_grip_dist: 0.33,
+        has_saddle_pods: true, pack_com_aft_offset: 0.030, pack_com_above_hip: 0.135,
         use_regen_diff: false, use_pneu_regen: false, use_float_cradle: false,
       };
     } else if (archName === 'G3_P5_Pneu') {
-      // Gen 3 distributed hybrid + passive pneumatic/hydraulic accumulator R2 (4.60 kg dry, 28 N O-ring seal friction)
+      // Gen 3.0 distributed hybrid + passive pneumatic/hydraulic accumulator R2 (4.60 kg dry, 28 N O-ring seal friction)
       base = {
-        arch: 'G3_P5_Pneu', frame_central_mass: 4.16, has_saddle_pods: true,
-        pack_com_aft_offset: 0.030, pack_com_above_hip: 0.135,
+        arch: 'G3_P5_Pneu', frame_central_mass: 4.16, distal_boot_mass: 0.115, distal_pole_mass: 0.105,
+        boot_pivot_y: 0.240, pole_grip_dist: 0.33,
+        has_saddle_pods: true, pack_com_aft_offset: 0.030, pack_com_above_hip: 0.135,
         use_regen_diff: false, use_pneu_regen: true, regen_k: 10000.0, regen_c: 14.0, pneu_seal_fric_N: 28.0,
         use_float_cradle: false,
       };
     } else {
-      // G3_RegenDist (Selected Generation 3 Winner! 4.48 kg dry): Distributed Hybrid + Variable-Compliance + R1 Rocker Regen + Self-Gated Cam-Jack!
+      // G3_RegenDist (Selected Gen 3.1 Track B Winner! 4.180 kg dry): Distributed Hybrid + Tapered CFRP + 0.36 m Grip + 0.250 m Hip Clearance + R1 Rocker Regen!
       base = {
-        arch: 'G3_RegenDist', frame_central_mass: 4.04, has_saddle_pods: true,
-        pack_com_aft_offset: 0.030, pack_com_above_hip: 0.135,
+        arch: 'G3_RegenDist', frame_central_mass: 3.80, distal_boot_mass: 0.105, distal_pole_mass: 0.085,
+        boot_pivot_y: 0.250, pole_grip_dist: 0.36,
+        has_saddle_pods: true, pack_com_aft_offset: 0.030, pack_com_above_hip: 0.135,
         use_regen_diff: true, use_pneu_regen: false, use_float_cradle: false,
       };
     }
