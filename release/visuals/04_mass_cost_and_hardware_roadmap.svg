@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="1100" height="500" fill="#f8fafc"/>
+  <rect x="20" y="18" width="1060" height="62" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="46" fill="#0f172a" font-size="20" font-weight="700">Weight (4.18 kg), Cost ($1,624 Proto) &amp; 4-Rig Hardware Test Plan</text>
+  <text x="42" y="68" fill="#475569" font-size="13">0.82 kg below the 5.0 kg target · Parametric OpenSCAD CAD complete · 0 of 4 physical bench rigs built yet</text>
+
+  <!-- Left: Weight & Cost -->
+  <rect x="20" y="96" width="516" height="384" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="42" y="126" fill="#0f172a" font-size="15" font-weight="700">A. Where Every Gram of 4.180 kg Goes</text>
+  <text x="42" y="146" fill="#475569" font-size="12">Prototype build: $1,624 · Estimated volume manufacturing: ~$617</text>
+
+  <!-- Stacked horizontal bar (width 472) -->
+  <rect x="42" y="162" width="90" height="32" rx="6" fill="#2563eb"/>
+  <rect x="134" y="162" width="103" height="32" rx="4" fill="#059669"/>
+  <rect x="239" y="162" width="90" height="32" rx="4" fill="#d97706"/>
+  <rect x="331" y="162" width="103" height="32" rx="4" fill="#7c3aed"/>
+  <rect x="436" y="162" width="78" height="32" rx="6" fill="#0891b2"/>
+
+  <!-- Legend list -->
+  <g font-size="13">
+    <circle cx="50" cy="222" r="6" fill="#2563eb"/>
+    <text x="66" y="227" fill="#0f172a" font-weight="600">7075-T6 Aluminum Spine &amp; Saddle Cradle</text>
+    <text x="514" y="227" text-anchor="end" fill="#334155" font-family="ui-monospace, monospace">0.800 kg · $195</text>
+
+    <circle cx="50" cy="256" r="6" fill="#059669"/>
+    <text x="66" y="261" fill="#0f172a" font-weight="600">4× Capstan Rope Locks, Dampers &amp; Springs</text>
+    <text x="514" y="261" text-anchor="end" fill="#334155" font-family="ui-monospace, monospace">0.910 kg · $363</text>
+
+    <circle cx="50" cy="290" r="6" fill="#d97706"/>
+    <text x="66" y="295" fill="#0f172a" font-weight="600">Dyneema Hip Harness &amp; Pelvis Glide Track</text>
+    <text x="514" y="295" text-anchor="end" fill="#334155" font-family="ui-monospace, monospace">0.800 kg · $205</text>
+
+    <circle cx="50" cy="324" r="6" fill="#7c3aed"/>
+    <text x="66" y="329" fill="#0f172a" font-weight="600">R1 Ti Seesaw, Gimbals, Cam-Jack &amp; Cords</text>
+    <text x="514" y="329" text-anchor="end" fill="#334155" font-family="ui-monospace, monospace">0.910 kg · $404</text>
+
+    <circle cx="50" cy="358" r="6" fill="#0891b2"/>
+    <text x="66" y="363" fill="#0f172a" font-weight="600">Moving Limbs: Carbon Legs + Ti Yokes + Poles</text>
+    <text x="514" y="363" text-anchor="end" fill="#334155" font-family="ui-monospace, monospace">0.760 kg · $457</text>
+  </g>
+
+  <!-- Safety Factors strip -->
+  <rect x="42" y="388" width="472" height="74" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="58" y="412" fill="#065f46" font-size="13" font-weight="700">Calculated Structural Safety Factors (From Parametric CAD)</text>
+  <text x="58" y="434" fill="#334155" font-size="12">Ti L-Yoke: <tspan font-weight="700">6.37×</tspan> yield (4.11× @ 1M cyc) · CFRP Cuff: <tspan font-weight="700">4.46×</tspan> · Fail-Safe Pin: <tspan font-weight="700">10.7×</tspan></text>
+  <text x="58" y="452" fill="#334155" font-size="12">R1 Ti Tube: <tspan font-weight="700">2.11×</tspan> fatigue · Capstan Sprag: <tspan font-weight="700">5.24×</tspan> walk (34.8°C max) · Poles: <tspan font-weight="700">3.91×</tspan></text>
+
+  <!-- Right: 4-Rig Roadmap -->
+  <rect x="552" y="96" width="528" height="384" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="574" y="126" fill="#0f172a" font-size="15" font-weight="700">B. Four-Stage Physical Validation Plan (Unexecuted)</text>
+  <text x="574" y="146" fill="#d97706" font-size="12" font-weight="700">No human wears TerraBeest until Bench Rigs 1–3 pass 100%.</text>
+
+  <g font-size="12">
+    <rect x="574" y="164" width="484" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="586" y="178" width="36" height="36" rx="8" fill="#2563eb"/>
+    <text x="604" y="201" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">R1</text>
+    <text x="634" y="188" fill="#0f172a" font-size="13" font-weight="700">Rig 1: 1,000,000-Cycle Leg &amp; Ti Yoke Fatigue</text>
+    <text x="634" y="206" fill="#475569">Proves bonded carbon/titanium joint + 540 N static proof + pin-only backup.</text>
+
+    <rect x="574" y="238" width="484" height="64" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+    <rect x="586" y="252" width="36" height="36" rx="8" fill="#dc2626"/>
+    <text x="604" y="275" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">R2</text>
+    <text x="634" y="262" fill="#991b1b" font-size="13" font-weight="700">Rig 2: Wet Mud Capstan &amp; Soil-Basket Traction (HOLD_03)</text>
+    <text x="634" y="280" fill="#7f1d1d">Measures true wet cord grip, pawl arrest, and mud/clay basket bite.</text>
+
+    <rect x="574" y="312" width="484" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="586" y="326" width="36" height="36" rx="8" fill="#7c3aed"/>
+    <text x="604" y="349" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">R3</text>
+    <text x="634" y="336" fill="#0f172a" font-size="13" font-weight="700">Rig 3: 500,000-Cycle R1 Seesaw Efficiency Rig</text>
+    <text x="634" y="354" fill="#475569">Verifies ≥ 92% real-world L↔R energy transfer &amp; zero spline wear.</text>
+
+    <rect x="574" y="386" width="484" height="74" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+    <rect x="586" y="404" width="36" height="36" rx="8" fill="#059669"/>
+    <text x="604" y="427" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">R4</text>
+    <text x="634" y="410" fill="#065f46" font-size="13" font-weight="700">Rig 4: Human Treadmill Trial (Force Plates + EMG + VO2)</text>
+    <text x="634" y="428" fill="#334155">8–12 hikers compare real back unloading &amp; oxygen cost vs. normal packs</text>
+    <text x="634" y="445" fill="#334155">and establish the real physiological baseline for Generation 4.</text>
+  </g>
+</svg>
