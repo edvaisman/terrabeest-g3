@@ -1,0 +1,42 @@
+html.dark {
+  --background: #07131f; --card: #0d2031; --secondary: #152d41; --border: #2b475b;
+  --primary: #47e7d2; --primary-foreground: #07131f; --link: var(--primary);
+  --muted-foreground: #abbfcc; --warning: #ffbd69; --error: #ff827b; --success: #54dc9a;
+}
+html, body { font-size: 100%; }
+html.light { --primary: #006860; --warning: #954200; --success: #006143; --error: #ac2118; }
+main { max-width: 104rem; margin: auto; padding: clamp(.75rem, 2vw, 2rem); }
+header { padding: .25rem 0; }
+h1 { font-size: clamp(1.6rem, 3vw, 2.5rem); letter-spacing: -.05em; line-height: 1.15; }
+h2, h3 { font-size: 1rem; }
+.eyebrow { font-size: .875rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.eyebrow, summary, .trace-key b, output { color: var(--primary); }
+#runKind, #cmpKey { color: var(--warning); }
+#config { color: var(--foreground); margin-inline-start: .75rem; }
+details, .card { padding: .875rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: .75rem; }
+p, footer, .trace-key { color: var(--muted-foreground); }
+details p { max-width: 90ch; padding-top: .75rem; }
+.text-xs, .text-sm, .trace-key, footer { font-size: .875rem; }
+button, select, summary { cursor: pointer; }
+button, select { min-height: 2.25rem; }
+button:hover, button[aria-pressed="true"] { border-color: var(--primary); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: .2rem; }
+input { accent-color: var(--primary); }
+output { float: right; font-variant-numeric: tabular-nums; }
+select { max-width: 100%; min-width: 0; }
+#selectTrace { background: var(--background); border: 1px solid var(--border); border-radius: .35rem; }
+#cvChart1, #cvChart2 { height: 9.5rem; }
+#controlsPanel { display: flex; flex-direction: column; }
+#cmpSummaryCard { order: -1; margin-top: 0; margin-bottom: 1rem; }
+#badgeMain, #badgeCmp { pointer-events: none; }
+#badgeMain { color: var(--primary); }
+#badgeCmp { color: var(--warning); }
+td, th { padding-inline: .2rem; }
+@media (max-width: 767px) {
+  #cvMain, #cvCmp { height: 19rem !important; }
+  #config { display: block; margin: .5rem 0 0; }
+  button, select { min-height: 2.625rem; }
+}
+@media (min-width: 1024px) {
+  #controlsPanel.hidden { display: flex !important; }
+}
