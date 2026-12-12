@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>TerraBeest v4 · Unreleased comparison lab</title>
+  <!-- css -->
+</head>
+<body>
+<main class="space-y-4">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <div class="eyebrow">TerraBeest / Development only</div>
+      <h1>v4 comparison lab</h1>
+    </div>
+    <div class="flex items-center gap-3">
+      <span id="runKind" role="status"></span>
+      <button id="btnTheme" class="border rounded-lg px-3 py-1.5">Light theme</button>
+    </div>
+  </header>
+  <details>
+    <summary>Design assumptions <span id="config"></span></summary>
+    <p>All v4 candidates retain Gen 3.1's modeled 4.180 kg frame. The proposed dual trim sets the pack center of mass
+      30 mm aft for payloads of at least 30 kg or climbs of at least 5°. Otherwise it uses 15 mm. The route's forward
+      pod adjustment still applies. Compare fixed 30 mm (8a) and 15 mm (8b) settings with the primary selector.</p>
+    <p>Candidate defaults use 7,500 N/m rocker stiffness, 15 N·s/m rigid contact damping and 4 N boot and 1.5 N pole
+      pilot thresholds. Notches 0 and 1 support the load passively. Notches 2 and 3 use human-powered cam actuation.
+      Changes to spring stiffness affect the primary only. Both designs receive the same terrain, payload, notch, pod
+      shift, capstan friction and manual faults.</p>
+    <p>Results represent simulated loads and mechanical power. Physical tests remain pending.
+      Browser math may vary. Use the pinned Node runner for release decisions.</p>
+  </details>
+  <!-- transport -->
+  <!-- bench -->
+    <section class="card space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3>Recent motion</h3>
+        <span class="trace-key"><b>Primary</b> <span id="cmpKey">Baseline</span> · Last 5 seconds</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label for="cvChart1">External ground support (%)</label>
+          <canvas id="cvChart1" class="w-full"></canvas>
+        </div>
+        <div>
+          <label for="selectTrace">Trace</label>
+          <select id="selectTrace">
+            <option value="l5">L5/S1 compression (N)</option>
+            <option value="total">Net interface power (W)</option>
+            <option value="torso">Torso power (W)</option>
+            <option value="boot">Boot power (W)</option>
+            <option value="hand">Hand power (W)</option>
+          </select>
+          <canvas id="cvChart2" class="w-full"></canvas>
+        </div>
+      </div>
+    </section>
+    <section class="card space-y-2">
+      <h3>Terrain adjustments</h3>
+      <p>Adjusting the slope keeps the original route's gait and machine settings. Grade is fixed on obstacle routes.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <label>Grade <output id="valGrade"></output>
+          <input id="slGrade" class="w-full" type="range" min="-25" max="20" step="1">
+        </label>
+        <label>Ground friction <output id="valTraction"></output>
+          <input id="slTraction" class="w-full" type="range" min="0.1" max="1" step="0.01">
+        </label>
+      </div>
+    </section>
+  </div>
+  <!-- panel -->
+  <h2>Primary design telemetry</h2>
+  <!-- audit -->
+  <footer>RFC #23 · 2 kHz solver · 100 Hz telemetry · JSON and CSV include the entire sampled run.</footer>
+</main>
+<!-- scripts -->
+<script id="manifest" type="application/json"><!-- manifest --></script>
+<script id="v4Lab">
+<!-- app -->
+</script>
+</body>
+</html>
