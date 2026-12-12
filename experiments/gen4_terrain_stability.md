@@ -78,6 +78,20 @@ On all four uniform 25 kg slopes the split retained every boot and hand attachme
 
 All split and wide runs were collision-free and below the 850 W strenuous peak-power reference. Both designs reached 450 N vertical hip force and collapsed on the −15° patch at 32 kg at both timesteps. The pivot-only shift on the wider frame also produced 82 collision counts on the −15° patch at 25 kg. Geometry alone has not resolved the sudden loss of traction.
 
+## Independent check on the unchanged 14 trails
+
+After the separate geometry study, replay the stock + trim control and its split variant using the same preselected geometry for every descent. Both retain 4.180 kg, Gen 3.1 pilots, rocker and pad damping, and the two pack positions. The first study's softer rocker and lower pilot thresholds are absent. The split moves the heel contact 20 mm aft and the upper pivot 20 mm forward only on the existing descent notch. The 12 other scenarios share identical inputs between these two runs.
+
+At 0.50 ms **stock + trim passed 12/14**. The dry descent exceeded the 850 W threshold and the wet descent missed the support requirement. **Split passed 13/14**. It passed the dry descent at all three steps. Neither configuration had a collision or detached force in the canonical runs. Support on the wet descent improved by 19.0 percentage points over stock + trim but stayed below the required 78% throughout refinement.
+
+| Wet −22° | Stock + trim support | Split support | Split peak hip force | Split energy error |
+|---|---:|---:|---:|---:|
+| 0.500 ms | 38.6% | 57.6% | 255.8 N | 3.46% |
+| 0.250 ms | 38.3% | 57.3% | 260.1 N | 2.34% |
+| 0.125 ms | 38.5% | 57.2% | 261.9 N | 1.42% |
+
+The split design with stock parts recovered 87.9% support uphill. It required 35.2 W over 60 s, 35.0 W over 300 s and 48.4 W at 35 kg. It cannot claim the lower effort from the independent soft-rocker proposal. Sizing, mass and physical attachment clearance of the adjustable mechanism are still open. Keep this configuration experimental.
+
 ## Reproduction and limits
 
 Run at the repository root on Linux x64 using Node 22.22.0, V8 12.4.254.21-node.33. The JSON includes the engine, soil, selector and script SHA-256 hashes. The test also accepts both complete runs as optional arguments.
@@ -86,6 +100,8 @@ Run at the repository root on Linux x64 using Node 22.22.0, V8 12.4.254.21-node.
 node experiments/gen4_terrain_stability.js --json > /tmp/v4-terrain.json
 node experiments/gen4_descent_geometry.js > /tmp/v4-descent.json
 node experiments/test_gen4_terrain_stability.js /tmp/v4-terrain.json /tmp/v4-descent.json
+node experiments/gen4_geometry_replay.js > /tmp/geometry-reference.ndjson
+node experiments/gen4_geometry_replay.js --refine > /tmp/geometry-refine.ndjson
 sha256sum -c MANIFEST_SHA256.txt
 ```
 
