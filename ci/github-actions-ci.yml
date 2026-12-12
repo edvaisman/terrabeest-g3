@@ -41,3 +41,8 @@ jobs:
 
       - name: 5. Validate schematic SVG XML well-formedness
         run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('terrabeest_g3_schematic.svg'); print('PASS: SVG XML valid')"
+
+      - name: 6. Verify v4 goal targets, frozen holdouts & manifests (read-only)
+        run: |
+          node tools/verify_v4_plan.js
+          node tools/test_verify_v4_plan.js

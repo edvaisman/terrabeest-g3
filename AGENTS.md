@@ -70,6 +70,7 @@ Any PR violating these invariants MUST NOT be merged:
 | `experiments/light_load_swing_attribution.js` & `.md` | Controlled Track B swing-work attribution study for `HOLD_05_Light12kgBrisk` (PR #12). |
 | `experiments/mc_robustness.js` & `.md` | Track C (RFC-C3) deterministic 100-seed trail uncertainty & 50-seed unannounced slip-patch robustness harness (PR #17). |
 | `experiments/deformable_soil_study.js` & `.md` | Track C (RFC-C2) opt-in Bekker–Wong + Janosi–Hanamoto deformable soil/scree study (PR #18). |
+| `docs/v4_development_plan.md`, `docs/v4_goal_targets.json`, `tools/verify_v4_plan.js` & `tools/test_verify_v4_plan.js` | `[Antigravity]` TerraBeest v4 goal & GitHub development plan: the #6 release gates (machine-readable) and a read-only verifier. The verifier locks targets against weakening, checks every baseline against the live Gen 3.1 outputs, hash-locks the frozen holdouts and tier thresholds, and confirms both SHA-256 manifests (canonical + Codex Sites `release/`) are untouched. |
 | `build_g3_package.py` | Deterministic end-to-end builder: runs Python analysis, Node runners, HTML embed sync, consistency test, Markdown table regeneration (`g3_tables.md`), `MANIFEST_SHA256.txt`, and ZIP/TAR.GZ archives. |
 | `terrabeest_g3_sim.html` | Standalone interactive 3D browser simulator (verbatim embedded engine + scenarios). |
 | `terrabeest_g3_schematic.svg` | 4-panel technical schematic & quantitative energy/L5-S1 visualization. |
@@ -86,6 +87,8 @@ python3 g3_analysis.py > /dev/null
 node test_browser_cli_consistency.js
 node test_pr_smoke.js
 node tools/verify_frozen_replay.js          # For non-physics PRs (or --diagnostic-runtime on Node 22.x)
+node tools/verify_v4_plan.js                # v4 goal/baseline/frozen-holdout/manifest gate (read-only)
+node tools/test_verify_v4_plan.js           # fault-injection suite for the v4 gate
 ```
 
 ### Full Canonical Rebuild (Required for any PR modifying `g3_physics.js`, `g3_scenarios.json`, or `g3_analysis.py` before merge)
