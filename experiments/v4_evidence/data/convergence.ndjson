@@ -1,0 +1,15 @@
+{"id":"CORE_04_Uphill10","ms":0.5,"support":73.7,"effort":70.1,"hip":194,"energy":1.42,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_04_Uphill10","ms":0.25,"support":74.1,"effort":70.7,"hip":191.6,"energy":0.71,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_04_Uphill10","ms":0.125,"support":75.3,"effort":71.2,"hip":190.5,"energy":0.38,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_05_Downhill20","ms":0.5,"support":90.4,"effort":75.1,"hip":280.1,"energy":1.51,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_05_Downhill20","ms":0.25,"support":85.7,"effort":73.1,"hip":289.6,"energy":0.96,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_05_Downhill20","ms":0.125,"support":91.5,"effort":75.8,"hip":322.3,"energy":0.65,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"HOLD_03_WetMudDesc22","ms":0.5,"support":33.6,"effort":47.4,"hip":418.7,"energy":3.54,"force":0,"collisions":0,"passed":false,"fails":["LOW_EXT_GND(33.6%<78%)","PK_HIPZ(419N)","E_ERR(3.54%)"]}
+{"id":"HOLD_03_WetMudDesc22","ms":0.25,"support":34.2,"effort":46.7,"hip":404.7,"energy":2.4,"force":0,"collisions":0,"passed":false,"fails":["LOW_EXT_GND(34.2%<78%)","PK_HIPZ(405N)"]}
+{"id":"HOLD_03_WetMudDesc22","ms":0.125,"support":34.6,"effort":46.7,"hip":401.7,"energy":1.47,"force":0,"collisions":0,"passed":false,"fails":["LOW_EXT_GND(34.6%<78%)","PK_HIPZ(402N)"]}
+{"id":"HOLD_04_Heavy35kg","ms":0.5,"support":94.2,"effort":43.3,"hip":115,"energy":0.68,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"HOLD_04_Heavy35kg","ms":0.25,"support":94,"effort":46.2,"hip":114.4,"energy":0.76,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"HOLD_04_Heavy35kg","ms":0.125,"support":94,"effort":44.8,"hip":126.7,"energy":0.82,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_01_Level60s","ms":0.5,"support":99.4,"effort":30.6,"hip":12.9,"energy":0.66,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_01_Level60s","ms":0.25,"support":99.4,"effort":30.5,"hip":12.7,"energy":0.12,"force":0,"collisions":0,"passed":true,"fails":[]}
+{"id":"CORE_01_Level60s","ms":0.125,"support":99.5,"effort":30.4,"hip":12.5,"energy":0.18,"force":0,"collisions":0,"passed":true,"fails":[]}
