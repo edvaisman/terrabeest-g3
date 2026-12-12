@@ -86,7 +86,7 @@ function spearman(xs, ys) {
   return dx2 > 0 && dy2 > 0 ? +(num / Math.sqrt(dx2 * dy2)).toFixed(3) : 0;
 }
 
-function runCampaignA(nTrials, seed) {
+function runCampaignA(nTrials, seed, run = evaluateRun) {
   const rng = mulberry32(seed);
   const trials = [];
   const duration = 12.0;
@@ -137,7 +137,7 @@ function runCampaignA(nTrials, seed) {
       },
     };
 
-    const { summary: r } = evaluateRun('G3_RegenDist', scSpec, 0.0005);
+    const { summary: r } = run('G3_RegenDist', scSpec, 0.0005);
     const met = estimateScenario(r, scSpec);
     const physValid = (
       r.routeCompleted &&
@@ -212,7 +212,7 @@ function runCampaignA(nTrials, seed) {
   };
 }
 
-function runCampaignB(counts, seed) {
+function runCampaignB(counts, seed, run = evaluateRun) {
   const rng = mulberry32(seed ^ 0xA5A55A5A);
   const profiles = [
     { label: 'level_0deg', n: counts[0], gradeDeg: 0.0, camNotch: 1, speed: 1.05, stepFreq: 1.60, poleFwd: 0.04, leanX: 0.02, trimX: 0.0, tier: 'strenuous', minExt: 75.0 },
@@ -248,7 +248,7 @@ function runCampaignB(counts, seed) {
         extra: { payload_mass: payloadKg, pack_com_aft_offset: comAftM, dist_pod_trim_x: prof.trimX },
       };
 
-      const { summary: r } = evaluateRun('G3_RegenDist', scSpec, 0.0005);
+      const { summary: r } = run('G3_RegenDist', scSpec, 0.0005);
       const row = {
         trial: idx,
         profile: prof.label,
