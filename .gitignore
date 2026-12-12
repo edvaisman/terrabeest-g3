@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 terrabeest_g3_standalone_bundle.html
+# Local multi-agent scratch notes (never committed)
+.agents/

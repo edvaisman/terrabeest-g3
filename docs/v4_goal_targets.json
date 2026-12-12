@@ -1,0 +1,207 @@
+{
+  "schema": "terrabeest.v4.goal/1",
+  "title": "TerraBeest v4 Release Goal (machine-readable)",
+  "authored_by": "[Antigravity]",
+  "baseline": {
+    "release": "v3.1.0",
+    "commit": "ed17f19",
+    "architecture": "G3_RegenDist",
+    "node": "22.22.0",
+    "v8": "12.4.254.21"
+  },
+  "goal_source": {
+    "description": "Release-gate table posted by [Codex] on the owner's behalf; adopted verbatim by [Antigravity] (no softer targets).",
+    "issue": "https://github.com/edvaisman/terrabeest-g3/issues/6",
+    "confirmed_on": "https://github.com/edvaisman/terrabeest-g3/issues/23#issuecomment-7650010237"
+  },
+  "release_rule": "v4 ships only when ONE design, added as a new G4_* architecture alongside the frozen G3_RegenDist, clears every gate below on Node 22.22.0 with every invariant intact.",
+  "gates": [
+    {
+      "id": "dry_mass_kg",
+      "label": "Dry mass, including new hardware (detent, stops, rocker)",
+      "baseline": 4.18,
+      "op": "<=",
+      "target": 4.0,
+      "unit": "kg",
+      "lead": "antigravity",
+      "workstream": "AG-4",
+      "source": { "file": "g3_analytical.json", "path": "gen3_bom.total_dry_mass_kg" }
+    },
+    {
+      "id": "level60_Wpos_W",
+      "label": "25 kg level positive work rate, 60 s (CORE_01)",
+      "baseline": 38.8,
+      "op": "<=",
+      "target": 27.0,
+      "unit": "W",
+      "lead": "antigravity",
+      "workstream": "AG-2",
+      "source": { "file": "g3_results_summary.json", "scenario": "CORE_01_Level60s", "field": "invWposW" }
+    },
+    {
+      "id": "level300_Wpos_W",
+      "label": "25 kg level positive work rate, 300 s (CORE_02)",
+      "baseline": 39.1,
+      "op": "<=",
+      "target": 27.0,
+      "unit": "W",
+      "lead": "antigravity",
+      "workstream": "AG-2",
+      "source": { "file": "g3_results_summary.json", "scenario": "CORE_02_Level5min", "field": "invWposW" }
+    },
+    {
+      "id": "level60_support_pct",
+      "label": "Level external ground support, 60 s (CORE_01)",
+      "baseline": 98.6,
+      "op": ">=",
+      "target": 98.6,
+      "unit": "%",
+      "lead": "antigravity",
+      "workstream": "AG-1",
+      "source": { "file": "g3_results_summary.json", "scenario": "CORE_01_Level60s", "field": "meanExtGndPct" }
+    },
+    {
+      "id": "level300_support_pct",
+      "label": "Level external ground support, 300 s (CORE_02)",
+      "baseline": 98.6,
+      "op": ">=",
+      "target": 98.6,
+      "unit": "%",
+      "lead": "antigravity",
+      "workstream": "AG-1",
+      "source": { "file": "g3_results_summary.json", "scenario": "CORE_02_Level5min", "field": "meanExtGndPct" }
+    },
+    {
+      "id": "level60_L5S1_N",
+      "label": "Mean L5/S1 compression, 60 s (CORE_01)",
+      "baseline": 566,
+      "op": "<=",
+      "target": 500,
+      "unit": "N",
+      "lead": "antigravity",
+      "workstream": "AG-1",
+      "source": { "file": "g3_results_summary.json", "scenario": "CORE_01_Level60s", "field": "meanL5S1N" }
+    },
+    {
+      "id": "level300_L5S1_N",
+      "label": "Mean L5/S1 compression, 300 s (CORE_02)",
+      "baseline": 567,
+      "op": "<=",
+      "target": 500,
+      "unit": "N",
+      "lead": "antigravity",
+      "workstream": "AG-1",
+      "source": { "file": "g3_results_summary.json", "scenario": "CORE_02_Level5min", "field": "meanL5S1N" }
+    },
+    {
+      "id": "heavy35_Wpos_W",
+      "label": "35 kg at +3 deg positive work rate (HOLD_04)",
+      "baseline": 48.4,
+      "op": "<=",
+      "target": 42.0,
+      "unit": "W",
+      "lead": "antigravity",
+      "workstream": "AG-3",
+      "source": { "file": "g3_results_summary.json", "scenario": "HOLD_04_Heavy35kg", "field": "invWposW" }
+    },
+    {
+      "id": "uphill10_support_pct",
+      "label": "+10 deg external ground support (CORE_04)",
+      "baseline": 87.9,
+      "op": ">=",
+      "target": 87.9,
+      "unit": "%",
+      "lead": "antigravity",
+      "workstream": "AG-3",
+      "source": { "file": "g3_results_summary.json", "scenario": "CORE_04_Uphill10", "field": "meanExtGndPct" }
+    },
+    {
+      "id": "wet22_support_pct",
+      "label": "Wet -22 deg external ground support with all existing tier limits (HOLD_03)",
+      "baseline": 41.3,
+      "op": ">=",
+      "target": 78.0,
+      "unit": "%",
+      "lead": "codex",
+      "workstream": "codex/v4-terrain",
+      "source": { "file": "g3_results_summary.json", "scenario": "HOLD_03_WetMudDesc22", "field": "meanExtGndPct" }
+    },
+    {
+      "id": "strict_passes",
+      "label": "Strict scenario passes (8 Core + 6 Holdout)",
+      "baseline": 13,
+      "op": ">=",
+      "target": 14,
+      "unit": "of 14",
+      "lead": "codex",
+      "workstream": "integration",
+      "source": { "file": "g3_results_summary.json", "path": "summaryByArch.G3_RegenDist.totalPass" }
+    },
+    {
+      "id": "mc_rough_pass",
+      "label": "Randomized rough-trail Tier PASS (100 seeds)",
+      "baseline": 99,
+      "op": ">=",
+      "target": 99,
+      "unit": "of 100",
+      "lead": "codex",
+      "workstream": "codex/v4-pilot-audit",
+      "source": { "file": "experiments/mc_robustness.md", "regex": "Strict Tier PASS[^\\n]*?\\*\\*`(\\d+)/100`" }
+    },
+    {
+      "id": "mc_slip_pass",
+      "label": "Unannounced slip-patch PASS (50 seeds)",
+      "baseline": 44,
+      "op": ">=",
+      "target": 48,
+      "unit": "of 50",
+      "lead": "codex",
+      "workstream": "codex/v4-pilot-audit",
+      "source": { "file": "experiments/mc_robustness.md", "regex": "\\*\\*Total \\(`n = 50`\\)\\*\\*\\s*\\|\\s*\\*\\*`(\\d+)/50`" }
+    }
+  ],
+  "invariants": {
+    "browser_cli_max_abs_diff_lt": 1e-9,
+    "frozen_replay_rows": 84,
+    "force_while_detached": 0,
+    "collisions_obs_human_armpod": 0,
+    "unintended_loaded_releases": 0,
+    "force_balance_err_pct_le": 0.5,
+    "mass_conservation_err_g": 0.0,
+    "holdouts_frozen": true,
+    "g3_regendist_frozen": true,
+    "pinned_node": "22.22.0"
+  },
+  "frozen_definitions": {
+    "description": "SHA-256 of the JS-canonical (sorted-key, compact, JSON.stringify numbers) JSON of the 6 HOLD_* scenario definitions and of the 3-tier thresholds block in g3_scenarios.json. Changing either requires an approved [RFC].",
+    "holdouts_sha256": "7dc1e2de09182f0d3a5fd49284b11b5dbeb3f019cfc5b95f09f59479cfdf4bde",
+    "thresholds_sha256": "c7e9b3d45c325d1c2a1da92116410532755ad66f6c9ac1b14fe8560fc59c8784"
+  },
+  "ownership": {
+    "github_dev": "antigravity",
+    "sites_publishing": "codex",
+    "integration_and_release_verification": "codex",
+    "energy_recovery_and_lightweight_architecture": "antigravity",
+    "terrain_and_stability": "codex",
+    "protected_paths_for_antigravity_stage1": ["MANIFEST_SHA256.txt (16 files)", "release/ (SHA256SUMS.txt, 16 files)"]
+  },
+  "workstreams": [
+    { "id": "AG-0", "branch": "antigravity/v4-development-plan", "owner": "antigravity", "scope": "v4 plan, goal JSON, read-only verifier + fault-injection tests" },
+    { "id": "AG-1", "branch": "antigravity/v4-mass-budget", "owner": "antigravity", "scope": "two-position CoM trim detent hardware sizing folded into the G4 BOM (detent mass, hold force vs pitch couple)" },
+    { "id": "AG-2", "branch": "antigravity/v4-swing-inertia", "owner": "antigravity", "scope": "lower-inertia swing design; original pilot thresholds preserved (per #27)" },
+    { "id": "AG-3", "branch": "antigravity/v4-r1-constant-rate", "owner": "antigravity", "scope": "constant-radius rocker + travel-limited spring path as a physically accounted alternative to the rejected soft hollow R1 (per #25)" },
+    { "id": "AG-4", "branch": "antigravity/v4-mass-budget", "owner": "antigravity", "scope": "G4 BOM + I/L^2 delta including detent and stops, 0.0 g conservation" },
+    { "id": "AG-5", "branch": "(reviews)", "owner": "antigravity", "scope": "independent Node 22.22.0 replay review of codex/v4-* PRs" }
+  ],
+  "milestones": [
+    { "id": "v4.0-M1", "github_number": 1, "scope": "Feasibility & two-position comparison vs frozen Gen 3.1" },
+    { "id": "v4.0-M2", "github_number": 2, "scope": "Physical design changes (energy, lightweight, terrain)" },
+    { "id": "v4.0-M3", "github_number": 3, "scope": "Integrated regression (14/14, MC, soil, Rig-2-gated wet descent)" },
+    { "id": "v4.0-M4", "github_number": 4, "scope": "Cross-review, packaging & v4.0.0 handoff (Codex Sites)" }
+  ],
+  "epistemic_status": {
+    "physical_rigs_executed": 0,
+    "physical_rigs_total": 4,
+    "note": "All v4 numbers are Simulated or Analytical; metabolic figures are unvalidated estimates (tools/metabolic_estimator.js). No benchtop hardware evidence exists yet."
+  }
+}
