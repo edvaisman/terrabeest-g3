@@ -57,7 +57,7 @@ function parameters(spec, design, extra) {
   });
 }
 
-function probe(spec, design, extra = {}, dt = DT) {
+function probe(spec, design, extra = {}, dt = DT, observe) {
   const { world, planner } = TB.buildScenarioFromSpec(spec);
   const params = parameters(spec, design, extra);
   const sim = new TB.TerraBeestG3Sim(params, world, planner);
@@ -66,6 +66,7 @@ function probe(spec, design, extra = {}, dt = DT) {
   const n = Math.round(spec.duration / dt);
   for (let i = 0; i < n; i++) {
     const t = sim.step(dt, true);
+    observe?.(t);
     peakHip = Math.max(peakHip, Math.abs(t.Fhip[2]));
     peakPower = Math.max(peakPower, Math.abs(t.pwr.total));
     minZ = Math.min(minZ, t.deltaZ);

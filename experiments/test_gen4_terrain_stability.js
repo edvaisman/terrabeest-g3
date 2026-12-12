@@ -85,3 +85,72 @@ if (process.argv[2]) {
   }
 }
 console.log('Terrain probe isolation, tip mass, trim and impulse checks passed.');
+
+const { routes, designChanges, measure } = require('./gen4_descent_geometry');
+const cases = routes();
+assert.equal(cases.length, 10);
+assert.equal(new Set(cases.map(s => s.id)).size, cases.length);
+const late = cases.find(s => s.id === 'patch-15_25kg');
+const early = cases.find(s => s.id === 'patch-15_25kg_early');
+assert.deepEqual(early.terrain.iceZone, [3.7, 4.1]);
+assert.deepEqual(late.terrain.iceZone, [3.9, 4.3]);
+assert.deepEqual(designChanges(early, 'split'), designChanges(late, 'split'));
+assert.throws(() => designChanges(wet, 'trim'), /unknown descent geometry/);
+const refLabel = 'stock + trim';
+assert.deepEqual(designChanges(ice, refLabel), { pack_com_aft_offset: 0.015 });
+assert.deepEqual(designChanges(descent(-15, true, 32), refLabel), { pack_com_aft_offset: 0.030 });
+const level = { ...ice, camNotch: 1 };
+assert.deepEqual(designChanges(level, 'wide'), designChanges(level, refLabel));
+const base = parameters(ice, 'gen31', designChanges(ice, refLabel));
+assert.deepEqual([base.boot_lift_thresh, base.pole_lift_thresh, base.regen_k, base.regen_c,
+  base.ground_c], [7, 3, 11000, 6, 45]);
+for (const design of ['heel', 'pivot', 'split', 'wide', 'lowLoss']) {
+  const p = parameters(ice, 'gen31', designChanges(ice, design));
+  const shift = (p.boot_pivot_x - base.boot_pivot_x) - (p.boot_stirrup_aft - base.boot_stirrup_aft);
+  assert.ok(Math.abs(shift - 0.040) < 1e-12);
+  assert.equal(p.ground_c, design === 'lowLoss' ? 15 : 45);
+}
+const watched = measure(specimen, 'split', 0.0005);
+const plain = probe(specimen, 'gen31', designChanges(specimen, 'split'));
+for (const key of Object.keys(plain)) {
+  if (key !== 'design') assert.equal(watched[key], plain[key], key);
+}
+assert.equal(watched.design, 'split');
+
+if (process.argv[3]) {
+  const { inputSHA256, rows } = JSON.parse(readFileSync(process.argv[3], 'utf8'));
+  for (const file of ['../g3_physics.js', './gen4_terrain_stability.js',
+    './v4_candidate.js', './gen4_descent_geometry.js']) {
+    assert.equal(inputSHA256[file], createHash('sha256')
+      .update(readFileSync(require.resolve(file))).digest('hex'));
+  }
+  assert.equal(rows.length, 90);
+  const ids = new Set(rows.map(r => JSON.stringify([r.case, r.design, r.dtMs])));
+  assert.equal(ids.size, rows.length);
+  for (const sc of cases) {
+    for (const design of [refLabel, 'heel', 'pivot', 'split', 'wide', 'lowLoss']) {
+      assert.ok(ids.has(JSON.stringify([sc.id, design, 0.5])));
+      if ([refLabel, 'split', 'wide'].includes(design)) {
+        assert.ok(ids.has(JSON.stringify([sc.id, design, 0.25])));
+      }
+    }
+  }
+  for (const row of rows) {
+    assert.ok(row.longestUnloadedMs <= row.unloadedMs && row.unloadedMs <= 7000);
+    assert.ok(row.unattachedMs >= 0 && row.unattachedMs <= 7000);
+    assert.equal(row.detachedForce, 0);
+  }
+  // Pin the main gain and the limiting counterexample independently.
+  for (const dt of [0.5, 0.25]) {
+    const get = (id, design) => rows.find(r => r.case === id && r.design === design && r.dtMs === dt);
+    const stock = get('slope-18_25kg', refLabel);
+    const split = get('slope-18_25kg', 'split');
+    assert.ok(split.supportPct > stock.supportPct && split.bootSlipMs < stock.bootSlipMs);
+    assert.equal(split.unattachedMs, 0);
+    assert.ok(split.longestUnloadedMs <= dt);
+    const limit = get('patch-15_32kg', 'split');
+    assert.equal(limit.collapsed, true);
+    assert.equal(limit.hipN, 450);
+  }
+}
+console.log('Stock geometry, contact observer and route identity checks passed.');
