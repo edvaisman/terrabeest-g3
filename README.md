@@ -68,6 +68,8 @@ Add `--diagnostic-runtime` to inspect differences on a different Node version. N
 
 ## Engineering follow-up
 
+[TerraBeest v4 feasibility results and replay instructions](experiments/v4_evidence/README.md) cover six designs, 507 pilot simulations, the hardware review and open release criteria.
+
 - **Track A (`HOLD_03_WetMudDesc22`):** The [wet descent attribution report](experiments/wet_descent_attribution.md) (PR #8) falsified the capstan-only hypothesis (valve stayed closed); the [v3.0 wet descent clearance audit](experiments/wet_descent_clearance.md) (PR #11) and [Gen 3.1 5-timestep clearance audit](experiments/wet_descent_clearance_gen31.md) quantify proximal boot-tube/thigh clearance across `0.500 → 0.03125 ms`, paired with the unexecuted [wet-contact bench plan](docs/wet_contact_bench_plan.md).
 - **Track B (`HOLD_05_Light12kgBrisk` — CLOSED via PR #12 & PR #15):** The [light-load swing-work attribution report](experiments/light_load_swing_attribution.md) isolated the `+8.4 W` excess to pole-swing lateral tracking and gimbal lever reaction `(1 − f_g) / f_g ≈ 2.87×`; PR #15 (`4.180 kg` tapered CFRP, `0.36 m` grip, `0.250 m` hip-clearance gimbal) reduced `HOLD_05` from `49.2 W → 38.6 W` (**PASS**).
 - **Track C (Simulation Fidelity — CLOSED via PR #13, #17, #18):**

@@ -1,0 +1,349 @@
+{
+  "runtime": {
+    "node": "v22.22.0",
+    "v8": "12.4.254.21-node.33",
+    "dt": 0.0005
+  },
+  "tube": {
+    "tube_with_bosses_g": 23.775056253296405,
+    "wall_mm": 0.8500000000000001,
+    "polar_mm4": 143.49396251119623,
+    "k_theta_Nmm_rad": 25254.937401970536,
+    "target_N_m": 7500,
+    "small_signal_N_m": 7507.413020799802,
+    "diameter_corners_N_m": [
+      7323.949633318368,
+      7691.37517066878
+    ]
+  },
+  "mass": {
+    "change_pair_g": -8.815885468224899,
+    "pair_with_original_allowance_g": 131.1841145317751,
+    "tube_only_substitution_dry_kg": 4.1711841145317745,
+    "remaining_above_4kg_g": 171.18411453177453
+  },
+  "nominal": {
+    "walking": {
+      "min_mm": -11,
+      "max_mm": 11,
+      "peak_deg": 10.932661144811437,
+      "peak_torque_Nm": 4.818918168067261,
+      "peak_force_N": 84.62059546864464,
+      "secant_N_m": 7692.781406240421,
+      "peak_shear_MPa": 114.18126229631639,
+      "yield_sf": 4.449066245928065,
+      "alternating_MPa": 114.18126229631639,
+      "mean_abs_MPa": 0.0,
+      "goodman_1e6_sf": 2.2770811494907415
+    },
+    "rig3": {
+      "min_mm": -12,
+      "max_mm": 12,
+      "peak_deg": 11.940543960608789,
+      "peak_torque_Nm": 5.263174579932152,
+      "peak_force_N": 92.75126467612112,
+      "secant_N_m": 7729.272056343427,
+      "peak_shear_MPa": 124.70764106450167,
+      "yield_sf": 4.073527457208902,
+      "alternating_MPa": 124.70764106450167,
+      "mean_abs_MPa": 0.0,
+      "goodman_1e6_sf": 2.0848762576266036
+    },
+    "rig3_span": {
+      "min_mm": -18,
+      "max_mm": 18,
+      "peak_deg": 18.08001262442515,
+      "peak_torque_Nm": 7.969340690310999,
+      "peak_force_N": 144.5391849963989,
+      "secant_N_m": 8029.954722022161,
+      "peak_shear_MPa": 188.82856026045854,
+      "yield_sf": 2.6902710019040335,
+      "alternating_MPa": 188.82856026045854,
+      "mean_abs_MPa": 0.0,
+      "goodman_1e6_sf": 1.376910355305214
+    },
+    "bumper": {
+      "min_mm": -22.0,
+      "max_mm": 22.0,
+      "peak_deg": 22.290970374758977,
+      "peak_torque_Nm": 9.825454269544894,
+      "peak_force_N": 183.08653047098272,
+      "secant_N_m": 8322.115021408305,
+      "peak_shear_MPa": 232.80801458002855,
+      "yield_sf": 2.182055462808705,
+      "alternating_MPa": 232.80801458002855,
+      "mean_abs_MPa": 0.0,
+      "goodman_1e6_sf": 1.1168000400202034
+    }
+  },
+  "gen31_travel_envelope": {
+    "CORE_01_Level60s": {
+      "boots": {
+        "min_mm": -20.925215015287723,
+        "max_mm": 22.6112146248359,
+        "peak_deg": 22.94507470199735,
+        "peak_torque_Nm": 14.865682270521066,
+        "peak_force_N": 278.32632501865083,
+        "secant_N_m": 12309.216007924688,
+        "peak_shear_MPa": 260.7841759536409,
+        "yield_sf": 1.947970953921323,
+        "alternating_MPa": 250.57222735288966,
+        "mean_abs_MPa": 10.211948600751242,
+        "goodman_1e6_sf": 1.0179589572999364,
+        "peak_time_s": 5.992,
+        "beyond_pct": 0.30583333333333335,
+        "bumper_entries": 20
+      },
+      "poles": {
+        "min_mm": -20.399645370821116,
+        "max_mm": 23.114047821127294,
+        "peak_deg": 23.485568257492925,
+        "peak_torque_Nm": 15.215857877687952,
+        "peak_force_N": 286.0375933418449,
+        "secant_N_m": 12375.054146958782,
+        "peak_shear_MPa": 266.9272009081815,
+        "yield_sf": 1.9031406251277612,
+        "alternating_MPa": 250.4861158590553,
+        "mean_abs_MPa": 16.44108504912616,
+        "goodman_1e6_sf": 1.0066603556149403,
+        "peak_time_s": 5.7540000000000004,
+        "beyond_pct": 0.0975,
+        "bumper_entries": 3
+      }
+    },
+    "CORE_07_Log45cm": {
+      "boots": {
+        "min_mm": -6.653536043543585,
+        "max_mm": 22.771981415402752,
+        "peak_deg": 23.117644995663547,
+        "peak_torque_Nm": 14.977487317499138,
+        "peak_force_N": 280.77891002300566,
+        "secant_N_m": 12330.016650772843,
+        "peak_shear_MPa": 262.7455381375653,
+        "yield_sf": 1.933429597324036,
+        "alternating_MPa": 168.80675596152759,
+        "mean_abs_MPa": 93.93878217603772,
+        "goodman_1e6_sf": 1.2187289239197987,
+        "peak_time_s": 5.3580000000000005,
+        "beyond_pct": 3.7785714285714285,
+        "bumper_entries": 1
+      },
+      "poles": {
+        "min_mm": -7.722349964743666,
+        "max_mm": 26.71308046907637,
+        "peak_deg": 27.42391745879581,
+        "peak_torque_Nm": 17.76744023936284,
+        "peak_force_N": 345.11848676365946,
+        "secant_N_m": 12919.456711972098,
+        "peak_shear_MPa": 311.6888399273845,
+        "yield_sf": 1.6298305711502246,
+        "alternating_MPa": 199.32521242403598,
+        "mean_abs_MPa": 112.36362750334851,
+        "goodman_1e6_sf": 1.0293381163968884,
+        "peak_time_s": 5.682,
+        "beyond_pct": 4.571428571428571,
+        "bumper_entries": 1
+      }
+    },
+    "HOLD_06_JamEject": {
+      "boots": {
+        "min_mm": -22.197175662698204,
+        "max_mm": 41.38398546512781,
+        "peak_deg": 45.52179264462966,
+        "peak_torque_Nm": 29.492713125954662,
+        "peak_force_N": 725.7601034085409,
+        "secant_N_m": 17537.22110742819,
+        "peak_shear_MPa": 517.3817621839718,
+        "yield_sf": 0.9818668479067189,
+        "alternating_MPa": 386.5630389429066,
+        "mean_abs_MPa": 130.8187232410652,
+        "goodman_1e6_sf": 0.5796123320808841,
+        "peak_time_s": 4.246,
+        "beyond_pct": 5.253846153846154,
+        "bumper_entries": 7
+      },
+      "poles": {
+        "min_mm": -22.401801842948952,
+        "max_mm": 22.556245774905857,
+        "peak_deg": 22.886120573955825,
+        "peak_torque_Nm": 14.827486999972454,
+        "peak_force_N": 277.490477728952,
+        "secant_N_m": 12302.157038812908,
+        "peak_shear_MPa": 260.11412785399204,
+        "yield_sf": 1.9529888829612205,
+        "alternating_MPa": 259.17359995900676,
+        "mean_abs_MPa": 0.94052789498528,
+        "goodman_1e6_sf": 1.0014658260392262,
+        "peak_time_s": 3.605,
+        "beyond_pct": 2.246153846153846,
+        "bumper_entries": 2
+      }
+    }
+  },
+  "simulated_travel_envelope": {
+    "CORE_01_Level60s": {
+      "boots": {
+        "min_mm": -25.893933694266458,
+        "max_mm": 25.688397344841178,
+        "peak_deg": 26.515963126444472,
+        "peak_torque_Nm": 11.687754222078627,
+        "peak_force_N": 225.2019994253819,
+        "secant_N_m": 8697.094929043054,
+        "peak_shear_MPa": 276.93405115888913,
+        "yield_sf": 1.8343717497872383,
+        "alternating_MPa": 275.75028996159705,
+        "mean_abs_MPa": 1.1837611972920854,
+        "goodman_1e6_sf": 0.9409672125911142,
+        "peak_time_s": 35.8285,
+        "beyond_pct": 27.97,
+        "bumper_entries": 360,
+        "best_case_span_mm_yield_sf2": 247.05095904878027,
+        "best_case_span_mm_fully_reversed_sf1_8": 524.360991302227
+      },
+      "poles": {
+        "min_mm": -24.674510945964876,
+        "max_mm": 25.592302272007224,
+        "peak_deg": 26.183445619214616,
+        "peak_torque_Nm": 11.541186553368721,
+        "peak_force_N": 221.73958381147511,
+        "secant_N_m": 8664.307785001944,
+        "peak_shear_MPa": 273.4612216063928,
+        "yield_sf": 1.857667412643944,
+        "alternating_MPa": 268.20770811300736,
+        "mean_abs_MPa": 5.253513493385469,
+        "goodman_1e6_sf": 0.9604797416254649,
+        "peak_time_s": 23.4995,
+        "beyond_pct": 16.974166666666665,
+        "bumper_entries": 184,
+        "best_case_span_mm_yield_sf2": 242.92883367218425,
+        "best_case_span_mm_fully_reversed_sf1_8": 515.6118580988332
+      }
+    },
+    "CORE_07_Log45cm": {
+      "boots": {
+        "min_mm": -16.568421249440785,
+        "max_mm": 25.065342288417682,
+        "peak_deg": 25.60478569871491,
+        "peak_torque_Nm": 11.28612378620779,
+        "peak_force_N": 215.77856605831798,
+        "secant_N_m": 8608.642306792915,
+        "peak_shear_MPa": 267.41766832254297,
+        "yield_sf": 1.899650098613833,
+        "alternating_MPa": 220.38635491000068,
+        "mean_abs_MPa": 47.03131341254229,
+        "goodman_1e6_sf": 1.0713659896078431,
+        "peak_time_s": 5.2445,
+        "beyond_pct": 13.32857142857143,
+        "bumper_entries": 8,
+        "best_case_span_mm_yield_sf2": 235.79695694050187,
+        "best_case_span_mm_fully_reversed_sf1_8": 500.4745845287603
+      },
+      "poles": {
+        "min_mm": -15.18318724515223,
+        "max_mm": 28.770646766701645,
+        "peak_deg": 29.738724280882476,
+        "peak_torque_Nm": 13.108288717088861,
+        "peak_force_N": 260.2855018947459,
+        "secant_N_m": 9046.911736304557,
+        "peak_shear_MPa": 310.59273058003856,
+        "yield_sf": 1.635582388072313,
+        "alternating_MPa": 234.5440080602064,
+        "mean_abs_MPa": 76.04872251983215,
+        "goodman_1e6_sf": 0.9608499434918844,
+        "peak_time_s": 5.6805,
+        "beyond_pct": 6.4071428571428575,
+        "bumper_entries": 3,
+        "best_case_span_mm_yield_sf2": 287.8766552764432,
+        "best_case_span_mm_fully_reversed_sf1_8": 611.0127599371913
+      }
+    },
+    "HOLD_06_JamEject": {
+      "boots": {
+        "min_mm": -28.047478062076134,
+        "max_mm": 37.558352028155234,
+        "peak_deg": 40.35772204892473,
+        "peak_torque_Nm": 17.78894977419758,
+        "peak_force_N": 402.4927210670373,
+        "secant_N_m": 10716.463831142344,
+        "peak_shear_MPa": 421.4980768096956,
+        "yield_sf": 1.2052249534447097,
+        "alternating_MPa": 361.76633351133376,
+        "mean_abs_MPa": 59.731743298361806,
+        "goodman_1e6_sf": 0.6665277760722944,
+        "peak_time_s": 4.215,
+        "beyond_pct": 19.284615384615385,
+        "bumper_entries": 21,
+        "best_case_span_mm_yield_sf2": 432.5259767337548,
+        "best_case_span_mm_fully_reversed_sf1_8": 918.0282108489771
+      },
+      "poles": {
+        "min_mm": -23.38888296870479,
+        "max_mm": 24.31468733576567,
+        "peak_deg": 24.78527355737856,
+        "peak_torque_Nm": 10.924897741192055,
+        "peak_force_N": 207.47148847860976,
+        "secant_N_m": 8532.763988020926,
+        "peak_shear_MPa": 258.8586423429121,
+        "yield_sf": 1.962461038202651,
+        "alternating_MPa": 253.61912030087495,
+        "mean_abs_MPa": 5.239522042037166,
+        "goodman_1e6_sf": 1.0152171804721806,
+        "peak_time_s": 3.5825,
+        "beyond_pct": 8.669230769230769,
+        "bumper_entries": 10,
+        "best_case_span_mm_yield_sf2": 225.78839915841556,
+        "best_case_span_mm_fully_reversed_sf1_8": 479.2316097986596
+      }
+    }
+  },
+  "checks": {
+    "small_signal_within_5pct": true,
+    "rig3_secant_within_5pct": false,
+    "nominal_walk_sf_ge_1_8": true,
+    "bumper_yield_sf_ge_2": true,
+    "travel_envelopes_yield_sf_ge_2": false
+  },
+  "rigid_contact": {
+    "boots": [
+      {
+        "damping_Ns_m": 45,
+        "zeta": 0.4681408379492694,
+        "contact_ms": 5.358020815064641,
+        "restitution": 0.3172239405290533,
+        "returned_energy_pct": 10.063102844478033,
+        "compression_mm_at_1m_s": 1.2304565626323534
+      },
+      {
+        "damping_Ns_m": 15,
+        "zeta": 0.15604694598308982,
+        "contact_ms": 6.255316964987679,
+        "restitution": 0.6396664856413901,
+        "returned_energy_pct": 40.917321285280664,
+        "compression_mm_at_1m_s": 1.7472703515684889
+      }
+    ],
+    "poles": [
+      {
+        "damping_Ns_m": 45,
+        "zeta": 0.5203094513207404,
+        "contact_ms": 4.711992882727916,
+        "restitution": 0.28728163617946956,
+        "returned_energy_pct": 8.253073848595312,
+        "compression_mm_at_1m_s": 1.0535424890093188
+      },
+      {
+        "damping_Ns_m": 15,
+        "zeta": 0.17343648377358012,
+        "contact_ms": 5.574352367317297,
+        "restitution": 0.6114912575749607,
+        "returned_energy_pct": 37.3921558090607,
+        "compression_mm_at_1m_s": 1.53706859274801
+      }
+    ]
+  },
+  "unchanged_soil_Ns_m": {
+    "firm_loam": 45,
+    "loose_scree": 45,
+    "wet_clay_mud": 55
+  }
+}
