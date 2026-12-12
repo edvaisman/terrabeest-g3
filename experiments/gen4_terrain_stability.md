@@ -55,16 +55,40 @@ Each level run lasts 7 s at 1.05 m/s with 25 kg. All three use the same Trim des
 
 These sinkage figures are maximum plastic depths from the contact model. Soil damping stays at 45 N·s/m for loam and scree and 55 N·s/m for clay. The material constants come from the [reference soil study](deformable_soil_study.md). Plate bending, snagging and enlarged collision envelopes still require separate testing. The 90 g plate allowance is an experimental load, with no change to the canonical mass budget.
 
+## Follow-up with stock hardware and two-position trim
+
+**Carry the split geometry into further testing only.** Across five uniform slopes, mean loaded boot slip fell by 29% at 0.50 ms and 28% at 0.25 ms. On the five routes with slippery patches, mean slip increased at both timesteps. A full set of measurements is available from the [descent geometry script](gen4_descent_geometry.js).
+
+**Stock + trim** means Gen 3.1 with only the [two-position pack setting](https://github.com/edvaisman/terrabeest-g3/pull/26). This keeps the 7/3 N pilots, 11,000 N/m rocker, stock damping and 4.180 kg modeled dry mass. The earlier **Trim** experiment also changed the pilots, rocker and ground damping.
+
+The fixed rule applies only in descent mode. It shifts the upper boot pivot forward relative to the ground contact by 40 mm. The split moves the contact 20 mm rearward and the pivot 20 mm forward, halving the additional heel lever compared with Heel 40. Wide also moves the pivots 10 mm outboard per side, giving a 520 mm span inside the 530 mm frame. The other screening variants put all 40 mm at the heel, all 40 mm at the pivot on the wider frame, or reduce the wide design's rigid pad damping to 15 N·s/m.
+
+The six designs ran on ten 7 s routes at 0.50 ms. Stock + trim, split and wide repeated at 0.25 ms. The uniform 0.55 friction cases cover −12°, −15°, −18°, −20° with 25 kg and −15° with 32 kg. The patch cases use the same five combinations except the −20° route is replaced with a second −15° walk at 25 kg with the patch moved 0.20 m earlier. All measurements below are paired by timestep, 0.50 / 0.25 ms.
+
+| Simulated measurement | Stock + trim | Split | Wide |
+| --- | ---: | ---: | ---: |
+| Mean boot slip, uniform slopes (ms) | 1,599 / 1,565 | 1,128 / 1,128 | 1,286 / 1,263 |
+| Mean boot slip, patch routes (ms) | 428 / 369 | 448 / 435 | 470 / 433 |
+| Peak absolute power across ten routes (W) | 915 / 882 | 816 / 789 | 847 / 811 |
+| Uniform −18°, 25 kg support (%) | 59.3 / 58.7 | 95.3 / 93.7 | 85.0 / 86.9 |
+| Uniform −20°, 25 kg support (%) | 42.7 / 44.1 | 73.5 / 73.0 | 72.1 / 70.4 |
+| Routes with collapse, out of ten | 2 / 2 | 1 / 2 | 1 / 2 |
+
+On all four uniform 25 kg slopes the split retained every boot and hand attachment, with at most one tick where no tip carried more than 15 N. On the 32 kg uniform slope, at least one boot or hand interface was detached for a cumulative 1.10 / 1.33 s. A tip below the 15 N cutoff can still touch the ground. The observer separately records ticks with no loaded tip and ticks with a detached interface.
+
+All split and wide runs were collision-free and below the 850 W strenuous peak-power reference. Both designs reached 450 N vertical hip force and collapsed on the −15° patch at 32 kg at both timesteps. The pivot-only shift on the wider frame also produced 82 collision counts on the −15° patch at 25 kg. Geometry alone has not resolved the sudden loss of traction.
+
 ## Reproduction and limits
 
-Run at the repository root on Linux x64 using Node 22.22.0, V8 12.4.254.21-node.33. The JSON includes the engine, soil, selector and script SHA-256 hashes. The test accepts the complete run as an optional argument.
+Run at the repository root on Linux x64 using Node 22.22.0, V8 12.4.254.21-node.33. The JSON includes the engine, soil, selector and script SHA-256 hashes. The test also accepts both complete runs as optional arguments.
 
 ```sh
 node experiments/gen4_terrain_stability.js --json > /tmp/v4-terrain.json
-node experiments/test_gen4_terrain_stability.js /tmp/v4-terrain.json
+node experiments/gen4_descent_geometry.js > /tmp/v4-descent.json
+node experiments/test_gen4_terrain_stability.js /tmp/v4-terrain.json /tmp/v4-descent.json
 sha256sum -c MANIFEST_SHA256.txt
 ```
 
-All 51 runs recorded zero collisions, zero reach violations, zero force while detached and a maximum vertical impulse residual rounding to 0.000%. Maximum energy residual was 1.62%. These checks can coexist with excessive forces and collapse. At 0.50 ms the −18° patch caused collapse in Gen 3.1, Trim and Catch, and the −15° patch caused collapse in Combined.
+The initial 51 runs recorded zero collisions, zero reach violations, zero force while detached and a maximum vertical impulse residual rounding to 0.000%. Maximum energy residual was 1.62%. The 90 follow-up runs had a maximum energy residual of 2.06% and zero force while detached. These checks can coexist with excessive forces and collapse. At 0.50 ms the −18° patch caused collapse in Gen 3.1, Trim and Catch, and the −15° patch caused collapse in Combined.
 
 Any candidate needs a full mass and structural model, checks across loads and gait phases, and a fresh replay of the frozen suite. The [matched wet-contact protocol](../docs/wet_contact_bench_plan.md) remains unexecuted. These simulations establish no measured traction coefficients or hardware readiness.
