@@ -68,7 +68,7 @@ def audit_trim_detent(p: dict[str, float]) -> dict:
     return {
         "stroke_mm": p["trim_stroke_mm"],
         "positions_mm": [10.0, 30.0],
-        "selector_rule": "30 mm if payload >= 30 kg or grade >= 5 deg, else 10 mm (pre-departure manual detent)",
+        "selector_rule": "30 mm if payload >= 30 kg or |grade| >= 5 deg (uphill or downhill), else 10 mm (pre-departure manual detent)",
         "mass_breakdown_g": {
             "rails_7075_pair": round(2 * m_rail, 2),
             "carriages_7075_pair": round(2 * m_carr, 2),
@@ -120,7 +120,7 @@ def audit_distal_tubes() -> dict:
     m_p_tip_g = 18.0   # Ti/carbide tip
     m_p_phys_g = round(m_p_sub_g + m_p_grip_g + m_p_tip_g, 1)  # 140.5 g each (281 g/pair)
     pole_il2_exact_g = round(m_p_sub_g / 3.0 + m_p_grip_g * (0.29**2) + m_p_tip_g, 2)  # 48.36 g
-    pole_sim_cons_g = 60.0  # strictly >= exact I/L^2 (with 11.6 g margin)
+    pole_sim_cons_g = 75.0  # strictly >= exact I/L^2 (48.36 g); prevents +10 deg pole chatter seen at 60 g in PR #34
 
     return {
         "boot": {
@@ -195,7 +195,7 @@ def build_mass_budget(scad_path: Path | None = None) -> dict:
         dict(subsystem="Hip-Swing Cam-Jack", g3_g=230.0, g4_g=230.0, is_distal=False,
              change="Unchanged (dual 115 N*m slip-clutched cam sectors + Notch-1 self-gate)"),
         dict(subsystem="Smart Interface & Pilots", g3_g=360.0, g4_g=342.0, is_distal=False,
-             change="Lightened Delrin/UHMWPE glide track + 0.5 N Neg'ator constant-force take-up reels (-18 g); original 7/3 N pilots kept"),
+             change="Lightened Delrin/UHMWPE glide track + compact stock 2.0 N Neg'ator take-up reels (-18 g; <=1.0 N falsified in #34); original 7/3 N pilots kept"),
         dict(subsystem="Upper Gimbals (x4)", g3_g=330.0, g4_g=295.0, is_distal=False,
              change="Topology-optimized 7075-T6/CFRP sternum pole gimbals (-35 g); boot gimbals unchanged"),
         dict(subsystem="Ergonomic Harness", g3_g=440.0, g4_g=410.0, is_distal=False,

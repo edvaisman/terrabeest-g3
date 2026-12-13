@@ -14,10 +14,10 @@
   - **With AG-3B Notch-2/3 fulcrum (`+3.1 g`) + clip-on Bekker soil plates (`+90.0 g`, `#18/#26`):** **`3.856 kg`** (`144.5 g` margin).
   - **Full stack incl. `+90.0 g` reserve allowance for Codex's `#26` split descent-geometry mechanism:** **`3.946 kg`** (`54.5 g` margin).
 - **Exact `I/L²` conservation (`0.000 g` error):** Ready-to-use Stage-1/Stage-2 solver inputs:
-  - `frame_central_mass = 3.44641 kg` (includes `305.0 g` proximal tube/grip mass shifted to chassis),
+  - `frame_central_mass = 3.41641 kg` (includes `275.0 g` proximal tube/grip mass shifted to chassis),
   - `distal_boot_mass = 0.098 kg` (strictly conservative over exact `I/L² = 95.33 g`),
-  - `distal_pole_mass = 0.060 kg` (strictly conservative over exact `I/L² = 48.36 g`),
-  - `3.44641 + 2×0.098 + 2×0.060 = 3.76241 kg` exact (`mass_conservation_err_g = 0.0`).
+  - `distal_pole_mass = 0.075 kg` (strictly conservative over exact `I/L² = 48.36 g`; prevents `+10°` pole pilot chatter observed at `60 g` in PR #34),
+  - `3.41641 + 2×0.098 + 2×0.075 = 3.76241 kg` exact (`mass_conservation_err_g = 0.0`).
 
 ---
 
@@ -31,7 +31,7 @@
 | Vane Dampers & Governors (×4) | 155.0 | 126.0 | −29.0 | Keep boot dampers/governors (78 g); compact pole governors for 180 N duty |
 | Series-Elastic Cartridges & Sheaves | 235.0 | 200.0 | −35.0 | Ti-6Al-4V micro-coil housings + PEEK/ceramic sheaves |
 | Hip-Swing Cam-Jack | 230.0 | 230.0 | 0.0 | Unchanged |
-| Smart Interface & Pilots | 360.0 | 342.0 | −18.0 | Lightened Delrin/UHMWPE glide track + `0.5 N` Neg'ator take-up reels; **original `7/3 N` pilots kept** |
+| Smart Interface & Pilots | 360.0 | 342.0 | −18.0 | Lightened Delrin/UHMWPE glide track + compact **stock `2.0 N`** Neg'ator take-up reels (`≤ 1.0 N` falsified in PR #34); **original `7/3 N` pilots kept** |
 | Upper Gimbals (×4) | 330.0 | 295.0 | −35.0 | Topology-optimized 7075-T6/CFRP sternum pole gimbals; boot gimbals unchanged |
 | Ergonomic Harness | 440.0 | 410.0 | −30.0 | UHMWPE-grid Dyneema hip belt + perforated EVA; retains QR buckle |
 | Stays & Tendons | 210.0 | 210.0 | 0.0 | Unchanged |
@@ -44,7 +44,7 @@
 
 ## 2. Two-Position CoM Trim Detent (`cad/v4_trim_detent.scad`) [ANA]
 
-- **Positions:** `10 mm` aft (level/light) ↔ `30 mm` aft (payload ≥ 30 kg or grade ≥ 5°), `20 mm` stroke, pre-departure manual selection.
+- **Positions:** `10 mm` aft (level/rolling) ↔ `30 mm` aft (payload ≥ 30 kg or `|grade| ≥ 5°` uphill or downhill), `20 mm` stroke, pre-departure manual selection.
 - **Mass (`41.01 g` pair):** Twin pocketed 7075-T6 rails (`18.67 g`), twin 7075-T6 carriages (`11.51 g`), twin Ø5 mm Ti-6Al-4V double-shear locking pins (`3.83 g`), stainless spring plungers & pull rings (`7.00 g`).
 - **Margins under `180 N` static / `540 N` 3× trail shock (4 shear planes, twin `4.0 mm` 7075-T6 index plates):**
   - Pin double-shear shock stress `6.88 MPa` → **`Yield SF = 73.9`**, **`10^6`-cycle Fatigue SF = `226.9`**.
